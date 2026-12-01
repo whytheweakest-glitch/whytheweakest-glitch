@@ -7,11 +7,13 @@ const projects = {
 const channels = [...document.querySelectorAll('[data-channel]')];
 const signal = document.querySelector('#signal');
 const caseLink = document.querySelector('#case-link');
+const activeChannel = document.querySelector('#active-channel');
 function selectChannel(id) {
   const [name, accent, alt] = projects[id];
   channels.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.channel === id)));
   signal.src = 'assets/' + id + '.jpg';
   signal.alt = alt;
+  activeChannel.textContent = name;
   caseLink.href = '#' + id;
   caseLink.textContent = 'Смотреть ' + name;
   document.documentElement.style.setProperty('--acid', accent);
