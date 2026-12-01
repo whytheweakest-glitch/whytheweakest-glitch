@@ -28,3 +28,27 @@ header{background:#121410;color:#eeeee3}
   .hero-art{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.hero{transition:none}}
+
+/* Lime, offset labels, and a shaded sphere come from the supplied banner reference. */
+:root{--signal-lime:#bfff00;--signal-violet:#4100ed}
+.hero{background:var(--signal-lime);min-height:clamp(29rem,51vw,46rem);grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);overflow:hidden}
+.hero-copy{align-self:start;padding-top:clamp(1rem,5vw,5rem)}
+.hero-copy h1{position:relative;width:max-content;max-width:100%;margin-bottom:1.55rem;font-size:clamp(3.2rem,7.5vw,8.75rem)}
+.hero-tag{display:table;position:relative;margin:0 0 1.25rem clamp(.35rem,3vw,2.7rem);padding:.26rem .55rem;background:#fff;color:#161910;font:750 clamp(.72rem,1.35vw,.92rem)/1.2 ui-monospace,monospace;letter-spacing:-.03em}
+.hero-copy .button{margin-left:clamp(.65rem,6vw,5rem);min-height:40px;padding:.4rem .8rem;font-family:ui-monospace,monospace}
+.hero-sphere{position:absolute;z-index:0;pointer-events:none;width:clamp(10rem,24vw,22rem);aspect-ratio:1;border-radius:50%;left:clamp(-5rem,-4vw,-1.8rem);bottom:clamp(-9rem,-7vw,-3rem);background:radial-gradient(circle at 30% 25%,#fff 0%,#f9f9f9 29%,#dedede 48%,#8a8a8a 64%,#292929 77%,#020202 89%)}
+.hero-art,.hero-caption{z-index:1}
+.hero-caption{background:var(--signal-violet);color:#fff}
+.hero-caption span{color:#fff}
+.channels{background:var(--signal-violet)}
+.channels button{color:#fff;background:#260091;border-color:#7858f1}
+.channels button[aria-pressed=true]{color:#14150d;background:var(--signal-lime);border-color:var(--signal-lime)}
+.work-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem}
+.work-heading h2{margin-bottom:0}
+.work-heading a{color:var(--acid)}
+@media(max-width:680px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(13rem,42vw) auto;min-height:0}
+  .hero-copy{padding:1.5rem 0 2rem}
+  .hero-copy h1{font-size:clamp(3rem,12.5vw,5rem)}
+  .hero-sphere{bottom:auto;top:6rem;left:auto;right:-4.6rem;width:12rem}
+}
