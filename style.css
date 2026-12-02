@@ -106,3 +106,39 @@ main>section{position:relative}
   #work .projects{grid-template-columns:1fr}
   #work article:nth-child(n){grid-column:1}
 }
+
+.hero-caption{grid-template-columns:minmax(0,1fr) auto}
+.hero-caption .channels button{width:34px;height:40px}
+.poster-marks i:nth-child(5){color:inherit}
+.poster-marks b{display:block;position:absolute;color:inherit}
+.poster-barcode{top:26%;right:1.55%;width:48px;height:27px;background:linear-gradient(90deg,currentColor 0 5%,transparent 5% 11%,currentColor 11% 22%,transparent 22% 27%,currentColor 27% 32%,transparent 32% 38%,currentColor 38% 55%,transparent 55% 61%,currentColor 61% 66%,transparent 66% 73%,currentColor 73% 80%,transparent 80% 90%,currentColor 90% 100%)}
+.poster-square{left:1.6%;bottom:21%;width:clamp(13px,1.8vw,26px);aspect-ratio:1;background:currentColor}
+:has(#titles) .poster-barcode{top:76%}
+:has(#estimate) .poster-square{left:auto;right:2%;bottom:13%}
+.hero-title{color:var(--signal-lime)}
+#work .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,2.2rem)}
+#work .projects .case{grid-column:auto;display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);background:#191b16}
+.case-cover{overflow:hidden;background:#0d0e0b}
+.case-cover img{display:block;width:100%;aspect-ratio:404/316;object-fit:cover}
+#work .case .case-body{display:flex;flex-direction:column;padding:clamp(1rem,2.3vw,2rem)}
+.case-body .label{margin-bottom:.55rem;color:var(--signal-lime)}
+.case-body h3{line-height:1.07}
+.case-materials{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:auto;padding-top:.45rem}
+.case-materials a+a{margin-left:0}
+.case-materials video{width:100%;height:auto;max-height:13rem;margin-top:0}
+.case:target{outline:2px solid var(--signal-lime);outline-offset:3px}
+@media(min-width:1000px){.case-cover img{aspect-ratio:16/10}}
+@media(max-width:680px){
+  #work .projects{grid-template-columns:minmax(0,1fr)}
+  .hero-caption .channels button{width:28px}
+  .poster-barcode{width:23px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .poster-marks i,.poster-marks b{animation:mark-pulse 4s ease-in-out 2 alternate both}
+  .poster-marks i:nth-child(2n),.poster-square{animation-delay:.65s}
+  .poster-barcode{animation:barcode-rise .8s ease-out both}
+  .case-cover img{transition:transform .35s ease}
+  .case:hover .case-cover img,.case:focus-within .case-cover img{transform:scale(1.025)}
+}
+@keyframes mark-pulse{from{opacity:.45}to{opacity:1}}
+@keyframes barcode-rise{from{opacity:0;transform:translateY(8px) scaleX(.7)}to{opacity:1;transform:none}}

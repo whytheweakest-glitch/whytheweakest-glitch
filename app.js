@@ -209,7 +209,6 @@ function initializeCarousel() {
   const caseLink = document.querySelector('#case-link');
   const activeChannel = document.querySelector('#active-channel');
   const indicators = document.querySelector('.channels');
-  const toggle = document.querySelector('.slide-toggle');
   const progress = document.querySelector('.slide-track span');
   const slides = Object.entries(projects);
   const duration = 15000;
@@ -217,7 +216,8 @@ function initializeCarousel() {
   let index = 0;
   let timer;
   let animation;
-  let paused = motion.matches;
+  let hovered = false;
+  let focused = false;
   let touchStart;
   const buttons = slides.map(([, [name]], i) => {
     const button = document.createElement('button');
@@ -231,7 +231,7 @@ function initializeCarousel() {
   function schedule() {
     clearTimeout(timer);
     animation?.cancel();
-    if (paused || document.hidden) return;
+    if (motion.matches || hovered || focused || document.hidden) return;
     animation = progress.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], {
       duration, fill: 'forwards',
     });
@@ -245,21 +245,26 @@ function initializeCarousel() {
     signal.src = 'assets/' + id + '.jpg';
     signal.alt = alt;
     activeChannel.textContent = name;
-    caseLink.href = 'work.html#' + id;
+    caseLink.href = '#' + id;
     caseLink.textContent = 'Смотреть ' + name;
     hero.style.setProperty('--acid', accent);
     if (!motion.matches) signal.animate([{ opacity: .48 }, { opacity: 1 }], { duration: 280 });
     schedule();
   }
 
-  function updatePlayback() {
-    toggle.textContent = paused ? '▶' : 'Ⅱ';
-    toggle.setAttribute('aria-label', paused ? 'Запустить карусель' : 'Приостановить карусель');
+  hero.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    hovered = true;
     schedule();
-  }
-
-  toggle.addEventListener('click', () => { paused = !paused; updatePlayback(); });
-  motion.addEventListener('change', () => { paused = motion.matches; updatePlayback(); });
+  });
+  hero.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+  hero.addEventListener('focusin', () => { focused = true; schedule(); });
+  hero.addEventListener('focusout', event => {
+    if (hero.contains(event.relatedTarget)) return;
+    focused = false;
+    schedule();
+  });
+  motion.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
   signal.addEventListener('touchstart', event => { touchStart = event.changedTouches[0].clientX; }, { passive: true });
   signal.addEventListener('touchend', event => {
@@ -267,7 +272,6 @@ function initializeCarousel() {
     if (Math.abs(distance) >= 60) select((index + (distance < 0 ? 1 : slides.length - 1)) % slides.length);
   }, { passive: true });
   select(0);
-  updatePlayback();
 }
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -281,5 +285,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       observer.unobserve(entry.target);
     }
   }, { threshold: .12 });
-  document.querySelectorAll('.reveal, .split').forEach(element => observer.observe(element));
+  document.querySelectorAll('.reveal, .split, .hero-copy, .hero-art, .brand-banner').forEach(element => observer.observe(element));
 }
