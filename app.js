@@ -214,3 +214,29 @@ if ('IntersectionObserver' in window) {
   }, { threshold: .12 });
   document.querySelectorAll('.poster-marks > *, .frame-marks i').forEach(mark => markerObserver.observe(mark));
 }
+
+const casePreviews = document.querySelectorAll('.case-cover video');
+if (casePreviews.length && 'IntersectionObserver' in window) {
+  const visiblePreviews = new Set();
+
+  function updatePreview(video) {
+    if (!document.hidden && visiblePreviews.has(video)) {
+      video.play().catch(() => {
+        // Leave the native play control available when autoplay is blocked.
+      });
+    } else {
+      video.pause();
+    }
+  }
+
+  const previewObserver = new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio >= .4) visiblePreviews.add(target);
+      else visiblePreviews.delete(target);
+      updatePreview(target);
+    }
+  }, { threshold: .4 });
+
+  casePreviews.forEach(video => previewObserver.observe(video));
+  document.addEventListener('visibilitychange', () => visiblePreviews.forEach(updatePreview));
+}
