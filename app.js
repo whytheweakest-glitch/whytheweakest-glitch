@@ -221,6 +221,7 @@ function initializeCarousel() {
   let touchStart;
   let visible = !('IntersectionObserver' in window);
   let clipGeneration = 0;
+  let introPlayed = false;
   const buttons = slides.map(([, [name]], i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -258,7 +259,7 @@ function initializeCarousel() {
     stopClip();
     if (!visible || document.hidden) return;
     animation = progress.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
-      duration, fill: 'forwards', easing: motion.matches ? 'steps(15, end)' : 'linear',
+      duration, fill: 'forwards', easing: 'linear',
     });
     timer = setTimeout(() => select((index + 1) % slides.length), duration);
     playClip(slides[index][0]);
@@ -277,14 +278,23 @@ function initializeCarousel() {
     schedule();
   }
 
+  function showIntro() {
+    if (introPlayed) return;
+    introPlayed = true;
+    hero.classList.add('show-intro');
+  }
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
       const inView = entry.isIntersecting;
       if (inView === visible) return;
       visible = inView;
+      if (inView) showIntro();
       schedule();
     });
     observer.observe(stage);
+  } else {
+    showIntro();
   }
   motion.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
