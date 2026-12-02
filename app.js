@@ -6,106 +6,7 @@ const projects = {
 };
 
 if (document.querySelector('.hero')) initializeCarousel();
-if (document.querySelector('#title-form')) initializeTitles();
 if (document.querySelector('#estimate-form')) initializeEstimate();
-
-function initializeTitles() {
-  const titleForm = document.querySelector('#title-form');
-  const canvas = document.querySelector('#title-preview');
-  const ctx = canvas.getContext('2d');
-  const formats = {
-    square: [1080, 1080, 'Квадрат 1:1'],
-    story: [1080, 1920, 'Сторис 9:16'],
-    wide: [1920, 1080, 'Видеотитр 16:9'],
-  };
-  function wrap(text, width) {
-    const lines = [];
-    let line = '';
-    for (const word of text.split(/\s+/u)) {
-      if (line && ctx.measureText(line + ' ' + word).width > width) {
-        lines.push(line);
-        line = '';
-      }
-      if (ctx.measureText(word).width > width) {
-        for (const char of word) {
-          if (ctx.measureText(line + char).width > width && line) {
-            lines.push(line);
-            line = '';
-          }
-          line += char;
-        }
-      } else {
-        line += (line ? ' ' : '') + word;
-      }
-    }
-    return line ? [...lines, line] : lines;
-  }
-  function drawTitle() {
-    const input = Object.fromEntries(new FormData(titleForm));
-    const [w, h] = formats[input.format];
-    canvas.width = w;
-    canvas.height = h;
-    const acid = input.mode === 'acid';
-    const base = acid ? '#e7ff34' : '#151314';
-    const ink = acid ? '#12140e' : '#f1dedb';
-    const mark = acid ? '#12140e' : '#fa6458';
-    const margin = Math.round(Math.min(w, h) * .09);
-    ctx.fillStyle = base;
-    ctx.fillRect(0, 0, w, h);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, h * .88, w, h * .12);
-    ctx.clip();
-    ctx.fillStyle = mark;
-    for (let x = -100; x < w + 160; x += acid ? 90 : 175) {
-      ctx.beginPath();
-      ctx.moveTo(x, h);
-      ctx.lineTo(x + 115, h * .88);
-      ctx.lineTo(x + (acid ? 155 : 121), h * .88);
-      ctx.lineTo(x + (acid ? 40 : 6), h);
-      ctx.fill();
-    }
-    ctx.restore();
-    ctx.fillStyle = ink;
-    ctx.font = '700 43px system-ui, sans-serif';
-    ctx.fillText(input.artist.trim().toUpperCase(), margin, margin + 43, w - 2 * margin);
-    ctx.fillText(input.date.trim().toUpperCase(), margin, h * .83, w - 2 * margin);
-    const title = input.title.trim().toUpperCase() || 'ТВОЙ ТИТР';
-    let size = Math.round(Math.min(w, h) * .2);
-    let lines;
-    do {
-      ctx.font = `950 ${size}px system-ui, sans-serif`;
-      lines = wrap(title, w - 2 * margin);
-      if (size * lines.length < h * .46) break;
-      size -= 3;
-    } while (size > 38);
-    const top = h * .49 - (lines.length - 1) * size * .47;
-    lines.forEach((line, index) => ctx.fillText(line, margin, top + index * size * .94, w - 2 * margin));
-  }
-  titleForm.addEventListener('input', drawTitle);
-  titleForm.addEventListener('submit', event => event.preventDefault());
-  drawTitle();
-  document.querySelector('#download').addEventListener('click', () => {
-    canvas.toBlob(blob => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'whytheweekest-title.png';
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
-  });
-
-
-  document.querySelector('#transfer').addEventListener('click', () => {
-    const values = Object.fromEntries(new FormData(titleForm));
-    sessionStorage.setItem('wtw-title-brief', JSON.stringify({
-      title: values.title, format: values.format, formatLabel: formats[values.format][2],
-    }));
-    location.href = 'estimate.html';
-  });
-}
 
 function initializeEstimate() {
   const config = document.querySelector('meta[name="estimate-api"]')?.content;
@@ -116,7 +17,6 @@ function initializeEstimate() {
   const telegram = document.querySelector('#telegram');
   const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2 });
   let estimate;
-  let format;
   let generation = 0;
   function message() {
     const values = Object.fromEntries(new FormData(form));
@@ -124,7 +24,6 @@ function initializeEstimate() {
     return [
       'Привет! Хочу обсудить проект' + (values.project.trim() ? ' «' + values.project.trim() + '».' : '.'),
       'Услуга: ' + service,
-      format && 'Формат: ' + format,
       values.service !== 'custom' && `Объём: ${values.quantity} × ${values.seconds} сек.`,
       values.deadline && 'Срок: ' + values.deadline.split('-').reverse().join('.'),
       'Предварительная оценка: ' + (estimate ? money.format(estimate.total) : 'уточняется'),
@@ -145,17 +44,6 @@ function initializeEstimate() {
     refreshTelegram();
   }
   form.addEventListener('input', clearEstimate);
-  function restoreTitleBrief() {
-    const raw = sessionStorage.getItem("wtw-title-brief");
-    if (!raw) return;
-    sessionStorage.removeItem("wtw-title-brief");
-    const input = JSON.parse(raw);
-    form.elements.project.value = input.title;
-    form.elements.service.value = input.format === 'wide' ? 'titles' : 'type';
-    format = input.formatLabel;
-    clearEstimate();
-  }
-  restoreTitleBrief();
   form.addEventListener('submit', async event => {
     event.preventDefault();
     clearEstimate();
