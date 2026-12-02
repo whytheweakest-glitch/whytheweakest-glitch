@@ -1,6 +1,6 @@
 const projects = {
   die4am: ['die4am', '#e7ff34', 'Магнитола в жёлто-чёрной графике die4am'],
-  silentweb: ['Silentweb', '#78db61', 'Редакционная система Silentweb'],
+  silentweb: ['Silentweb', '#78db61', 'Мобильный обзор Splinter Cell в айдентике Silentweb', 'silentweb-cover.webp'],
   rassvet: ['RASSVET', '#c4b8ff', 'Спутник в CGI-фильме RASSVET'],
   skeletons: ['SKELETONS', '#ff857d', 'Ночная процессия в лунном свете'],
 };
@@ -155,9 +155,9 @@ function initializeCarousel() {
 
   function select(next) {
     index = next;
-    const [id, [name, accent, alt]] = slides[index];
+    const [id, [name, accent, alt, cover = id + '.jpg']] = slides[index];
     buttons.forEach((button, i) => button.setAttribute('aria-current', i === index ? 'true' : 'false'));
-    signal.src = 'assets/' + id + '.jpg';
+    signal.src = 'assets/' + cover;
     signal.alt = alt;
     caseLink.href = '#' + id;
     caseLink.setAttribute('aria-label', 'Смотреть проект ' + name);
