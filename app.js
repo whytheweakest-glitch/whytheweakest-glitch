@@ -256,9 +256,9 @@ function initializeCarousel() {
     clearTimeout(timer);
     animation?.cancel();
     stopClip();
-    if (motion.matches || !visible || document.hidden) return;
+    if (!visible || document.hidden) return;
     animation = progress.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
-      duration, fill: 'forwards', easing: 'linear',
+      duration, fill: 'forwards', easing: motion.matches ? 'steps(15, end)' : 'linear',
     });
     timer = setTimeout(() => select((index + 1) % slides.length), duration);
     playClip(slides[index][0]);
