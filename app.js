@@ -205,20 +205,22 @@ function initializeEstimate() {
 
 function initializeCarousel() {
   const hero = document.querySelector('.hero');
+  const stage = document.querySelector('.hero-art');
   const signal = document.querySelector('#signal');
+  const video = document.querySelector('#signal-video');
   const caseLink = document.querySelector('#case-link');
-  const activeChannel = document.querySelector('#active-channel');
   const indicators = document.querySelector('.channels');
   const progress = document.querySelector('.slide-track span');
+  const clips = new Set(['die4am', 'rassvet', 'skeletons']);
   const slides = Object.entries(projects);
   const duration = 15000;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
   let timer;
   let animation;
-  let hovered = false;
-  let focused = false;
   let touchStart;
+  let visible = !('IntersectionObserver' in window);
+  let clipGeneration = 0;
   const buttons = slides.map(([, [name]], i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -228,14 +230,38 @@ function initializeCarousel() {
     return button;
   });
 
+  function stopClip() {
+    clipGeneration++;
+    video.pause();
+    video.hidden = true;
+    if (video.hasAttribute('src')) {
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+
+  function playClip(id) {
+    if (!clips.has(id)) return;
+    const generation = ++clipGeneration;
+    video.muted = true;
+    video.src = 'assets/' + id + '.mp4';
+    video.play().then(() => {
+      if (generation === clipGeneration) video.hidden = false;
+    }).catch(() => {
+      if (generation === clipGeneration) stopClip();
+    });
+  }
+
   function schedule() {
     clearTimeout(timer);
     animation?.cancel();
-    if (motion.matches || hovered || focused || document.hidden) return;
-    animation = progress.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], {
-      duration, fill: 'forwards',
+    stopClip();
+    if (motion.matches || !visible || document.hidden) return;
+    animation = progress.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+      duration, fill: 'forwards', easing: 'linear',
     });
     timer = setTimeout(() => select((index + 1) % slides.length), duration);
+    playClip(slides[index][0]);
   }
 
   function select(next) {
@@ -244,30 +270,26 @@ function initializeCarousel() {
     buttons.forEach((button, i) => button.setAttribute('aria-current', i === index ? 'true' : 'false'));
     signal.src = 'assets/' + id + '.jpg';
     signal.alt = alt;
-    activeChannel.textContent = name;
     caseLink.href = '#' + id;
-    caseLink.textContent = 'Смотреть ' + name;
+    caseLink.setAttribute('aria-label', 'Смотреть проект ' + name);
     hero.style.setProperty('--acid', accent);
     if (!motion.matches) signal.animate([{ opacity: .48 }, { opacity: 1 }], { duration: 280 });
     schedule();
   }
 
-  hero.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'touch') return;
-    hovered = true;
-    schedule();
-  });
-  hero.addEventListener('pointerleave', () => { hovered = false; schedule(); });
-  hero.addEventListener('focusin', () => { focused = true; schedule(); });
-  hero.addEventListener('focusout', event => {
-    if (hero.contains(event.relatedTarget)) return;
-    focused = false;
-    schedule();
-  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      const inView = entry.isIntersecting;
+      if (inView === visible) return;
+      visible = inView;
+      schedule();
+    });
+    observer.observe(stage);
+  }
   motion.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
-  signal.addEventListener('touchstart', event => { touchStart = event.changedTouches[0].clientX; }, { passive: true });
-  signal.addEventListener('touchend', event => {
+  stage.addEventListener('touchstart', event => { touchStart = event.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', event => {
     const distance = event.changedTouches[0].clientX - touchStart;
     if (Math.abs(distance) >= 60) select((index + (distance < 0 ? 1 : slides.length - 1)) % slides.length);
   }, { passive: true });
@@ -285,5 +307,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       observer.unobserve(entry.target);
     }
   }, { threshold: .12 });
-  document.querySelectorAll('.reveal, .split, .hero-copy, .hero-art, .brand-banner').forEach(element => observer.observe(element));
+  document.querySelectorAll('.reveal, .split, .hero-copy, .preview-frame, .brand-banner, .poster-marks i, .poster-marks b').forEach(element => observer.observe(element));
 }
