@@ -34,7 +34,7 @@ for (const item of products) {
   require(!item.collection || collectionById.has(item.collection), 'Unknown collection: ' + item.id);
   require(item.categories.length && item.categories.every(category => categories.includes(category)), 'Unknown category: ' + item.id);
   if (!published.includes(item)) continue;
-  require(item.gallery.length && item.gallery.every(view => asset(view.image) && !view.image.endsWith('.zip') && view.alt && view.label), 'Missing gallery: ' + item.id);
+  require((item.status === 'coming-soon' || item.gallery.length) && item.gallery.every(view => asset(view.image) && !view.image.endsWith('.zip') && view.alt && view.label), 'Missing gallery: ' + item.id);
   require(item.price === null || (Number.isFinite(item.price.amount) && item.price.amount >= 0 && /^[A-Z]{3}$/.test(item.price.currency)), 'Invalid price: ' + item.id);
   require(item.categories.includes('Free') === isFree(item), 'Free category and price must agree: ' + item.id);
   require(!item.download || (isFree(item) && item.status === 'available' && asset(item.download) && item.download.endsWith('.zip')), 'Only available free ZIPs may have a public download: ' + item.id);
@@ -59,7 +59,7 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=signal-1"><link rel="stylesheet" href="${prefix}supply.css?v=supply-1">
+<link rel="stylesheet" href="${prefix}style.css?v=analog-2"><link rel="stylesheet" href="${prefix}supply.css?v=analog-2">
 <script src="${prefix}app.js?v=supply-1" defer></script><script src="${prefix}supply/client.mjs?v=supply-1" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
@@ -72,10 +72,26 @@ const badge = status => `<span class="supply-status" data-status="${status}">${s
 const collectionLink = collection => 'collection-' + collection.id + '.html';
 const productLink = product => 'product-' + product.id + '.html';
 const featuredImage = published.find(product => product.collection === featured.id)?.gallery[0];
+const mystery = '<span class="supply-mystery" aria-hidden="true"><span>?</span></span>';
+
+function comingSoon(route, title, description, collection, productId) {
+  const handle = collection?.notify;
+  require(!handle || /^[A-Za-z0-9_]{5,32}$/.test(handle), 'Invalid Telegram handle');
+  const draft = encodeURIComponent('Привет! Оповести меня, пожалуйста, когда будет доступен ' + (collection?.title ?? title) + '.');
+  const notify = handle ? `<a class="button" href="https://t.me/${handle}?text=${draft}" aria-label="Оповестить, когда станет доступно, через Telegram">Оповестить, когда станет доступно</a>` : '';
+  page(route, title, description, `
+<section class="supply-detail supply-wait"${productId ? ` data-product="${productId}"` : ''}>
+<h1>${escape(title)}</h1>
+${mystery}
+<p>Ждём релиза.</p>
+${notify}
+</section>`, '../');
+}
+
 function cards(items, prefix) {
   return items.map(item => `<li class="supply-card reveal" data-categories="${escape(item.categories.join('|'))}">
 <a href="${prefix}supply/${productLink(item)}">
-<img width="640" height="640" loading="lazy" decoding="async" src="${prefix}assets/supply/${item.gallery[0].image}" alt="">
+${item.status === 'coming-soon' ? mystery : `<img width="640" height="640" loading="lazy" decoding="async" src="${prefix}assets/supply/${item.gallery[0].image}" alt="">`}
 <div class="supply-card-copy">${badge(item.status)}<h3>${escape(item.title)}</h3>
 <p>${escape(item.categories.join(' / '))}</p><strong>${escape(priceText(item))}</strong></div></a></li>`).join('\n');
 }
@@ -83,7 +99,7 @@ page('supply.html', 'Creative Supply', 'Цифровые текстуры, ки�
 <section class="supply-hero">
 <div class="supply-hero-copy"><p class="hero-tag">WHYTHEWEEKEST</p><h1>CREATIVE<br>SUPPLY</h1><p>Цифровые материалы для дизайна и моушена.</p><a class="button" href="#catalog">Открыть каталог</a></div>
 <a class="supply-drop" href="supply/${collectionLink(featured)}">
-${featuredImage ? `<img width="640" height="640" fetchpriority="high" src="assets/supply/${featuredImage.image}" alt="">` : ''}
+${featured.status === 'coming-soon' ? mystery : featuredImage ? `<img width="640" height="640" fetchpriority="high" src="assets/supply/${featuredImage.image}" alt="">` : ''}
 <div>${badge(featured.status)}<h2>${escape(featured.title)}</h2></div></a>
 </section>
 <section class="supply-catalog" id="catalog">
@@ -98,6 +114,10 @@ ${['Все', ...categories].map((category, i) => `<button type="button" data-cat
 <ul>${publicCollections.map(item => `<li><a href="supply/${collectionLink(item)}">${escape(item.title)}</a> ${badge(item.status)}</li>`).join('')}</ul></section>`, '');
 
 for (const collection of publicCollections) {
+  if (collection.status === 'coming-soon') {
+    comingSoon('supply/' + collectionLink(collection), collection.title, collection.description, collection);
+    continue;
+  }
   const items = published.filter(item => item.collection === collection.id);
   page('supply/' + collectionLink(collection), collection.title, collection.description, `
 <section class="supply-detail"><a class="supply-back" href="../supply.html">Каталог SUPPLY</a>
@@ -106,6 +126,10 @@ ${badge(collection.status)}<h1>${escape(collection.title)}</h1><p>${escape(colle
 }
 for (const item of published) {
   const collection = collectionById.get(item.collection);
+  if (item.status === 'coming-soon') {
+    comingSoon('supply/' + productLink(item), item.title, item.description, collection, item.id);
+    continue;
+  }
   const gallery = item.gallery.map((view, i) => `<figure${i ? ' hidden' : ''}>
 <img width="640" height="640" loading="${i ? 'lazy' : 'eager'}" src="../assets/supply/${view.image}" alt="${escape(view.alt)}">
 <figcaption>${escape(view.label)}</figcaption></figure>`).join('');
