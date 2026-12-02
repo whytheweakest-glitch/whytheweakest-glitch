@@ -317,5 +317,12 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       observer.unobserve(entry.target);
     }
   }, { threshold: .12 });
-  document.querySelectorAll('.reveal, .split, .hero-copy, .preview-frame, .brand-banner, .poster-marks i, .poster-marks b').forEach(element => observer.observe(element));
+  document.querySelectorAll('.reveal, .split, .hero-copy, .preview-frame, .brand-banner').forEach(element => observer.observe(element));
+}
+
+if ('IntersectionObserver' in window) {
+  const markerObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('mark-visible', entry.isIntersecting);
+  }, { threshold: .12 });
+  document.querySelectorAll('.poster-marks > *, .frame-marks i').forEach(mark => markerObserver.observe(mark));
 }

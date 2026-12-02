@@ -173,3 +173,31 @@ main>section{position:relative}
 .show-intro .frame-marks i:nth-child(3),.poster-square{animation-delay:.8s}
 @keyframes type-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes mark-signal{from{opacity:.48;translate:0 0}to{opacity:1;translate:0 -4px}}
+
+/* Keep the graphic signals above section backgrounds and outside the content flow. */
+.poster-marks{z-index:2}
+.poster-marks i,.poster-marks b{opacity:.68}
+.poster-marks .poster-barcode{right:.8%;height:34px}
+.poster-marks .poster-square{left:.65%;bottom:18%}
+.poster-marks i:nth-child(5){right:1.55%}
+:has(#estimate) .poster-square{right:1%;left:auto}
+.show-intro .frame-marks i,.poster-marks i,.poster-marks b{animation:none}
+.poster-marks .mark-visible,.show-intro .frame-marks .mark-visible{animation:mark-repeat 2.8s ease-in-out infinite alternate both}
+.poster-marks .poster-barcode.mark-visible{animation:barcode-repeat 3.2s ease-in-out infinite alternate both}
+.poster-marks .mark-visible:nth-child(2n),.show-intro .frame-marks .mark-visible:nth-child(2n){animation-delay:.45s}
+@keyframes mark-repeat{0%{opacity:.48;translate:0 6px}100%{opacity:1;translate:0 -6px}}
+@keyframes barcode-repeat{0%{opacity:.55;scale:.7 1;translate:0 4px}100%{opacity:1;scale:1;translate:0 -4px}}
+.behance-archive{margin-top:clamp(2rem,4vw,4.5rem)}
+.behance-archive h3{margin-bottom:1.15rem;line-height:1.05}
+.behance-archive ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding:0;margin:0;list-style:none}
+.behance-archive a{min-height:8rem;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;padding:1rem;border:1px solid var(--line);background:#191b16;text-decoration:none}
+.behance-archive a:hover,.behance-archive a:focus-visible{border-color:var(--signal-lime)}
+.behance-archive span{font-size:.875rem;color:var(--signal-lime)}
+.behance-archive strong{font-size:clamp(1rem,2vw,1.35rem);line-height:1.2}
+@media(max-width:850px){.behance-archive ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){
+  .behance-archive ul{grid-template-columns:1fr}
+  .behance-archive a{min-height:5.5rem}
+  .poster-marks .poster-barcode{width:12px}
+  .poster-marks .poster-square{width:8px}
+}
