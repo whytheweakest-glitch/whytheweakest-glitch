@@ -215,3 +215,8 @@ main>section{position:relative}
   .show-intro .frame-marks .mark-visible,
   .poster-marks .poster-barcode.mark-visible{animation:none}
 }
+
+.case-cover video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:404/316;object-fit:contain;background:#0d0e0b}
+@media(min-width:1000px){.case-cover video{aspect-ratio:16/10}}
+.behance-archive a:has(.behance-cover){justify-content:flex-start}
+.behance-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#111210}

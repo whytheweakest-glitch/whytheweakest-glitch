@@ -59,7 +59,7 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=analog-2"><link rel="stylesheet" href="${prefix}supply.css?v=analog-2">
+<link rel="stylesheet" href="${prefix}style.css?v=analog-2"><link rel="stylesheet" href="${prefix}supply.css?v=mystery-1">
 <script src="${prefix}app.js?v=supply-1" defer></script><script src="${prefix}supply/client.mjs?v=supply-1" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
@@ -81,9 +81,8 @@ function comingSoon(route, title, description, collection, productId) {
   const notify = handle ? `<a class="button" href="https://t.me/${handle}?text=${draft}" aria-label="Оповестить, когда станет доступно, через Telegram">Оповестить, когда станет доступно</a>` : '';
   page(route, title, description, `
 <section class="supply-detail supply-wait"${productId ? ` data-product="${productId}"` : ''}>
-<h1>${escape(title)}</h1>
+<h1 class="supply-sr-only">${escape(title)}</h1>
 ${mystery}
-<p>Ждём релиза.</p>
 ${notify}
 </section>`, '../');
 }
