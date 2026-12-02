@@ -1,0 +1,44 @@
+{
+  "categories": ["Textures", "Brushes", "Graphics", "Mockups", "3D Assets", "Bundles", "Free"],
+  "featuredCollection": "analog-italia",
+  "collections": [
+    {
+      "id": "analog-italia",
+      "title": "DROP 001 — ANALOG / ITALIA",
+      "description": "Первая коллекция CREATIVE SUPPLY. В основе — тёплая бумага, графитовая пыль и красная печатная краска. Ниже — визуальные пробы.",
+      "status": "coming-soon"
+    }
+  ],
+  "products": [
+    {
+      "id": "analog-italia",
+      "collection": "analog-italia",
+      "title": "ANALOG / ITALIA",
+      "categories": ["Textures", "Bundles"],
+      "status": "coming-soon",
+      "description": "Коллекция фактур для постеров, айдентики и цифровых коллажей. В галерее — три пробы поверхности. Состав, параметры файлов и условия лицензии будут опубликованы к релизу.",
+      "formats": [],
+      "license": null,
+      "price": null,
+      "gallery": [
+        {"image":"oxide.webp","alt":"Красная зернистая фактура","label":"Oxide"},
+        {"image":"graphite.webp","alt":"Тёмная графитовая фактура","label":"Graphite"},
+        {"image":"ivory.webp","alt":"Светлая зернистая бумага","label":"Ivory"}
+      ]
+    },
+    {
+      "id": "ivory-paper",
+      "title": "Ivory Paper",
+      "categories": ["Textures", "Free"],
+      "status": "available",
+      "description": "Светлая бумажная фактура с мягким зерном и неравномерным тоном. Подходит для фонов, печатной графики и наложения на постеры.",
+      "formats": ["PNG · 1024 × 1024 · RGB", "Архив ZIP с лицензией"],
+      "license": "Разрешено изменять текстуру и использовать её в личных и коммерческих работах. Запрещены перепродажа и распространение текстуры как самостоятельного файла или ассета. Указание автора по желанию.",
+      "price": {"amount": 0, "currency": "RUB"},
+      "download": "ivory-paper.zip",
+      "gallery": [
+        {"image":"ivory.webp","alt":"Светлая зернистая бумага Ivory Paper","label":"Ivory"}
+      ]
+    }
+  ]
+}
