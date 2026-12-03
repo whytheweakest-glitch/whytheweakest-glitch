@@ -220,3 +220,38 @@ main>section{position:relative}
 @media(min-width:1000px){.case-cover video{aspect-ratio:16/10}}
 .behance-archive a:has(.behance-cover){justify-content:flex-start}
 .behance-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#111210}
+
+:root{--surface-edge:#535943;--contact-ease:cubic-bezier(.2,.8,.2,1)}
+:where(.button,.supply-filters button,.supply-gallery-tabs button){box-shadow:0 3px 0 #070906}
+:where(.button,.supply-filters button,.supply-gallery-tabs button):active{box-shadow:0 1px 0 #070906;filter:brightness(.88)}
+.case-cover,.preview-frame{outline:1px solid var(--surface-edge);outline-offset:-1px}
+.preview-frame::before{width:3.65rem;box-shadow:0 0 8px #bfff0050}
+.preview-controls .channels button::after{transition:background-color .15s,box-shadow .15s}
+.preview-controls .channels button[aria-current=true]::after{box-shadow:0 0 0 3px #bfff0029}
+.preview-controls .channels button:active::after{background:currentColor}
+#work .projects .case:focus-within{border-color:var(--signal-lime)}
+.behance-cover{aspect-ratio:808/632}
+.poster-marks .poster-barcode{height:36px;width:32px}
+.poster-marks .poster-square{width:13px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  :where(.button,.supply-filters button,.supply-gallery-tabs button,.behance-archive a,.supply-card a){
+    transition:translate .18s var(--contact-ease),border-color .18s,color .18s,box-shadow .18s,filter .18s;
+  }
+  :where(.button,.behance-archive a,.supply-card a):hover{translate:0 -2px}
+  #work .projects .case{transition:border-color .2s,box-shadow .2s}
+  #work .projects .case:hover{border-color:#74814e;box-shadow:0 4px 0 #0c0d09}
+}
+@media (prefers-reduced-motion:no-preference){
+  :where(.button,.supply-filters button,.supply-gallery-tabs button):active{translate:0 2px}
+  .poster-marks .mark-visible,.show-intro .frame-marks .mark-visible{animation-duration:4.7s}
+  .poster-marks .poster-barcode.mark-visible{animation:contact-scan 5.2s steps(6,end) infinite .25s}
+}
+@keyframes contact-scan{
+  0%,32%,100%{opacity:.82;clip-path:inset(0)}
+  9%{opacity:.65;clip-path:inset(0 72% 0 0)}
+  25%{opacity:1;clip-path:inset(0)}
+}
+@media(max-width:680px){
+  .poster-marks .poster-barcode{width:15px}
+  .poster-marks .poster-square{width:9px}
+}

@@ -154,6 +154,7 @@ function initializeCarousel() {
   }
 
   function select(next) {
+    const direction = next === (index + slides.length - 1) % slides.length ? -1 : 1;
     index = next;
     const [id, [name, accent, alt, cover = id + '.jpg']] = slides[index];
     buttons.forEach((button, i) => button.setAttribute('aria-current', i === index ? 'true' : 'false'));
@@ -162,7 +163,13 @@ function initializeCarousel() {
     caseLink.href = '#' + id;
     caseLink.setAttribute('aria-label', 'Смотреть проект ' + name);
     hero.style.setProperty('--acid', accent);
-    if (!motion.matches) signal.animate([{ opacity: .48 }, { opacity: 1 }], { duration: 280 });
+    if (!motion.matches) {
+      stage.getAnimations().forEach(effect => effect.cancel());
+      stage.animate([
+        { opacity: .63, translate: `${direction * 8}px 0` },
+        { opacity: 1, translate: '0 0' },
+      ], { duration: 280, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    }
     schedule();
   }
 
@@ -191,6 +198,13 @@ function initializeCarousel() {
     const distance = event.changedTouches[0].clientX - touchStart;
     if (Math.abs(distance) >= 60) select((index + (distance < 0 ? 1 : slides.length - 1)) % slides.length);
   }, { passive: true });
+  indicators.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const next = (index + (event.key === 'ArrowRight' ? 1 : slides.length - 1)) % slides.length;
+    select(next);
+    buttons[next].focus();
+  });
   select(0);
 }
 
@@ -199,9 +213,9 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.animate([
-        { opacity: .45, transform: 'translateY(12px)' },
+        { opacity: .35, transform: 'translateY(20px)' },
         { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 340, easing: 'ease-out' });
+      ], { duration: 450, easing: 'cubic-bezier(.16, 1, .3, 1)' });
       observer.unobserve(entry.target);
     }
   }, { threshold: .12 });
