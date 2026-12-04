@@ -219,7 +219,16 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       observer.unobserve(entry.target);
     }
   }, { threshold: .12 });
-  document.querySelectorAll('.reveal, .split, .hero-copy, .preview-frame, .brand-banner').forEach(element => observer.observe(element));
+  document.querySelectorAll('.reveal, .split, .hero-copy, .preview-frame, .brand-banner').forEach(element => {
+    if (!element.matches('.case, .behance-archive li')) observer.observe(element);
+  });
+}
+
+if ('IntersectionObserver' in window && !CSS.supports('animation-timeline: view()')) {
+  const caseObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('case-entered', entry.isIntersecting);
+  }, { threshold: .12 });
+  document.querySelectorAll('.case, .behance-archive li').forEach(card => caseObserver.observe(card));
 }
 
 if ('IntersectionObserver' in window) {
