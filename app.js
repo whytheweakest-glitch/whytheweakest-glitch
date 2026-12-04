@@ -224,10 +224,10 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   });
 }
 
-if ('IntersectionObserver' in window && !CSS.supports('animation-timeline: view()')) {
+if ('IntersectionObserver' in window) {
   const caseObserver = new IntersectionObserver(entries => {
     for (const entry of entries) entry.target.classList.toggle('case-entered', entry.isIntersecting);
-  }, { threshold: .12 });
+  });
   document.querySelectorAll('.case, .behance-archive li').forEach(card => caseObserver.observe(card));
 }
 

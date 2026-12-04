@@ -194,28 +194,10 @@ main>section{position:relative}
 .poster-marks i:nth-child(5){top:40%;right:1.5%}
 .poster-marks .poster-barcode{top:68%;right:1%;width:28px;height:28px}
 .poster-marks .poster-square{left:1%;bottom:21%;width:10px}
-.poster-marks .mark-visible,
-.show-intro .frame-marks .mark-visible,
-.poster-marks .poster-barcode.mark-visible{animation:analog-register 6s steps(1,end) infinite}
-.poster-marks .mark-visible:nth-child(even),
-.show-intro .frame-marks .mark-visible:nth-child(even){animation-delay:.72s}
-.poster-marks .poster-barcode.mark-visible{animation-delay:1.1s}
-@keyframes analog-register{
-  0%,29%,100%{opacity:.82;translate:0 0;clip-path:inset(0)}
-  15%{opacity:.28;translate:-4px 0;clip-path:inset(0 15% 34% 0)}
-  19%{opacity:1;translate:5px -1px;clip-path:inset(36% 0 0 0)}
-  24%{opacity:.62;translate:-1px 1px;clip-path:inset(0)}
-}
 @media(max-width:680px){
   .poster-marks .poster-barcode{width:12px}
   .poster-marks .poster-square{width:7px}
 }
-@media(prefers-reduced-motion:reduce){
-  .poster-marks .mark-visible,
-  .show-intro .frame-marks .mark-visible,
-  .poster-marks .poster-barcode.mark-visible{animation:none}
-}
-
 .case-cover video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:404/316;object-fit:contain;background:#0d0e0b}
 @media(min-width:1000px){.case-cover video{aspect-ratio:16/10}}
 .behance-archive a:has(.behance-cover){justify-content:flex-start}
@@ -243,42 +225,38 @@ main>section{position:relative}
 }
 @media (prefers-reduced-motion:no-preference){
   :where(.button,.supply-filters button,.supply-gallery-tabs button):active{translate:0 2px}
-  .poster-marks .mark-visible,.show-intro .frame-marks .mark-visible{animation-duration:4.7s}
-  .poster-marks .poster-barcode.mark-visible{animation:contact-scan 5.2s steps(6,end) infinite .25s}
-}
-@keyframes contact-scan{
-  0%,32%,100%{opacity:.82;clip-path:inset(0)}
-  9%{opacity:.65;clip-path:inset(0 72% 0 0)}
-  25%{opacity:1;clip-path:inset(0)}
 }
 @media(max-width:680px){
   .poster-marks .poster-barcode{width:15px}
   .poster-marks .poster-square{width:9px}
 }
 
-@keyframes case-scroll-in {
-  from { opacity: .14; translate: 0 26px; }
-  to { opacity: 1; translate: 0 0; }
+.case-entered {
+  animation: case-arrive 1.15s cubic-bezier(.2,.7,.25,1) both;
 }
-@keyframes case-scroll-fade {
-  from { opacity: .35; }
+.case-entered:focus-within { animation: none; }
+
+@keyframes case-arrive {
+  0% { opacity: .13; translate: 0 34px; }
+  100% { opacity: 1; translate: 0 0; }
+}
+@keyframes case-arrive-fade {
+  from { opacity: .2; }
   to { opacity: 1; }
 }
-@supports (animation-timeline: view()) {
-  :is(.case,.behance-archive li) {
-    animation: case-scroll-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 65%;
-  }
-  :is(.case,.behance-archive li):is(:focus-within,:target) { animation: none; }
-  @media (prefers-reduced-motion: reduce) {
-    :is(.case,.behance-archive li) { animation-name: case-scroll-fade; }
-  }
+@media (prefers-reduced-motion: reduce) {
+  .case-entered { animation-name: case-arrive-fade; }
 }
-@supports not (animation-timeline: view()) {
-  .case-entered { animation: case-scroll-in .55s cubic-bezier(.16,1,.3,1) both; }
-  .case-entered:is(:focus-within,:target) { animation: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .case-entered { animation-name: case-scroll-fade; }
-  }
+
+.poster-marks .mark-visible,
+.frame-marks .mark-visible {
+  animation: poster-blink 5s ease-in-out infinite;
+}
+.poster-marks .mark-visible:nth-child(even),
+.frame-marks .mark-visible:nth-child(even) { animation-delay: .35s; }
+.poster-marks .poster-barcode.mark-visible { animation-delay: .65s; }
+
+@keyframes poster-blink {
+  0%, 19%, 100% { opacity: .82; }
+  8% { opacity: .39; }
 }
