@@ -226,8 +226,11 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 
 if ('IntersectionObserver' in window) {
   const caseObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) entry.target.classList.toggle('case-entered', entry.isIntersecting);
-  });
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .12) entry.target.classList.add('case-entered');
+      else if (!entry.isIntersecting) entry.target.classList.remove('case-entered');
+    }
+  }, { threshold: [0, .12] });
   document.querySelectorAll('.case, .behance-archive li').forEach(card => caseObserver.observe(card));
 }
 
