@@ -251,7 +251,8 @@ if (casePreviews.length && 'IntersectionObserver' in window) {
         animation.playState === 'running' && /^case-arrive/.test(animation.animationName ?? '')
       );
       if (entrance) {
-        entrance.finished.then(() => updatePreview(video)).catch(() => {});
+        const resume = () => updatePreview(video);
+        entrance.finished.then(resume, resume);
         return;
       }
       video.play().catch(() => {
