@@ -247,6 +247,13 @@ if (casePreviews.length && 'IntersectionObserver' in window) {
 
   function updatePreview(video) {
     if (!document.hidden && visiblePreviews.has(video)) {
+      const entrance = video.closest('article').getAnimations().find(animation =>
+        animation.playState === 'running' && /^case-arrive/.test(animation.animationName ?? '')
+      );
+      if (entrance) {
+        entrance.finished.then(() => updatePreview(video)).catch(() => {});
+        return;
+      }
       video.play().catch(() => {
         // Leave the native play control available when autoplay is blocked.
       });

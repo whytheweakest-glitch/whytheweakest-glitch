@@ -231,34 +231,34 @@ main>section{position:relative}
   .poster-marks .poster-square{width:9px}
 }
 
-.case-entered {
-  animation: case-arrive 1.55s cubic-bezier(.33,.1,.25,1) both;
+#work :is(article.case, .behance-archive li).case-entered {
+  animation: case-arrive 1.3s cubic-bezier(.3,.06,.24,1) both;
 }
-.case-entered:focus-within { animation: none; }
+#work .case-entered:has(:focus-visible) { animation: none; }
 
 @keyframes case-arrive {
-  0% { opacity: .08; translate: 0 44px; }
+  0% { opacity: 0; translate: 0 38px; }
   100% { opacity: 1; translate: 0 0; }
 }
 @keyframes case-arrive-fade {
-  from { opacity: .10; }
+  from { opacity: 0; }
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .case-entered { animation-name: case-arrive-fade; }
+  #work :is(article.case, .behance-archive li).case-entered { animation-name: case-arrive-fade; }
 }
 
 .poster-marks .mark-visible,
 .frame-marks .mark-visible {
-  animation: poster-blink 5s ease-in-out infinite;
+  animation: poster-blink 5s steps(1,end) infinite;
 }
 .poster-marks .mark-visible:nth-child(even),
 .frame-marks .mark-visible:nth-child(even) { animation-delay: .35s; }
 .poster-marks .poster-barcode.mark-visible { animation-delay: .65s; }
 
 @keyframes poster-blink {
-  0%, 19%, 100% { opacity: .82; }
-  8% { opacity: .39; }
+  0%, 8%, 100% { opacity: 1; }
+  4% { opacity: 0; }
 }
 
 .work-signal {
@@ -275,7 +275,7 @@ main>section{position:relative}
   height:12px;
   opacity:.88;
   background:currentColor;
-  animation:work-mark-breathe 5s ease-in-out infinite;
+  animation:poster-blink 5s steps(1,end) infinite;
 }
 .work-signal i:nth-child(2) {
   flex:1;
@@ -292,8 +292,4 @@ main>section{position:relative}
 .work-signal i:last-child {
   background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;
   animation-delay:.45s;
-}
-@keyframes work-mark-breathe {
-  0%,32%,100% { opacity:.9; }
-  14% { opacity:.24; }
 }
