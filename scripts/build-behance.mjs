@@ -18,7 +18,7 @@ const cards = projects.map(({ project, title, field, cover }) => {
     throw new Error('Invalid or duplicate Behance project: ' + project);
   }
   ids.add(match[1]);
-  return `<li class="reveal"><a href="https://www.behance.net/gallery/${project}"><img class="behance-cover" src="assets/behance/${cover}" alt="" loading="lazy" decoding="async"><span>${escape(field)}</span><strong>${escape(title)}</strong></a></li>`;
+  return `<li class="reveal"><a href="https://www.behance.net/gallery/${project}"><img class="behance-cover" src="assets/behance/${cover}" alt="" loading="lazy" decoding="async"><strong>${escape(title)}</strong><span>${escape(field)}</span></a></li>`;
 });
 const output = html.replace(marker, () => '<!-- behance:start -->\n' + cards.join('\n') + '\n<!-- behance:end -->');
 if (process.argv.includes('--check')) {
