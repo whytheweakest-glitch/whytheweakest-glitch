@@ -1,10 +1,12 @@
 import { beginCheckout, track } from './commerce.mjs';
 
-const filters = document.querySelector('.supply-filters');
-if (filters) {
+const filterMenu = document.querySelector('.supply-filter-menu');
+if (filterMenu) {
+  const toggle = filterMenu.querySelector('summary');
+  const active = filterMenu.querySelector('[data-active-filter]');
   const cards = [...document.querySelectorAll('.supply-card')];
   const empty = document.querySelector('.supply-empty');
-  const buttons = [...filters.querySelectorAll('button')];
+  const buttons = [...filterMenu.querySelectorAll('button[data-category]')];
   function filter(category) {
     let count = 0;
     for (const card of cards) {
@@ -14,8 +16,23 @@ if (filters) {
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.category === category));
     empty.hidden = count > 0;
   }
-  filters.hidden = false;
-  buttons.forEach(button => button.addEventListener('click', () => filter(button.dataset.category)));
+  function closeMenu() {
+    filterMenu.open = false;
+    toggle.focus();
+  }
+
+  filterMenu.hidden = false;
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const category = button.dataset.category;
+    filter(category);
+    active.hidden = !category;
+    active.textContent = category ? button.textContent : '';
+    toggle.setAttribute('aria-label', category ? 'Фильтры каталога: ' + button.textContent : 'Фильтры каталога');
+    closeMenu();
+  }));
+  filterMenu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && filterMenu.open) closeMenu();
+  });
 }
 
 const gallery = document.querySelector('[data-gallery]');

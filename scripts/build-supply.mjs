@@ -59,8 +59,8 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=order-1"><link rel="stylesheet" href="${prefix}supply.css?v=mystery-1">
-<script src="${prefix}app.js?v=binary-blink-1" defer></script><script src="${prefix}supply/client.mjs?v=supply-1" type="module"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=icons-1"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-2">
+<script src="${prefix}app.js?v=binary-blink-1" defer></script><script src="${prefix}supply/client.mjs?v=catalog-2" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>
@@ -68,6 +68,8 @@ ${footer.replace('href="buffer.html"', 'href="' + prefix + 'buffer.html"')}
 </body></html>
 `);
 }
+const icon = (name, prefix = '') => `<svg class="ui-icon" aria-hidden="true"><use href="${prefix}assets/icons.svg#${name}"></use></svg>`;
+const categoryLabel = category => ({ Textures: 'Текстуры', Brushes: 'Кисти', Graphics: 'Графика', Mockups: 'Мокапы', '3D Assets': '3D-ассеты', Bundles: 'Наборы', Free: 'Бесплатные' })[category] ?? category;
 const badge = status => `<span class="supply-status" data-status="${status}">${statuses[status]}</span>`;
 const collectionLink = collection => 'collection-' + collection.id + '.html';
 const productLink = product => 'product-' + product.id + '.html';
@@ -91,8 +93,8 @@ function cards(items, prefix) {
   return items.map(item => `<li class="supply-card reveal" data-categories="${escape(item.categories.join('|'))}">
 <a href="${prefix}supply/${productLink(item)}">
 ${item.status === 'coming-soon' ? mystery : `<img width="640" height="640" loading="lazy" decoding="async" src="${prefix}assets/supply/${item.gallery[0].image}" alt="">`}
-<div class="supply-card-copy">${badge(item.status)}<h3>${escape(item.title)}</h3>
-<p>${escape(item.categories.join(' / '))}</p>${item.price === null ? '' : `<strong>${escape(priceText(item))}</strong>`}</div></a></li>`).join('\n');
+<div class="supply-card-copy"><h3>${escape(item.title)}</h3>
+<p>${escape(item.categories.map(categoryLabel).join(' / '))}</p><strong class="supply-card-price"${item.status === 'coming-soon' ? ' data-upcoming' : ''}>${item.status === 'coming-soon' ? 'Скоро' : escape(priceText(item))}</strong></div></a></li>`).join('\n');
 }
 page('supply.html', 'Материалы', 'Цифровые текстуры, кисти, графика и 3D-ассеты от WHYTHEWEEKEST. DROP 001 — ANALOG / ITALIA.', `
 <section class="supply-hero">
@@ -103,8 +105,10 @@ ${featured.status === 'coming-soon' ? mystery : featuredImage ? `<img width="640
 </section>
 <section class="supply-catalog" id="catalog">
 <h2 class="reveal">Каталог</h2>
-<div class="supply-filters" role="group" aria-label="Категории" hidden>
-${['Все', ...categories.filter(category => published.some(item => item.categories.includes(category)))].map((category, i) => `<button type="button" data-category="${escape(i ? category : '')}" aria-pressed="${!i}">${escape(category)}</button>`).join('')}
+<details class="supply-filter-menu" hidden>
+<summary aria-label="Фильтры каталога">${icon('filter')}<span data-active-filter hidden></span></summary>
+<div class="supply-filters" role="group" aria-label="Категории">
+${['Все', ...categories.filter(category => published.some(item => item.categories.includes(category)))].map((category, i) => `<button type="button" data-category="${escape(i ? category : '')}" aria-pressed="${!i}">${escape(categoryLabel(category))}</button>`).join('')}
 </div>
 <p class="supply-empty" role="status" hidden>В этой категории пока нет опубликованных ассетов.</p>
 <ul class="supply-grid">${cards([...published].sort((a, b) => Number(b.status === 'available') - Number(a.status === 'available')), '')}</ul>
@@ -119,7 +123,7 @@ for (const collection of publicCollections) {
   }
   const items = published.filter(item => item.collection === collection.id);
   page('supply/' + collectionLink(collection), collection.title, collection.description, `
-<section class="supply-detail"><a class="supply-back" href="../supply.html">К материалам</a>
+<section class="supply-detail"><a class="supply-back" href="../supply.html" aria-label="К материалам">${icon('back', '../')}</a>
 ${badge(collection.status)}<h1>${escape(collection.title)}</h1><p>${escape(collection.description)}</p>
 <ul class="supply-grid">${cards(items, '../')}</ul></section>`, '../');
 }
@@ -138,12 +142,12 @@ ${item.gallery.map((view, i) => `<button type="button" data-preview="${i}" aria-
   let action = '<p class="supply-note">Скачивание откроется после релиза.</p>';
   if (item.status === 'available') {
     action = isFree(item)
-      ? `<a class="button" data-download href="../assets/supply/${item.download}" download>Скачать бесплатно</a>`
+      ? `<a class="button" data-download href="../assets/supply/${item.download}" download>${icon('download', '../')}Скачать бесплатно</a>`
       : `<button type="button" class="button" data-checkout="${escape(item.checkoutId)}">Перейти к покупке</button><p class="supply-note" data-checkout-status role="status"></p>`;
   }
   page('supply/' + productLink(item), item.title, item.description, `
 <section class="supply-detail" data-product="${item.id}">
-<a class="supply-back" href="../supply.html">К материалам</a>
+<a class="supply-back" href="../supply.html" aria-label="К материалам">${icon('back', '../')}</a>
 <div class="supply-detail-grid">
 <div class="supply-gallery" data-gallery>${gallery}${galleryControls}</div>
 <div class="supply-spec">

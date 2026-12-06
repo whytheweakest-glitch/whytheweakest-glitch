@@ -7,8 +7,8 @@
 <link rel="canonical" href="https://whytheweakest-glitch.github.io/whytheweakest-glitch/supply.html">
 <meta property="og:type" content="website"><meta property="og:title" content="Материалы — WHYTHEWEEKEST">
 <meta property="og:description" content="Цифровые текстуры, кисти, графика и 3D-ассеты от WHYTHEWEEKEST. DROP 001 — ANALOG / ITALIA."><meta property="og:url" content="https://whytheweakest-glitch.github.io/whytheweakest-glitch/supply.html">
-<link rel="stylesheet" href="style.css?v=order-1"><link rel="stylesheet" href="supply.css?v=mystery-1">
-<script src="app.js?v=binary-blink-1" defer></script><script src="supply/client.mjs?v=supply-1" type="module"></script>
+<link rel="stylesheet" href="style.css?v=icons-1"><link rel="stylesheet" href="supply.css?v=catalog-2">
+<script src="app.js?v=binary-blink-1" defer></script><script src="supply/client.mjs?v=catalog-2" type="module"></script>
 </head><body class="supply-page">
 <header><a class="wordmark" href="index.html">WHYTHEWEEKEST<span>■</span></a><nav aria-label="Разделы"><a href="index.html">Главная</a><a href="supply.html" aria-current="page">Материалы</a><a class="order-nav" href="estimate.html">Сделать заказ</a></nav></header>
 <main id="top"><div class="poster-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="poster-barcode"></b><b class="poster-square"></b></div>
@@ -20,20 +20,22 @@
 </section>
 <section class="supply-catalog" id="catalog">
 <h2 class="reveal">Каталог</h2>
-<div class="supply-filters" role="group" aria-label="Категории" hidden>
-<button type="button" data-category="" aria-pressed="true">Все</button><button type="button" data-category="Textures" aria-pressed="false">Textures</button><button type="button" data-category="Bundles" aria-pressed="false">Bundles</button><button type="button" data-category="Free" aria-pressed="false">Free</button>
+<details class="supply-filter-menu" hidden>
+<summary aria-label="Фильтры каталога"><svg class="ui-icon" aria-hidden="true"><use href="assets/icons.svg#filter"></use></svg><span data-active-filter hidden></span></summary>
+<div class="supply-filters" role="group" aria-label="Категории">
+<button type="button" data-category="" aria-pressed="true">Все</button><button type="button" data-category="Textures" aria-pressed="false">Текстуры</button><button type="button" data-category="Bundles" aria-pressed="false">Наборы</button><button type="button" data-category="Free" aria-pressed="false">Бесплатные</button>
 </div>
 <p class="supply-empty" role="status" hidden>В этой категории пока нет опубликованных ассетов.</p>
 <ul class="supply-grid"><li class="supply-card reveal" data-categories="Textures|Free">
 <a href="supply/product-ivory-paper.html">
 <img width="640" height="640" loading="lazy" decoding="async" src="assets/supply/ivory.webp" alt="">
-<div class="supply-card-copy"><span class="supply-status" data-status="available">Доступно</span><h3>Ivory Paper</h3>
-<p>Textures / Free</p><strong>Бесплатно</strong></div></a></li>
+<div class="supply-card-copy"><h3>Ivory Paper</h3>
+<p>Текстуры / Бесплатные</p><strong class="supply-card-price">Бесплатно</strong></div></a></li>
 <li class="supply-card reveal" data-categories="Textures|Bundles">
 <a href="supply/product-analog-italia.html">
 <span class="supply-mystery" aria-hidden="true"><span>?</span></span>
-<div class="supply-card-copy"><span class="supply-status" data-status="coming-soon">Скоро</span><h3>ANALOG / ITALIA</h3>
-<p>Textures / Bundles</p></div></a></li></ul>
+<div class="supply-card-copy"><h3>ANALOG / ITALIA</h3>
+<p>Текстуры / Наборы</p><strong class="supply-card-price" data-upcoming>Скоро</strong></div></a></li></ul>
 </section>
 <section class="supply-collections"><h2 class="reveal">Коллекции</h2>
 <ul><li><a href="supply/collection-analog-italia.html">DROP 001 — ANALOG / ITALIA</a> <span class="supply-status" data-status="coming-soon">Скоро</span></li></ul></section></main>
