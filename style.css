@@ -345,38 +345,19 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
 #work a .ui-icon{margin-inline-start:.35em}
 .order-actions #copy{width:44px;padding:0}
 
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .hero { perspective: 1100px; }
-  .hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -5%;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse at 68% 50%, #bfff001f, transparent 57%),
-      repeating-linear-gradient(90deg, transparent 0 89px, #bfff0011 89px 90px);
-    translate: calc(var(--scene-x,0) * -18px) calc(var(--scene-y,0) * -13px);
+@media (prefers-reduced-motion:no-preference) {
+  #work .projects .case {
+    transform: perspective(860px)
+      rotateX(calc(var(--case-y,0) * -10deg))
+      rotateY(calc(var(--case-x,0) * 13deg));
+    transform-style: preserve-3d;
+    transition: transform 230ms ease-out, border-color .2s, box-shadow .2s;
   }
-  .hero-copy {
-    translate: calc(var(--scene-x,0) * -27px) calc(var(--scene-y,0) * -20px);
-    rotate: y calc(var(--scene-x,0) * -5deg);
+  #work .case :is(.case-cover,.case-body) { transition: transform 230ms ease-out; }
+  #work .case .case-cover {
+    transform: translate3d(calc(var(--case-x,0) * 10px),calc(var(--case-y,0) * 8px),0);
   }
-  .preview-frame {
-    translate: calc(var(--scene-x,0) * -39px) calc(var(--scene-y,0) * -30px);
-    transform: rotateX(calc(var(--scene-y,0) * 7deg)) rotateY(calc(var(--scene-x,0) * -9deg));
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    z-index: 3;
-    inset: 12% 6% 9% 7%;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--signal-lime), var(--signal-lime)) 98% 0 / 8px 8px no-repeat,
-      repeating-linear-gradient(90deg, var(--signal-lime) 0 2px, transparent 2px 5px) 2% 91% / 42px 12px no-repeat,
-      linear-gradient(var(--signal-lime), var(--signal-lime)) 55% 8% / 5px 5px no-repeat;
-    translate: calc(var(--scene-x,0) * -62px) calc(var(--scene-y,0) * -45px);
-    opacity: .8;
+  #work .case .case-body {
+    transform: translate3d(calc(var(--case-x,0) * 4px),calc(var(--case-y,0) * 3px),0);
   }
 }

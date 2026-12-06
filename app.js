@@ -280,45 +280,19 @@ if (casePreviews.length && 'IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', () => visiblePreviews.forEach(updatePreview));
 }
 
-const heroScene = document.querySelector('.hero');
-if (heroScene) {
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  let frame = 0;
-  let targetX = 0;
-  let targetY = 0;
-  let x = 0;
-  let y = 0;
-
-  function paintScene() {
-    x += (targetX - x) * .14;
-    y += (targetY - y) * .14;
-    const moving = Math.abs(targetX - x) + Math.abs(targetY - y) > .002;
-    if (!moving) {
-      x = targetX;
-      y = targetY;
-    }
-    heroScene.style.setProperty('--scene-x', x);
-    heroScene.style.setProperty('--scene-y', y);
-    frame = moving ? requestAnimationFrame(paintScene) : 0;
-  }
-
-  function queueScene() {
-    if (!frame) frame = requestAnimationFrame(paintScene);
-  }
-
-  function centreScene() {
-    targetX = targetY = 0;
-    queueScene();
-  }
-
-  heroScene.addEventListener('pointermove', event => {
-    if (!motion.matches || event.pointerType !== 'mouse') return;
-    const bounds = heroScene.getBoundingClientRect();
-    targetX = (event.clientX - bounds.left) / bounds.width * 2 - 1;
-    targetY = (event.clientY - bounds.top) / bounds.height * 2 - 1;
-    queueScene();
+const caseMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+for (const card of document.querySelectorAll('article.case')) {
+  card.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !caseMotion.matches) return;
+    const rect = card.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+    const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+    card.style.setProperty('--case-x', x);
+    card.style.setProperty('--case-y', y);
   }, { passive: true });
-  heroScene.addEventListener('pointerleave', centreScene);
-  window.addEventListener('blur', centreScene);
-  motion.addEventListener('change', centreScene);
+
+  card.addEventListener('pointerleave', () => {
+    card.style.removeProperty('--case-x');
+    card.style.removeProperty('--case-y');
+  });
 }
