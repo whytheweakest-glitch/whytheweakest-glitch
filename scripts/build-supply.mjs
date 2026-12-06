@@ -59,8 +59,8 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=cursor-tilt"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-2">
-<script src="${prefix}app.js?v=cursor-tilt" defer></script><script src="${prefix}supply/client.mjs?v=catalog-2" type="module"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=cursor-tilt-2"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-3">
+<script src="${prefix}app.js?v=cursor-tilt-2" defer></script><script src="${prefix}supply/client.mjs?v=catalog-3" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>
@@ -68,7 +68,7 @@ ${footer.replace('href="buffer.html"', 'href="' + prefix + 'buffer.html"')}
 </body></html>
 `);
 }
-const icon = (name, prefix = '') => `<svg class="ui-icon" aria-hidden="true"><use href="${prefix}assets/icons.svg#${name}"></use></svg>`;
+const icon = (name, prefix = '') => `<svg class="ui-icon" aria-hidden="true"><use href="${prefix}assets/icons.svg?v=2#${name}"></use></svg>`;
 const categoryLabel = category => ({ Textures: 'Текстуры', Brushes: 'Кисти', Graphics: 'Графика', Mockups: 'Мокапы', '3D Assets': '3D-ассеты', Bundles: 'Наборы', Free: 'Бесплатные' })[category] ?? category;
 const badge = status => `<span class="supply-status" data-status="${status}">${statuses[status]}</span>`;
 const collectionLink = collection => 'collection-' + collection.id + '.html';
@@ -105,11 +105,17 @@ ${featured.status === 'coming-soon' ? mystery : featuredImage ? `<img width="640
 <div>${badge(featured.status)}<h2>${escape(featured.title)}</h2></div></a>
 </section>
 <section class="supply-catalog" id="catalog">
-<h2 class="reveal">Каталог</h2>
+<div class="catalog-toolbar">
+<h2>Каталог</h2>
+<div class="catalog-controls">
 <details class="supply-filter-menu" hidden>
-<summary aria-label="Фильтры каталога">${icon('filter')}<span data-active-filter hidden></span></summary>
+<summary aria-label="Фильтры каталога">${icon('filter')}</summary>
 <div class="supply-filters" role="group" aria-label="Категории">
 ${['Все', ...categories.filter(category => published.some(item => item.categories.includes(category)))].map((category, i) => `<button type="button" data-category="${escape(i ? category : '')}" aria-pressed="${!i}">${escape(categoryLabel(category))}</button>`).join('')}
+</div>
+</details>
+<button class="catalog-layout" type="button" aria-label="Альтернативный вид сетки" title="Переключить вид сетки" aria-pressed="false" hidden>${icon('grid')}</button>
+</div>
 </div>
 <p class="supply-empty" role="status" hidden>В этой категории пока нет опубликованных ассетов.</p>
 <ul class="supply-grid">${cards([...published].sort((a, b) => Number(b.status === 'available') - Number(a.status === 'available')), '')}</ul>

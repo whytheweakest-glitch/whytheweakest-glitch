@@ -280,7 +280,7 @@ if (casePreviews.length && 'IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', () => visiblePreviews.forEach(updatePreview));
 }
 
-const cursorTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const cursorTilt = matchMedia('(prefers-reduced-motion: no-preference)');
 if (document.querySelector('.poster-marks, .frame-marks, .work-signal')) {
   const root = document.documentElement;
   let frame = 0;

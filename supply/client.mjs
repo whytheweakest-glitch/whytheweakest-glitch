@@ -3,7 +3,6 @@ import { beginCheckout, track } from './commerce.mjs';
 const filterMenu = document.querySelector('.supply-filter-menu');
 if (filterMenu) {
   const toggle = filterMenu.querySelector('summary');
-  const active = filterMenu.querySelector('[data-active-filter]');
   const cards = [...document.querySelectorAll('.supply-card')];
   const empty = document.querySelector('.supply-empty');
   const buttons = [...filterMenu.querySelectorAll('button[data-category]')];
@@ -25,13 +24,22 @@ if (filterMenu) {
   buttons.forEach(button => button.addEventListener('click', () => {
     const category = button.dataset.category;
     filter(category);
-    active.hidden = !category;
-    active.textContent = category ? button.textContent : '';
+    toggle.classList.toggle('filter-active', Boolean(category));
     toggle.setAttribute('aria-label', category ? 'Фильтры каталога: ' + button.textContent : 'Фильтры каталога');
     closeMenu();
   }));
   filterMenu.addEventListener('keydown', event => {
     if (event.key === 'Escape' && filterMenu.open) closeMenu();
+  });
+}
+
+const layout = document.querySelector('.catalog-layout');
+if (layout) {
+  const grid = document.querySelector('#catalog .supply-grid');
+  layout.hidden = false;
+  layout.addEventListener('click', () => {
+    const alternate = grid.classList.toggle('alternate-layout');
+    layout.setAttribute('aria-pressed', String(alternate));
   });
 }
 

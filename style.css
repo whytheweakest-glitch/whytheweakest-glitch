@@ -345,14 +345,18 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
 #work a .ui-icon{margin-inline-start:.35em}
 .order-actions #copy{width:44px;padding:0}
 
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion:no-preference){
   :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b){
-    --tilt-depth:1;
-    transform:perspective(220px)
-      translate3d(calc(var(--cursor-x,0) * var(--tilt-depth) * 7px),calc(var(--cursor-y,0) * var(--tilt-depth) * 5px),0)
-      rotateX(calc(var(--cursor-y,0) * var(--tilt-depth) * -36deg))
-      rotateY(calc(var(--cursor-x,0) * var(--tilt-depth) * 42deg));
-    transition:transform 240ms cubic-bezier(.2,.7,.25,1);
+    transform:perspective(140px)
+      translate3d(calc(var(--cursor-x,0) * 28px),calc(var(--cursor-y,0) * 20px),0)
+      rotateX(calc(var(--cursor-y,0) * -48deg))
+      rotateY(calc(var(--cursor-x,0) * 58deg));
+    transition:transform 150ms ease-out;
   }
-  :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b):nth-child(even){--tilt-depth:-.65}
+  :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b):nth-child(even){
+    transform:perspective(180px)
+      translate3d(calc(var(--cursor-x,0) * -17px),calc(var(--cursor-y,0) * -12px),0)
+      rotateX(calc(var(--cursor-y,0) * 32deg))
+      rotateY(calc(var(--cursor-x,0) * -40deg));
+  }
 }
