@@ -231,21 +231,28 @@ main>section{position:relative}
   .poster-marks .poster-square{width:9px}
 }
 
-#work :is(article.case, .behance-archive li).case-entered {
-  animation: case-arrive 1.3s cubic-bezier(.3,.06,.24,1) both;
+@media (prefers-reduced-motion: no-preference) {
+  #work :is(article.case, .behance-archive li).case-entered:not(:focus-within) {
+    animation: case-arrive 780ms cubic-bezier(.22,.72,.24,1) both;
+  }
+  #work article.case.case-entered:not(:focus-within) .case-body > *,
+  #work .behance-archive li.case-entered:not(:focus-within) a > :is(strong,span) {
+    animation: case-copy-arrive 380ms cubic-bezier(.2,.7,.25,1) 460ms both;
+  }
+  #work article.case.case-entered:not(:focus-within) .case-body > :is(p:not(.label),.case-materials),
+  #work .behance-archive li.case-entered:not(:focus-within) a > span {
+    animation-delay: 540ms;
+  }
 }
-#work .case-entered:has(:focus-visible) { animation: none; }
 
 @keyframes case-arrive {
-  0% { opacity: 0; translate: 0 38px; }
+  0% { opacity: 0; translate: 0 clamp(2.5rem,5vw,4.5rem); }
+  50% { opacity: 1; }
   100% { opacity: 1; translate: 0 0; }
 }
-@keyframes case-arrive-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #work :is(article.case, .behance-archive li).case-entered { animation-name: case-arrive-fade; }
+@keyframes case-copy-arrive {
+  from { opacity: 0; translate: 0 9px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 .poster-marks .mark-visible,
