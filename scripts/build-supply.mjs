@@ -54,7 +54,7 @@ function page(route, title, description, body, prefix) {
 ${marker}
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(title)} — WHYTHEWEEKEST</title>
+<title>${escape(title)} — WHYTHEWEEKEST</title><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-sphere-32.png"><link rel="apple-touch-icon" href="../assets/favicon-sphere-192.png">
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
