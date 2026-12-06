@@ -345,19 +345,23 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
 #work a .ui-icon{margin-inline-start:.35em}
 .order-actions #copy{width:44px;padding:0}
 
-@media (prefers-reduced-motion:no-preference) {
-  #work .projects .case {
-    transform: perspective(860px)
-      rotateX(calc(var(--case-y,0) * -10deg))
-      rotateY(calc(var(--case-x,0) * 13deg));
-    transform-style: preserve-3d;
-    transition: transform 230ms ease-out, border-color .2s, box-shadow .2s;
-  }
-  #work .case :is(.case-cover,.case-body) { transition: transform 230ms ease-out; }
-  #work .case .case-cover {
-    transform: translate3d(calc(var(--case-x,0) * 10px),calc(var(--case-y,0) * 8px),0);
-  }
-  #work .case .case-body {
-    transform: translate3d(calc(var(--case-x,0) * 4px),calc(var(--case-y,0) * 3px),0);
-  }
+#work .case-motion-toggle[hidden]{display:none}
+#work .case-motion-toggle{font-size:.875rem;white-space:nowrap}
+#work.case-motion-enabled .projects .case {
+  transition: transform 230ms ease-out, border-color .2s, box-shadow .2s;
+}
+#work.case-motion-enabled .projects .case:hover {
+  transform: perspective(860px)
+    rotateX(calc(var(--case-y,-.35) * -12deg))
+    rotateY(calc(var(--case-x,.35) * 15deg));
+  border-color:var(--signal-lime);
+}
+#work.case-motion-enabled .case :is(.case-cover,.case-body) {
+  transition: transform 230ms ease-out;
+}
+#work.case-motion-enabled .case:hover .case-cover {
+  transform: translate(calc(var(--case-x,.35) * 12px),calc(var(--case-y,-.35) * 10px));
+}
+#work.case-motion-enabled .case:hover .case-body {
+  transform: translate(calc(var(--case-x,.35) * 4px),calc(var(--case-y,-.35) * 3px));
 }

@@ -280,19 +280,39 @@ if (casePreviews.length && 'IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', () => visiblePreviews.forEach(updatePreview));
 }
 
-const caseMotion = matchMedia('(prefers-reduced-motion: no-preference)');
-for (const card of document.querySelectorAll('article.case')) {
-  card.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !caseMotion.matches) return;
-    const rect = card.getBoundingClientRect();
-    const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
-    const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
-    card.style.setProperty('--case-x', x);
-    card.style.setProperty('--case-y', y);
-  }, { passive: true });
+const caseMotionToggle = document.querySelector('.case-motion-toggle');
+if (caseMotionToggle) {
+  const section = caseMotionToggle.closest('#work');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let override;
 
-  card.addEventListener('pointerleave', () => {
-    card.style.removeProperty('--case-x');
-    card.style.removeProperty('--case-y');
+  function updateCaseMotion() {
+    const enabled = override ?? !preference.matches;
+    section.classList.toggle('case-motion-enabled', enabled);
+    caseMotionToggle.setAttribute('aria-pressed', String(enabled));
+  }
+
+  updateCaseMotion();
+  caseMotionToggle.hidden = false;
+  caseMotionToggle.addEventListener('click', () => {
+    override = !section.classList.contains('case-motion-enabled');
+    updateCaseMotion();
   });
+  preference.addEventListener('change', updateCaseMotion);
+
+  for (const card of section.querySelectorAll('article.case')) {
+    card.addEventListener('mousemove', event => {
+      if (!section.classList.contains('case-motion-enabled')) return;
+      const rect = card.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+      const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+      card.style.setProperty('--case-x', x);
+      card.style.setProperty('--case-y', y);
+    }, { passive: true });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.removeProperty('--case-x');
+      card.style.removeProperty('--case-y');
+    });
+  }
 }
