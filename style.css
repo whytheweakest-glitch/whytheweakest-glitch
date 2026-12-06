@@ -71,7 +71,7 @@ main>section{position:relative}
 .poster-marks{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;color:var(--signal-lime)}
 .poster-marks i{position:absolute;display:block;width:12px;height:12px}
 .poster-marks i:nth-child(1){top:9%;right:4%;background:currentColor}
-.poster-marks i:nth-child(2){top:33%;left:2%;border:1px solid currentColor;transform:rotate(45deg)}
+.poster-marks i:nth-child(2){top:33%;left:2%;border:1px solid currentColor;rotate:45deg}
 .poster-marks i:nth-child(2)::after{content:"";position:absolute;inset:3px;background:currentColor;border-radius:50%}
 .poster-marks i:nth-child(3){top:62%;right:2%;width:7px;height:7px;border:1px solid currentColor;border-radius:50%;box-shadow:-10px 0 0 -1px var(--background),-10px 0 currentColor,-20px 0 0 -1px var(--background),-20px 0 currentColor}
 .poster-marks i:nth-child(4),.poster-marks i:nth-child(5){background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
@@ -120,8 +120,8 @@ main>section{position:relative}
 .case-cover{overflow:hidden;background:#0d0e0b}
 .case-cover img{display:block;width:100%;aspect-ratio:404/316;object-fit:cover}
 #work .case .case-body{display:flex;flex-direction:column;padding:clamp(1rem,2.3vw,2rem)}
-.case-body .label{margin-bottom:.55rem;color:var(--signal-lime)}
-.case-body h3{line-height:1.07}
+.case-body .case-skills{margin-bottom:.75rem;color:var(--muted);font-size:.875rem;font-weight:650}
+.case-body h3{line-height:1.07;margin-bottom:.3rem}
 .case-materials{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:auto;padding-top:.45rem}
 .case-materials a+a{margin-left:0}
 .case-materials video{width:100%;height:auto;max-height:13rem;margin-top:0}
@@ -239,7 +239,7 @@ main>section{position:relative}
   #work .behance-archive li.case-entered:not(:focus-within) a > :is(strong,span) {
     animation: case-copy-arrive 380ms cubic-bezier(.2,.7,.25,1) 460ms both;
   }
-  #work article.case.case-entered:not(:focus-within) .case-body > :is(p:not(.label),.case-materials),
+  #work article.case.case-entered:not(:focus-within) .case-body > :is(p:not(.case-skills),.case-materials),
   #work .behance-archive li.case-entered:not(:focus-within) a > span {
     animation-delay: 540ms;
   }
@@ -344,3 +344,15 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
 .button .ui-icon{margin-inline-end:.45em}
 #work a .ui-icon{margin-inline-start:.35em}
 .order-actions #copy{width:44px;padding:0}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b){
+    --tilt-depth:1;
+    transform:perspective(220px)
+      translate3d(calc(var(--cursor-x,0) * var(--tilt-depth) * 7px),calc(var(--cursor-y,0) * var(--tilt-depth) * 5px),0)
+      rotateX(calc(var(--cursor-y,0) * var(--tilt-depth) * -36deg))
+      rotateY(calc(var(--cursor-x,0) * var(--tilt-depth) * 42deg));
+    transition:transform 240ms cubic-bezier(.2,.7,.25,1);
+  }
+  :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b):nth-child(even){--tilt-depth:-.65}
+}

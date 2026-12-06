@@ -279,3 +279,33 @@ if (casePreviews.length && 'IntersectionObserver' in window) {
   casePreviews.forEach(video => previewObserver.observe(video));
   document.addEventListener('visibilitychange', () => visiblePreviews.forEach(updatePreview));
 }
+
+const cursorTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+if (document.querySelector('.poster-marks, .frame-marks, .work-signal')) {
+  const root = document.documentElement;
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+
+  function paintTilt() {
+    frame = 0;
+    root.style.setProperty('--cursor-x', x);
+    root.style.setProperty('--cursor-y', y);
+  }
+
+  function resetTilt() {
+    cancelAnimationFrame(frame);
+    x = y = 0;
+    paintTilt();
+  }
+
+  window.addEventListener('pointermove', event => {
+    if (!cursorTilt.matches || event.pointerType !== 'mouse') return;
+    x = event.clientX / window.innerWidth * 2 - 1;
+    y = event.clientY / window.innerHeight * 2 - 1;
+    if (!frame) frame = requestAnimationFrame(paintTilt);
+  }, { passive: true });
+  root.addEventListener('pointerleave', resetTilt);
+  window.addEventListener('blur', resetTilt);
+  cursorTilt.addEventListener('change', resetTilt);
+}

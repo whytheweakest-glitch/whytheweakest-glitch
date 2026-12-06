@@ -59,8 +59,8 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=icons-1"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-2">
-<script src="${prefix}app.js?v=binary-blink-1" defer></script><script src="${prefix}supply/client.mjs?v=catalog-2" type="module"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=cursor-tilt"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-2">
+<script src="${prefix}app.js?v=cursor-tilt" defer></script><script src="${prefix}supply/client.mjs?v=catalog-2" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>
@@ -73,7 +73,8 @@ const categoryLabel = category => ({ Textures: 'Текстуры', Brushes: 'К�
 const badge = status => `<span class="supply-status" data-status="${status}">${statuses[status]}</span>`;
 const collectionLink = collection => 'collection-' + collection.id + '.html';
 const productLink = product => 'product-' + product.id + '.html';
-const featuredImage = published.find(product => product.collection === featured.id)?.gallery[0];
+const featuredProduct = published.find(product => product.collection === featured.id);
+const featuredImage = featuredProduct?.gallery[0];
 const mystery = '<span class="supply-mystery" aria-hidden="true"><span>?</span></span>';
 
 function comingSoon(route, title, description, collection, productId) {
@@ -99,7 +100,7 @@ ${item.status === 'coming-soon' ? mystery : `<img width="640" height="640" loadi
 page('supply.html', 'Материалы', 'Цифровые текстуры, кисти, графика и 3D-ассеты от WHYTHEWEEKEST. DROP 001 — ANALOG / ITALIA.', `
 <section class="supply-hero">
 <div class="supply-hero-copy"><p class="hero-tag">WHYTHEWEEKEST</p><h1>Материалы</h1><p>Цифровые материалы для дизайна и моушена.</p><a class="button" href="#catalog">К материалам</a></div>
-<a class="supply-drop" href="supply/${collectionLink(featured)}">
+<a class="supply-drop" href="supply/${featuredProduct ? productLink(featuredProduct) : collectionLink(featured)}">
 ${featured.status === 'coming-soon' ? mystery : featuredImage ? `<img width="640" height="640" fetchpriority="high" src="assets/supply/${featuredImage.image}" alt="">` : ''}
 <div>${badge(featured.status)}<h2>${escape(featured.title)}</h2></div></a>
 </section>
@@ -112,9 +113,7 @@ ${['Все', ...categories.filter(category => published.some(item => item.catego
 </div>
 <p class="supply-empty" role="status" hidden>В этой категории пока нет опубликованных ассетов.</p>
 <ul class="supply-grid">${cards([...published].sort((a, b) => Number(b.status === 'available') - Number(a.status === 'available')), '')}</ul>
-</section>
-<section class="supply-collections"><h2 class="reveal">Коллекции</h2>
-<ul>${publicCollections.map(item => `<li><a href="supply/${collectionLink(item)}">${escape(item.title)}</a> ${badge(item.status)}</li>`).join('')}</ul></section>`, '');
+</section>`, '');
 
 for (const collection of publicCollections) {
   if (collection.status === 'coming-soon') {
