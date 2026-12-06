@@ -16,6 +16,8 @@ function initializeEstimate() {
   const copyStatus = document.querySelector('#copy-status');
   const telegram = document.querySelector('#telegram');
   const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2 });
+  const options = document.querySelector('#estimate-options');
+  const copy = document.querySelector('#copy');
   let estimate;
   let generation = 0;
   function message() {
@@ -23,10 +25,10 @@ function initializeEstimate() {
     const service = form.elements.service.selectedOptions[0].textContent;
     return [
       'Привет! Хочу обсудить проект' + (values.project.trim() ? ' «' + values.project.trim() + '».' : '.'),
-      'Услуга: ' + service,
-      values.service !== 'custom' && `Объём: ${values.quantity} × ${values.seconds} сек.`,
+      values.service !== 'custom' && 'Услуга: ' + service,
+      values.quantity && values.seconds && `Объём: ${values.quantity} × ${values.seconds} сек.`,
       values.deadline && 'Срок: ' + values.deadline.split('-').reverse().join('.'),
-      'Предварительная оценка: ' + (estimate ? money.format(estimate.total) : 'уточняется'),
+      estimate && 'Предварительная оценка: ' + money.format(estimate.total),
       values.brief.trim() && 'Бриф: ' + values.brief.trim(),
     ].filter(Boolean).join('\n');
   }
@@ -39,7 +41,8 @@ function initializeEstimate() {
     generation++;
     estimate = undefined;
     detail.hidden = true;
-    status.textContent = 'Нажми «Рассчитать», чтобы обновить смету.';
+    options.hidden = options.disabled = !config || form.elements.service.value === 'custom';
+    status.textContent = '';
     copyStatus.textContent = '';
     refreshTelegram();
   }
@@ -80,7 +83,8 @@ function initializeEstimate() {
       if (request === generation) status.textContent = 'Смету сейчас получить не удалось. Можно отправить бриф для оценки.';
     }
   });
-  document.querySelector('#copy').addEventListener('click', async () => {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(message());
       copyStatus.textContent = 'Бриф скопирован.';
