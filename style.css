@@ -347,23 +347,26 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
 
 @media (hover:hover) {
   :is(article.case,.behance-archive li,.supply-card,.supply-drop) {
-    transition:transform 230ms ease-out,border-color .2s,box-shadow .2s;
+    overflow:clip;
   }
-  :is(article.case,.behance-archive li,.supply-card,.supply-drop):hover {
-    position:relative;
-    z-index:1;
+  article.case > :is(.case-cover,.case-body),
+  :is(.behance-archive li,.supply-card) > a,
+  .supply-drop > :is(img,.supply-mystery,div) {
+    transition:transform 230ms ease-out;
+  }
+  article.case:hover > .case-cover,
+  :is(.behance-archive li,.supply-card):hover > a,
+  .supply-drop:hover > :is(img,.supply-mystery) {
     transform:perspective(1000px)
-      rotateX(calc(var(--case-y,-.35) * -5deg))
-      rotateY(calc(var(--case-x,.35) * 6deg));
+      rotateX(calc(var(--case-y,0) * -5deg))
+      rotateY(calc(var(--case-x,0) * 6deg));
+  }
+  article.case:hover > .case-body,
+  .supply-drop:hover > div {
+    transform:translate(calc(var(--case-x,0) * 2px),calc(var(--case-y,0) * 1.5px));
   }
   #work .projects .case:hover { border-color:var(--signal-lime); }
-  #work .case :is(.case-cover,.case-body) { transition:transform 230ms ease-out; }
-  #work .case:hover .case-cover {
-    transform:translate(calc(var(--case-x,.35) * 5px),calc(var(--case-y,-.35) * 4px));
-  }
-  #work .case:hover .case-body {
-    transform:translate(calc(var(--case-x,.35) * 2px),calc(var(--case-y,-.35) * 1.5px));
-  }
+  :is(.behance-archive li,.supply-card) > a:focus-visible { outline-offset:-3px; }
 }
 
 :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b) {
@@ -376,7 +379,8 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
     rotateY(calc(var(--mark-turn,0deg) * -.65));
 }
 @media (prefers-reduced-motion: reduce){
-  :is(article.case,.behance-archive li,.supply-card,.supply-drop),
-  #work .case :is(.case-cover,.case-body),
+  article.case > :is(.case-cover,.case-body),
+  :is(.behance-archive li,.supply-card) > a,
+  .supply-drop > :is(img,.supply-mystery,div),
   :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b){transition:none}
 }

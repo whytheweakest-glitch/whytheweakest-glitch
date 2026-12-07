@@ -59,7 +59,7 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=soft-tilt"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-3">
+<link rel="stylesheet" href="${prefix}style.css?v=stable-hover"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-3">
 <script src="${prefix}app.js?v=soft-tilt" defer></script><script src="${prefix}supply/client.mjs?v=catalog-3" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
