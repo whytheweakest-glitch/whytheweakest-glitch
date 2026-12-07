@@ -59,8 +59,8 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=cursor-tilt-2"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-3">
-<script src="${prefix}app.js?v=cursor-tilt-2" defer></script><script src="${prefix}supply/client.mjs?v=catalog-3" type="module"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=graphic-motion"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-3">
+<script src="${prefix}app.js?v=graphic-motion" defer></script><script src="${prefix}supply/client.mjs?v=catalog-3" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>

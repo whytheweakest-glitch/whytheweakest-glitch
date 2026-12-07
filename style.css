@@ -345,23 +345,37 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
 #work a .ui-icon{margin-inline-start:.35em}
 .order-actions #copy{width:44px;padding:0}
 
-#work .case-motion-toggle[hidden]{display:none}
-#work .case-motion-toggle{font-size:.875rem;white-space:nowrap}
-#work.case-motion-enabled .projects .case {
+@media (hover:hover) {
+#work .projects .case {
   transition: transform 230ms ease-out, border-color .2s, box-shadow .2s;
 }
-#work.case-motion-enabled .projects .case:hover {
+#work .projects .case:hover {
   transform: perspective(860px)
     rotateX(calc(var(--case-y,-.35) * -12deg))
     rotateY(calc(var(--case-x,.35) * 15deg));
   border-color:var(--signal-lime);
 }
-#work.case-motion-enabled .case :is(.case-cover,.case-body) {
+#work .case :is(.case-cover,.case-body) {
   transition: transform 230ms ease-out;
 }
-#work.case-motion-enabled .case:hover .case-cover {
+#work .case:hover .case-cover {
   transform: translate(calc(var(--case-x,.35) * 12px),calc(var(--case-y,-.35) * 10px));
 }
-#work.case-motion-enabled .case:hover .case-body {
+#work .case:hover .case-body {
   transform: translate(calc(var(--case-x,.35) * 4px),calc(var(--case-y,-.35) * 3px));
+}
+}
+
+:is(.poster-marks,.frame-marks,.work-signal) > :is(i,b) {
+  transform: perspective(170px) translate(var(--mark-x,0px),var(--mark-y,0px)) rotateY(var(--mark-turn,0deg));
+  transition: transform 160ms ease-out;
+}
+:is(.poster-marks,.frame-marks,.work-signal) > :is(i,b):nth-child(even) {
+  transform: perspective(190px)
+    translate(calc(var(--mark-x,0px) * -.55),calc(var(--mark-y,0px) * -.7))
+    rotateY(calc(var(--mark-turn,0deg) * -.65));
+}
+@media (prefers-reduced-motion: reduce){
+  #work .projects .case,#work .case :is(.case-cover,.case-body),
+  :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b){transition:none}
 }

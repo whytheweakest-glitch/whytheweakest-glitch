@@ -280,39 +280,46 @@ if (casePreviews.length && 'IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', () => visiblePreviews.forEach(updatePreview));
 }
 
-const caseMotionToggle = document.querySelector('.case-motion-toggle');
-if (caseMotionToggle) {
-  const section = caseMotionToggle.closest('#work');
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  let override;
+for (const card of document.querySelectorAll('article.case')) {
+  card.addEventListener('mousemove', event => {
+    const rect = card.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+    const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+    card.style.setProperty('--case-x', x);
+    card.style.setProperty('--case-y', y);
+  }, { passive: true });
 
-  function updateCaseMotion() {
-    const enabled = override ?? !preference.matches;
-    section.classList.toggle('case-motion-enabled', enabled);
-    caseMotionToggle.setAttribute('aria-pressed', String(enabled));
-  }
-
-  updateCaseMotion();
-  caseMotionToggle.hidden = false;
-  caseMotionToggle.addEventListener('click', () => {
-    override = !section.classList.contains('case-motion-enabled');
-    updateCaseMotion();
+  card.addEventListener('mouseleave', () => {
+    card.style.removeProperty('--case-x');
+    card.style.removeProperty('--case-y');
   });
-  preference.addEventListener('change', updateCaseMotion);
+}
 
-  for (const card of section.querySelectorAll('article.case')) {
-    card.addEventListener('mousemove', event => {
-      if (!section.classList.contains('case-motion-enabled')) return;
-      const rect = card.getBoundingClientRect();
-      const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
-      const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
-      card.style.setProperty('--case-x', x);
-      card.style.setProperty('--case-y', y);
-    }, { passive: true });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.removeProperty('--case-x');
-      card.style.removeProperty('--case-y');
-    });
+if (document.querySelector('.poster-marks, .frame-marks, .work-signal')) {
+  const root = document.documentElement;
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  function paintGraphics() {
+    frame = 0;
+    const phase = window.scrollY / 190;
+    root.style.setProperty('--mark-x', x * 18 + Math.sin(phase) * 9 + 'px');
+    root.style.setProperty('--mark-y', y * 13 + Math.sin(phase * .85) * 15 + 'px');
+    root.style.setProperty('--mark-turn', x * 28 + Math.sin(phase) * 12 + 'deg');
   }
+  function queueGraphics() {
+    if (!frame) frame = requestAnimationFrame(paintGraphics);
+  }
+  window.addEventListener('scroll', queueGraphics, { passive: true });
+  window.addEventListener('resize', queueGraphics, { passive: true });
+  window.addEventListener('mousemove', event => {
+    x = event.clientX / window.innerWidth * 2 - 1;
+    y = event.clientY / window.innerHeight * 2 - 1;
+    queueGraphics();
+  }, { passive: true });
+  root.addEventListener('mouseleave', () => {
+    x = y = 0;
+    queueGraphics();
+  });
+  queueGraphics();
 }
