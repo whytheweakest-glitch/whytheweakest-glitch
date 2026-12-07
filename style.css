@@ -346,24 +346,24 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
 .order-actions #copy{width:44px;padding:0}
 
 @media (hover:hover) {
-#work .projects .case {
-  transition: transform 230ms ease-out, border-color .2s, box-shadow .2s;
-}
-#work .projects .case:hover {
-  transform: perspective(860px)
-    rotateX(calc(var(--case-y,-.35) * -12deg))
-    rotateY(calc(var(--case-x,.35) * 15deg));
-  border-color:var(--signal-lime);
-}
-#work .case :is(.case-cover,.case-body) {
-  transition: transform 230ms ease-out;
-}
-#work .case:hover .case-cover {
-  transform: translate(calc(var(--case-x,.35) * 12px),calc(var(--case-y,-.35) * 10px));
-}
-#work .case:hover .case-body {
-  transform: translate(calc(var(--case-x,.35) * 4px),calc(var(--case-y,-.35) * 3px));
-}
+  :is(article.case,.behance-archive li,.supply-card,.supply-drop) {
+    transition:transform 230ms ease-out,border-color .2s,box-shadow .2s;
+  }
+  :is(article.case,.behance-archive li,.supply-card,.supply-drop):hover {
+    position:relative;
+    z-index:1;
+    transform:perspective(1000px)
+      rotateX(calc(var(--case-y,-.35) * -5deg))
+      rotateY(calc(var(--case-x,.35) * 6deg));
+  }
+  #work .projects .case:hover { border-color:var(--signal-lime); }
+  #work .case :is(.case-cover,.case-body) { transition:transform 230ms ease-out; }
+  #work .case:hover .case-cover {
+    transform:translate(calc(var(--case-x,.35) * 5px),calc(var(--case-y,-.35) * 4px));
+  }
+  #work .case:hover .case-body {
+    transform:translate(calc(var(--case-x,.35) * 2px),calc(var(--case-y,-.35) * 1.5px));
+  }
 }
 
 :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b) {
@@ -376,6 +376,7 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
     rotateY(calc(var(--mark-turn,0deg) * -.65));
 }
 @media (prefers-reduced-motion: reduce){
-  #work .projects .case,#work .case :is(.case-cover,.case-body),
+  :is(article.case,.behance-archive li,.supply-card,.supply-drop),
+  #work .case :is(.case-cover,.case-body),
   :is(.poster-marks,.frame-marks,.work-signal) > :is(i,b){transition:none}
 }

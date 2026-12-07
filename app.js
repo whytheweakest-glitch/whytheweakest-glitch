@@ -280,7 +280,7 @@ if (casePreviews.length && 'IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', () => visiblePreviews.forEach(updatePreview));
 }
 
-for (const card of document.querySelectorAll('article.case')) {
+for (const card of document.querySelectorAll('article.case, .behance-archive li, .supply-card, .supply-drop')) {
   card.addEventListener('mousemove', event => {
     const rect = card.getBoundingClientRect();
     const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
