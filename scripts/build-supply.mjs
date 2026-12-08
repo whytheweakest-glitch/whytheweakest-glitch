@@ -59,8 +59,8 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=stable-hover"><link rel="stylesheet" href="${prefix}supply.css?v=catalog-3">
-<script src="${prefix}app.js?v=soft-tilt" defer></script><script src="${prefix}supply/client.mjs?v=catalog-3" type="module"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=visual-polish"><link rel="stylesheet" href="${prefix}supply.css?v=visual-polish">
+<script src="${prefix}app.js?v=soft-tilt" defer></script><script src="${prefix}supply/client.mjs?v=visual-polish" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>
@@ -119,7 +119,8 @@ ${['Все', ...categories.filter(category => published.some(item => item.catego
 </div>
 <p class="supply-empty" role="status" hidden>В этой категории пока нет опубликованных ассетов.</p>
 <ul class="supply-grid">${cards([...published].sort((a, b) => Number(b.status === 'available') - Number(a.status === 'available')), '')}</ul>
-</section>`, '');
+</section>
+`, '');
 
 for (const collection of publicCollections) {
   if (collection.status === 'coming-soon') {
@@ -154,7 +155,9 @@ ${item.gallery.map((view, i) => `<button type="button" data-preview="${i}" aria-
 <section class="supply-detail" data-product="${item.id}">
 <a class="supply-back" href="../supply.html" aria-label="К материалам">${icon('back', '../')}</a>
 <div class="supply-detail-grid">
-<div class="supply-gallery" data-gallery>${gallery}${galleryControls}</div>
+<div class="supply-gallery" data-gallery><div data-preview-panels>${gallery}</div>${galleryControls}
+${item.example ? `<figure class="supply-example"><div class="supply-paper-poster" style="--paper:url('../assets/supply/${item.gallery[0].image}')"><span>WHYTHEWEEKEST</span><strong>IVORY<br>PAPER</strong></div><figcaption>${escape(item.example)} · пример применения</figcaption></figure>` : ''}
+</div>
 <div class="supply-spec">
 ${collection ? `<p><a href="${collectionLink(collection)}">${escape(collection.title)}</a></p>` : ''}
 ${badge(item.status)}<h1>${escape(item.title)}</h1>

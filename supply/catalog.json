@@ -57,9 +57,15 @@
         {
           "image": "ivory.webp",
           "alt": "Светлая зернистая бумага Ivory Paper",
-          "label": "Ivory"
+          "label": "Текстура"
+        },
+        {
+          "image": "ivory-detail.webp",
+          "alt": "Увеличенный фрагмент зерна бумаги Ivory Paper",
+          "label": "Макро"
         }
-      ]
+      ],
+      "example": "Печатная графика"
     }
   ]
 }

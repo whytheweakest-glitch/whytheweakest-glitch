@@ -46,7 +46,7 @@ if (layout) {
 const gallery = document.querySelector('[data-gallery]');
 const tabs = gallery?.querySelector('.supply-gallery-tabs');
 if (tabs) {
-  const figures = [...gallery.querySelectorAll('figure')];
+  const figures = [...gallery.querySelectorAll('[data-preview-panels] > figure')];
   const buttons = [...tabs.querySelectorAll('button')];
   tabs.hidden = false;
   buttons.forEach((button, index) => button.addEventListener('click', () => {
