@@ -771,5 +771,88 @@ header{
 }
 @media (prefers-reduced-motion:no-preference){
  .case-spread summary span::after{transition:rotate .38s cubic-bezier(.22,1,.36,1),translate .38s ease}
- .case-spread[open] figure{animation:case-copy-arrive .48s cubic-bezier(.22,1,.36,1) both}
+}
+
+/* Shared glass controls, motion, and the optional dark palette. */
+header .wordmark > span{display:none}
+.light-preview header .theme-switch{
+ flex:none;display:inline-grid;place-items:center;width:44px;height:44px;
+ padding:0;border:0;border-radius:50%;background:var(--control-light);color:var(--text);
+}
+.theme-switch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.theme-switch .sun,[data-theme=dark] .theme-switch .moon{display:none}
+[data-theme=dark] .theme-switch .sun{display:initial}
+.case-spread figure{margin-top:0;overflow:hidden;overflow-anchor:none}
+.case-spread figure > img:first-child{margin-top:.65rem}
+.light-preview .portfolio-home .hero-copy h1{letter-spacing:-.055em}
+.light-preview .portfolio-home .hero-tag{letter-spacing:.075em}
+
+.glass-pulse{
+ position:fixed;z-index:1000;pointer-events:none;aspect-ratio:1.6;border-radius:50%;
+ background:radial-gradient(ellipse,#f8ffdaab, #bcea7d65 35%,transparent 72%);
+ translate:-50% -50%;animation:glass-pulse .62s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes glass-pulse{
+ from{opacity:.9;scale:.4}
+ to{opacity:0;scale:1.9}
+}
+@media (prefers-reduced-motion:no-preference){
+ .light-preview .show-intro .type-line{animation:glass-text 1.15s cubic-bezier(.22,1,.36,1) both}
+ .light-preview .show-intro .type-line + .type-line{animation-delay:.14s}
+}
+@keyframes glass-text{
+ from{opacity:0;translate:0 .17em;filter:blur(7px)}
+ 40%{opacity:.84}
+ to{opacity:1;translate:0 0;filter:blur(0)}
+}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:glass-page-out .3s ease both}
+::view-transition-new(root){animation:glass-page-in .52s cubic-bezier(.22,1,.36,1) both}
+@keyframes glass-page-out{to{opacity:0;transform:translateY(-5px)}}
+@keyframes glass-page-in{from{opacity:0;transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+ .light-preview body::before,.light-preview .orbit-banner-flow{animation:none}
+}
+@media(max-width:420px){
+ .light-preview header nav{column-gap:.6rem;row-gap:.3rem}
+ .light-preview header nav .theme-switch{width:44px}
+}
+
+html.light-preview[data-theme=dark]{color-scheme:dark;background:#141a13}
+html.light-preview[data-theme=dark] body{
+ --background:#141a13;--text:#edf5e6;--muted:#bbcbb5;--signal-lime:#bcea7d;--line:#59704d;
+ --control-light:radial-gradient(ellipse at 30% 0%,#516745,#273525 85%);
+ --control-active:radial-gradient(ellipse at 45% 88%,#668746,#344f2d 80%);
+ --dark-glass:linear-gradient(145deg,#28382be8,#1b281dda);
+ color:var(--text);background:var(--background);
+}
+html.light-preview[data-theme=dark] body::before{
+ background-image:radial-gradient(ellipse,#5d7b389e,transparent 65%),
+ radial-gradient(ellipse,#3b786389,transparent 65%),radial-gradient(ellipse,#2c4b35,transparent 62%);
+}
+html.light-preview[data-theme=dark] :is(.portfolio-home header,header){background:#172119bf;color:var(--text)}
+html.light-preview[data-theme=dark] .portfolio-home .hero-copy h1,
+html.light-preview[data-theme=dark] :is(header a,footer a,.case-skills,.hero-copy h1,.hero-tag,.label,.order-intro,
+ .order-section label,.supply-status,.supply-card-price,.supply-back,.chess-brand,.footer-secret){color:var(--text)}
+html.light-preview[data-theme=dark] .portfolio-home :is(.hero,#work),
+html.light-preview[data-theme=dark] :is(.supply-page .supply-hero,.supply-page .supply-detail,.chess-room,.orbit-offline){background:transparent}
+html.light-preview[data-theme=dark] .portfolio-home #work :is(.projects .case,.behance-archive li a),
+html.light-preview[data-theme=dark] :is(.order-section form,.supply-gallery figure,.supply-card a,.supply-drop,.supply-filter-menu .supply-filters,dialog,dialog form){
+ background:var(--dark-glass);color:var(--text);border-color:transparent;
+}
+html.light-preview[data-theme=dark] :is(.order-section input,.order-section textarea,.order-section select){
+ background:#18241a;color:var(--text);border-color:var(--line);
+}
+html.light-preview[data-theme=dark] .order-section :is(input,textarea)::placeholder{color:var(--muted)}
+html.light-preview[data-theme=dark] :is(.order-nav,.button,.catalog-layout,.supply-filter-menu summary,.supply-filters button,.supply-back,.chess-actions button,.chess-panel button:not(.button),#chess-promotion button),
+html.light-preview[data-theme=dark] .portfolio-home .hero-copy .button{color:var(--text);background:var(--control-active)}
+html.light-preview[data-theme=dark] #chess-resign{background:radial-gradient(ellipse at 45% 80%,#815eb0,#392850 90%);color:var(--text)}
+html.light-preview[data-theme=dark] :is(.supply-card-price[data-upcoming],footer .footer-secret,.chess-files,.chess-ranks){color:var(--muted)}
+html.light-preview[data-theme=dark] :is(a,button):focus-visible{outline-color:#bcea7d}
+.case-spread:not([open]) > figure{display:none}
+@supports not selector(::view-transition-new(root)){
+ @media(prefers-reduced-motion:no-preference){
+  main{animation:glass-page-in .45s cubic-bezier(.22,1,.36,1) both}
+ }
 }
