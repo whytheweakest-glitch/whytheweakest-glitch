@@ -776,12 +776,27 @@ header{
 /* Shared glass controls, motion, and the optional dark palette. */
 header .wordmark > span{display:none}
 .light-preview header .theme-switch{
- flex:none;display:inline-grid;place-items:center;width:44px;height:44px;
- padding:0;border:0;border-radius:50%;background:var(--control-light);color:var(--text);
+ position:relative;display:grid;place-items:center;min-height:44px;width:62px;flex:none;cursor:pointer;
 }
-.theme-switch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.theme-switch .sun,[data-theme=dark] .theme-switch .moon{display:none}
-[data-theme=dark] .theme-switch .sun{display:initial}
+.theme-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.theme-rail{
+ pointer-events:none;position:relative;width:58px;height:30px;border-radius:20px;
+ background:#d8eabd;color:#203018;outline:1px solid #536e42;
+}
+.theme-thumb{
+ position:absolute;display:grid;place-items:center;inset:3px auto auto 3px;width:24px;height:24px;
+ border-radius:50%;background:#fbffe8;color:#233419;
+}
+.theme-thumb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.theme-switch .moon,.theme-switch input:checked + .theme-rail .sun{display:none}
+.theme-switch input:checked + .theme-rail{background:#324a34;outline-color:#99b786}
+.theme-switch input:checked + .theme-rail .theme-thumb{translate:28px 0;background:#bcea7d}
+.theme-switch input:checked + .theme-rail .moon{display:initial}
+.theme-switch input:focus-visible + .theme-rail{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .theme-thumb{transition:translate .44s cubic-bezier(.22,1,.36,1),background-color .42s}
+ .theme-rail{transition:background-color .42s}
+}
 .case-spread figure{margin-top:0;overflow:hidden;overflow-anchor:none}
 .case-spread figure > img:first-child{margin-top:.65rem}
 .light-preview .portfolio-home .hero-copy h1{letter-spacing:-.055em}
@@ -816,7 +831,7 @@ header .wordmark > span{display:none}
 }
 @media(max-width:420px){
  .light-preview header nav{column-gap:.6rem;row-gap:.3rem}
- .light-preview header nav .theme-switch{width:44px}
+ .light-preview header nav .theme-switch{width:62px}
 }
 
 html.light-preview[data-theme=dark]{color-scheme:dark;background:#141a13}
@@ -826,10 +841,6 @@ html.light-preview[data-theme=dark] body{
  --control-active:radial-gradient(ellipse at 45% 88%,#668746,#344f2d 80%);
  --dark-glass:linear-gradient(145deg,#28382be8,#1b281dda);
  color:var(--text);background:var(--background);
-}
-html.light-preview[data-theme=dark] body::before{
- background-image:radial-gradient(ellipse,#5d7b389e,transparent 65%),
- radial-gradient(ellipse,#3b786389,transparent 65%),radial-gradient(ellipse,#2c4b35,transparent 62%);
 }
 html.light-preview[data-theme=dark] :is(.portfolio-home header,header){background:#172119bf;color:var(--text)}
 html.light-preview[data-theme=dark] .portfolio-home .hero-copy h1,
@@ -856,3 +867,57 @@ html.light-preview[data-theme=dark] :is(a,button):focus-visible{outline-color:#b
   main{animation:glass-page-in .45s cubic-bezier(.22,1,.36,1) both}
  }
 }
+
+.light-preview .hero .preview-controls{padding-inline:clamp(.65rem,1.3vw,1.1rem)}
+.light-preview .preview-controls .slide-track{min-width:0}
+html[data-theme=dark] .preview-controls .slide-track{background:#384b37}
+html[data-theme=dark] .preview-controls .channels button::after{background:#9abd7799}
+html[data-theme=dark] .preview-controls .channels button[aria-current=true]::after{background:#c9f39b}
+
+.light-preview body::after{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:
+  radial-gradient(ellipse at center,#7fb847a6 0%,#42692e94 31%,transparent 68%),
+  radial-gradient(ellipse at center,#45ac879c 0%,#2b645385 30%,transparent 70%),
+  radial-gradient(ellipse at center,#335939 0%,transparent 62%);
+ background-size:88% 110%,82% 120%,90% 105%;
+ background-repeat:no-repeat;opacity:0;
+}
+html.light-preview[data-theme=dark] body::before{opacity:0}
+html.light-preview[data-theme=dark] body::after{opacity:.86}
+html.light-preview[data-theme=dark] :is(#chess-reward,.supply-card-price[data-upcoming]){color:#dcf4c4}
+html.light-preview[data-theme=dark] :is(.supply-status[data-status=coming-soon],.supply-mystery){
+ background:#304731;color:#e3f7cd;
+}
+html.light-preview[data-theme=dark] .brand-banner.orbit-banner{
+ background:radial-gradient(ellipse at 30% 46%,#506f34,transparent 65%),#172c21;
+}
+html.light-preview[data-theme=dark] .orbit-banner-flow{
+ background-image:radial-gradient(ellipse 32% 110% at 29% 56%,#86be5cb8,transparent 100%),
+ radial-gradient(ellipse 34% 100% at 73% 45%,#3e967fba,transparent 100%);
+}
+html.light-preview[data-theme=dark] .orbit-banner::after{
+ background:radial-gradient(circle,#d2f3ac 1.15px,transparent 1.6px) 0 0/9px 9px;
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .light-preview body{transition:background-color .58s ease,color .4s ease}
+ .light-preview body::before,.light-preview body::after{transition:opacity .58s ease}
+ .light-preview body::after{animation:fluid-surface 12s ease-in-out infinite}
+ .light-preview .orbit-banner::after{
+  translate:var(--dots-x,0px) var(--dots-y,0px);
+  transition:translate .48s cubic-bezier(.22,1,.36,1),opacity .3s ease,scale .38s ease;
+ }
+ .light-preview .orbit-banner:active::after{opacity:1;scale:1.16}
+ .light-preview :is(.button,.order-nav,.catalog-layout,.supply-back,.case-materials a,.chess-actions button,.supply-filter-menu summary){
+  translate:var(--hover-x,0px) var(--hover-y,0px);
+  transition:translate .35s cubic-bezier(.22,1,.36,1),scale .35s ease,filter .35s ease;
+ }
+ .light-preview :is(.button,.order-nav,.catalog-layout,.supply-back,.case-materials a,.chess-actions button,.supply-filter-menu summary):active{
+  scale:.96;filter:brightness(1.11);
+ }
+ .theme-fading::view-transition-old(root){animation:theme-out .54s ease both}
+ .theme-fading::view-transition-new(root){animation:theme-in .54s ease both}
+}
+@keyframes theme-in{from{opacity:0}to{opacity:1}}
+@keyframes theme-out{from{opacity:1}to{opacity:0}}

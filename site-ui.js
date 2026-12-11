@@ -9,23 +9,51 @@
   document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('header');
     if (header) {
-      const switcher = document.createElement('button');
+      const switcher = document.createElement('label');
       switcher.className = 'theme-switch';
-      switcher.type = 'button';
-      switcher.setAttribute('aria-label', 'Тёмная тема');
-      switcher.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 15a8.5 8.5 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>';
-      const update = () => {
-        const dark = root.dataset.theme === 'dark';
-        switcher.setAttribute('aria-pressed', String(dark));
-        switcher.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
-      };
-      switcher.addEventListener('click', () => {
-        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem(themeKey, root.dataset.theme); } catch { /* Storage is optional. */ }
-        update();
+      switcher.innerHTML = '<input type="checkbox" role="switch" aria-label="Тёмная тема"><span class="theme-rail" aria-hidden="true"><span class="theme-thumb"><svg viewBox="0 0 24 24"><path class="moon" d="M20 15a8.5 8.5 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></span></span>';
+      const input = switcher.querySelector('input');
+      input.checked = root.dataset.theme === 'dark';
+      input.addEventListener('change', () => {
+        const theme = input.checked ? 'dark' : 'light';
+        const apply = () => { root.dataset.theme = theme; };
+        if (document.startViewTransition && !reducedMotion.matches) {
+          root.classList.add('theme-fading');
+          document.startViewTransition(apply).finished.finally(() => root.classList.remove('theme-fading')).catch(() => {});
+        } else {
+          apply();
+        }
+        try { localStorage.setItem(themeKey, theme); } catch { /* Storage is optional. */ }
       });
-      update();
       (header.querySelector('nav') || header).append(switcher);
+    }
+
+    const hoverControls = '.button,.order-nav,.catalog-layout,.supply-back,.case-materials a,.chess-actions button,.supply-filter-menu summary';
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      for (const control of document.querySelectorAll(hoverControls)) {
+        followPointer(control, '--hover-x', '--hover-y', 3);
+      }
+    }
+
+    const banner = document.querySelector('.orbit-banner');
+    if (banner) followPointer(banner, '--dots-x', '--dots-y', 28);
+
+    function followPointer(element, horizontal, vertical, distance) {
+      let bounds;
+      element.addEventListener('pointerenter', () => { bounds = element.getBoundingClientRect(); });
+      element.addEventListener('pointermove', event => {
+        if (reducedMotion.matches || event.pointerType === 'touch') return;
+        bounds ??= element.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
+        element.style.setProperty(horizontal, x * distance + 'px');
+        element.style.setProperty(vertical, y * distance * .65 + 'px');
+      }, {passive: true});
+      element.addEventListener('pointerleave', () => {
+        bounds = undefined;
+        element.style.removeProperty(horizontal);
+        element.style.removeProperty(vertical);
+      });
     }
 
     for (const details of document.querySelectorAll('.case-spread')) {
