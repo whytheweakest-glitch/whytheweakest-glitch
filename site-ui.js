@@ -55,12 +55,24 @@
         press = undefined;
         if (reducedMotion.matches || start?.id !== event.pointerId ||
             Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10) return;
-        ripple?.cancel();
-        ripple = wave.animate([
-          {opacity: 0, maskPosition: '-95% 0'},
-          {opacity: 1, maskPosition: '36% 0', offset: .36},
-          {opacity: 0, maskPosition: '195% 0'},
-        ], {duration: 1050, easing: 'cubic-bezier(.25,.55,.35,1)'});
+        cancelAnimationFrame(ripple);
+        const dots = wave.getBoundingClientRect();
+        const x = event.clientX - dots.left;
+        const y = event.clientY - dots.top;
+        const reach = Math.hypot(Math.max(Math.abs(x), Math.abs(dots.width - x)),
+          Math.max(Math.abs(y), Math.abs(dots.height - y)));
+        wave.style.setProperty('--wave-origin', x + 'px ' + y + 'px');
+        const startedAt = performance.now();
+
+        function expand(now) {
+          const progress = Math.min(1, (now - startedAt) / 1050);
+          const radius = (reach + 22) * (1 - (1 - progress) ** 1.35);
+          wave.style.setProperty('--wave-radius', radius + 'px');
+          wave.style.opacity = Math.min(1, progress * 10) * (1 - progress) ** 1.4;
+          ripple = progress < 1 ? requestAnimationFrame(expand) : undefined;
+        }
+        wave.style.opacity = 0;
+        ripple = requestAnimationFrame(expand);
       });
     }
 

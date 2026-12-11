@@ -928,7 +928,12 @@ html.light-preview[data-theme=dark] .hero-tag{
  position:absolute;inset:17% 12% 20% auto;width:clamp(3rem,15vw,12rem);
  pointer-events:none;opacity:0;
  background:radial-gradient(circle,#fffbd7 1.65px,transparent 2.5px) 0 0/9px 9px;
- mask:linear-gradient(90deg,transparent,#000 50%,transparent) 0 0/55% 100% no-repeat;
+ mask-image:
+  radial-gradient(circle at var(--wave-origin,50% 50%),
+   transparent max(0px,calc(var(--wave-radius,0px) - 24px)),#000 var(--wave-radius,0px),
+   transparent calc(var(--wave-radius,0px) + 22px)),
+  radial-gradient(ellipse,#000 30%,transparent 75%);
+ mask-composite:intersect;
  filter:drop-shadow(0 0 4px #d5ff78);
  translate:var(--dots-x,0px) var(--dots-y,0px);
  transition:translate .48s cubic-bezier(.22,1,.36,1);
