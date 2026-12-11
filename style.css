@@ -908,7 +908,6 @@ html.light-preview[data-theme=dark] .orbit-banner::after{
   translate:var(--dots-x,0px) var(--dots-y,0px);
   transition:translate .48s cubic-bezier(.22,1,.36,1),opacity .3s ease,scale .38s ease;
  }
- .light-preview .orbit-banner:active::after{opacity:1;scale:1.16}
  .light-preview :is(.button,.order-nav,.catalog-layout,.supply-back,.case-materials a,.chess-actions button,.supply-filter-menu summary){
   translate:var(--hover-x,0px) var(--hover-y,0px);
   transition:translate .35s cubic-bezier(.22,1,.36,1),scale .35s ease,filter .35s ease;
@@ -921,3 +920,19 @@ html.light-preview[data-theme=dark] .orbit-banner::after{
 }
 @keyframes theme-in{from{opacity:0}to{opacity:1}}
 @keyframes theme-out{from{opacity:1}to{opacity:0}}
+
+html.light-preview[data-theme=dark] .hero-tag{
+ background:#294031;color:#edf5e6;
+}
+.light-preview .orbit-banner .orbit-dot-wave{
+ position:absolute;inset:17% 12% 20% auto;width:clamp(3rem,15vw,12rem);
+ pointer-events:none;opacity:0;
+ background:radial-gradient(circle,#fffbd7 1.65px,transparent 2.5px) 0 0/9px 9px;
+ mask:linear-gradient(90deg,transparent,#000 50%,transparent) 0 0/55% 100% no-repeat;
+ filter:drop-shadow(0 0 4px #d5ff78);
+ translate:var(--dots-x,0px) var(--dots-y,0px);
+ transition:translate .48s cubic-bezier(.22,1,.36,1);
+}
+@media(max-width:680px){
+ .light-preview .orbit-banner .orbit-dot-wave{width:4rem;right:9%}
+}

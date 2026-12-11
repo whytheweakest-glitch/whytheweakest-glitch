@@ -36,7 +36,33 @@
     }
 
     const banner = document.querySelector('.orbit-banner');
-    if (banner) followPointer(banner, '--dots-x', '--dots-y', 28);
+    if (banner) {
+      followPointer(banner, '--dots-x', '--dots-y', 28);
+      const wave = document.createElement('span');
+      wave.className = 'orbit-dot-wave';
+      wave.setAttribute('aria-hidden', 'true');
+      banner.append(wave);
+      let press;
+      let ripple;
+      banner.addEventListener('pointerdown', event => {
+        if (event.isPrimary && event.button === 0) {
+          press = {id: event.pointerId, x: event.clientX, y: event.clientY};
+        }
+      });
+      banner.addEventListener('pointercancel', () => { press = undefined; });
+      banner.addEventListener('pointerup', event => {
+        const start = press;
+        press = undefined;
+        if (reducedMotion.matches || start?.id !== event.pointerId ||
+            Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10) return;
+        ripple?.cancel();
+        ripple = wave.animate([
+          {opacity: 0, maskPosition: '-95% 0'},
+          {opacity: 1, maskPosition: '36% 0', offset: .36},
+          {opacity: 0, maskPosition: '195% 0'},
+        ], {duration: 1050, easing: 'cubic-bezier(.25,.55,.35,1)'});
+      });
+    }
 
     function followPointer(element, horizontal, vertical, distance) {
       let bounds;
