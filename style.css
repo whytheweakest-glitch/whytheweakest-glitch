@@ -617,3 +617,35 @@ header{
  .light-preview body::before{animation:horizontal-flow var(--lava-duration) linear infinite}
 }
 @keyframes horizontal-flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+.light-preview body::before{
+ background-image:
+  radial-gradient(ellipse 32% 62% at 26% 48%,#a7dc37df,transparent 100%),
+  radial-gradient(ellipse 29% 56% at 66% 62%,#60ae8fb6,transparent 100%),
+  radial-gradient(ellipse 24% 43% at 80% 17%,#fffde8,transparent 100%);
+ opacity:.86;
+}
+.light-preview .portfolio-home .hero{background:linear-gradient(105deg,#f8fbef55,#eff7d128)}
+.light-preview .order-page .poster-marks,.light-preview .order-page .poster-marks::after{display:none}
+.light-preview #estimate{background:transparent}
+.light-preview .order-section form{
+ background:linear-gradient(145deg,#fcffefee,#eef6dbdc);
+ border-radius:1.55rem;
+}
+.light-preview .order-section :is(input,textarea,select){
+ background:#fbfff2;color:#233419;border:1px solid #aebd8d;
+ border-radius:.85rem;padding:.68rem .85rem;
+}
+.light-preview .order-section :is(input,textarea)::placeholder{color:#59694d;opacity:1}
+.light-preview .order-section :is(label,.order-intro){color:#34462b}
+.light-preview :is(.preview-frame,.case,.supply-card,.supply-drop,.supply-gallery figure,.supply-filters,.quote,dialog,
+ #work .behance-archive li a,.supply-paper-poster,#estimate-options){border-radius:1.2rem}
+.light-preview :is(.preview-frame .hero-art,.case-cover,.supply-card img,.supply-card .supply-mystery,.case-extra){border-radius:.9rem}
+.light-preview :is(.supply-card a,.supply-drop,.supply-gallery figure){overflow:hidden;border-radius:inherit}
+.light-preview :is(.supply-drop,.supply-gallery figure){border-radius:1.2rem}
+.light-preview #board{border-radius:1rem;overflow:hidden}
+.light-preview :is(.supply-status,.hero-tag){border-radius:999px}
+@media(prefers-reduced-motion:reduce){
+ .light-preview body::before{animation:subtle-flow-light 18s ease-in-out infinite alternate}
+}
+@keyframes subtle-flow-light{from{opacity:.52}to{opacity:.86}}
