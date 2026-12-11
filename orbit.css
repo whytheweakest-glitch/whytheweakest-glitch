@@ -165,3 +165,9 @@
 @media(prefers-reduced-motion:reduce){
  .light-preview .orbit-banner-flow{animation:subtle-flow-light 18s ease-in-out infinite alternate}
 }
+
+@media(max-width:680px){
+ .light-preview .brand-banner.orbit-banner{mask-image:linear-gradient(#000 52%,#000b 72%,transparent 100%)}
+ .light-preview .orbit-banner-flow{opacity:.74}
+ .light-preview .orbit-banner-fields{opacity:.8}
+}

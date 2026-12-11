@@ -87,3 +87,11 @@
   animation:chess-result-glow .65s ease-out both,site-lava var(--lava-duration) ease-in-out infinite;
  }
 }
+
+#board .square[aria-label*="белые"],#board .square[aria-label*="чёрные"]{touch-action:none}
+.light-preview .chess-panel #chess-resign{
+ background:radial-gradient(ellipse at 56% 105%,#a589d6 0%,#baa4e2 43%,transparent 84%),linear-gradient(145deg,#f8efff,#d0bee9);
+ color:#392654;border-color:transparent;
+ box-shadow:inset 0 1px 2px #fff9,0 5px 13px #795c9a28;
+}
+.light-preview .chess-panel #chess-resign:hover{color:#2c1f3f;filter:brightness(1.06)}

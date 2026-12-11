@@ -93,12 +93,23 @@ function render() {
 }
 function squareButton(square) { return board.querySelector('[data-square="'+square+'"]'); }
 function play(move) {
+  const origin = squareButton(move.from)?.getBoundingClientRect();
   const {from,to,promotion} = record(game,positions,move);
   moves.push({from,to,promotion});
   result = adjudicate(game,positions);
   selected = intended = undefined;
   save();
   render();
+  const destination = squareButton(to);
+  if (origin && destination && !dropMove && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const landing = destination.getBoundingClientRect();
+    destination.querySelector('.piece')?.animate([
+      {translate: (origin.left-landing.left)+'px '+(origin.top-landing.top)+'px', scale:1.04},
+      {translate:'0 0', scale:1},
+    ], {duration:280,easing:'cubic-bezier(.22,.75,.30,1)'});
+    destination.animate([{filter:'brightness(1.13)'},{filter:'brightness(1)'}],
+      {duration:340,easing:'ease-out'});
+  }
   askAI();
 }
 function askAI() {
@@ -156,19 +167,21 @@ promotion.addEventListener('close',()=>{
 });
 let drag;
 let suppressDragClick = false;
+let dropMove = false;
 board.addEventListener('pointerdown', event => {
   suppressDragClick = false;
   const cell = event.target.closest('.square');
-  if (event.pointerType!=='mouse' || event.button!==0 || !cell || result || game.turn()!==player) return;
+  if (!event.isPrimary || event.button!==0 || !cell || result || game.turn()!==player) return;
   if (game.get(cell.dataset.square)?.color!==player) return;
   drag={id:event.pointerId,from:cell.dataset.square,x:event.clientX,y:event.clientY};
 });
 window.addEventListener('pointermove', event => {
   if (drag?.id!==event.pointerId) return;
-  if (!(event.buttons & 1)) { cancelDrag(); return; }
+  if (event.pointerType==='mouse' && !(event.buttons & 1)) { cancelDrag(); return; }
   if (!drag.ghost) {
     if (Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<6) return;
     const source=squareButton(drag.from);
+    board.setPointerCapture(event.pointerId);
     drag.ghost=source.querySelector('.piece').cloneNode(true);
     drag.ghost.classList.add('piece-drag-ghost');
     drag.ghost.style.width=drag.ghost.style.height=source.clientWidth*.79+'px';
@@ -184,6 +197,7 @@ window.addEventListener('pointermove', event => {
 });
 function cancelDrag(){
   if (!drag) return;
+  if (board.hasPointerCapture(drag.id)) board.releasePointerCapture(drag.id);
   drag.ghost?.remove();
   squareButton(drag.from)?.classList.remove('drag-source');
   drag=undefined;
@@ -196,7 +210,10 @@ window.addEventListener('pointerup', event => {
   if (!dropped) return;
   suppressDragClick=true;
   const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('#board [data-square]');
-  if (target && target.dataset.square!==from && legal().some(move=>move.to===target.dataset.square)) choose(target.dataset.square);
+  if (target && target.dataset.square!==from && legal().some(move=>move.to===target.dataset.square)) {
+    dropMove=true;
+    try { choose(target.dataset.square); } finally { dropMove=false; }
+  }
 });
 window.addEventListener('pointercancel',cancelDrag);
 window.addEventListener('blur',cancelDrag);

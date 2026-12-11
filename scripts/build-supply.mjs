@@ -95,7 +95,7 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=readable-flow"><link rel="stylesheet" href="${prefix}supply.css?v=liquid-2">
+<link rel="stylesheet" href="${prefix}style.css?v=soft-motion"><link rel="stylesheet" href="${prefix}supply.css?v=liquid-2">
 <script src="${prefix}app.js?v=soft-tilt" defer></script><script src="${prefix}supply/client.mjs?v=liquid-1" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}

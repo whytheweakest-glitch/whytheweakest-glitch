@@ -649,3 +649,23 @@ header{
  .light-preview body::before{animation:subtle-flow-light 18s ease-in-out infinite alternate}
 }
 @keyframes subtle-flow-light{from{opacity:.52}to{opacity:.86}}
+
+.light-preview #work .work-index-button{
+ min-height:44px;text-decoration:none;padding-inline:1rem;
+ font-size:clamp(.72rem,2.4vw,.9rem);
+}
+.light-preview .preview-controls .channels{gap:.15rem}
+.light-preview .preview-controls .channels button::after{border:0;background:#66834952;width:6px;height:6px}
+.light-preview .preview-controls .channels button[aria-current=true]::after{
+ width:14px;height:6px;border-radius:20px;background:#486b2b;box-shadow:none;
+}
+.light-preview .preview-controls .slide-track{background:#d6e1bb;border-radius:20px}
+@media(prefers-reduced-motion:no-preference){
+ .light-preview .show-intro .type-line{animation:leaf-reveal .82s cubic-bezier(.23,.72,.28,1) both}
+ .light-preview .show-intro .type-line + .type-line{animation-delay:.11s}
+ #work :is(article.case,.behance-archive li).case-entered:not(:focus-within){animation-timing-function:cubic-bezier(.24,.65,.27,1)}
+}
+@keyframes leaf-reveal{
+ from{opacity:0;translate:0 .22em;clip-path:inset(0 12% 0 0 round 2em)}
+ to{opacity:1;translate:0 0;clip-path:inset(0 0 0 0)}
+}
