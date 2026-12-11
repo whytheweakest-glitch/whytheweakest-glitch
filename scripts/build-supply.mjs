@@ -38,7 +38,7 @@ for (const item of products) {
   require(item.price === null || (Number.isFinite(item.price.amount) && item.price.amount >= 0 && /^[A-Z]{3}$/.test(item.price.currency)), 'Invalid price: ' + item.id);
   require(item.categories.includes('Free') === isFree(item), 'Free category and price must agree: ' + item.id);
   require(!item.download || (isFree(item) && item.status === 'available' && asset(item.download) && item.download.endsWith('.zip')), 'Only available free ZIPs may have a public download: ' + item.id);
-  if (item.status === 'available') require(item.price && item.license && item.formats.length && (isFree(item) ? item.download : item.checkoutId), 'Available product is incomplete: ' + item.id);
+  if (item.status === 'available') require(item.price && item.license && item.formats.length && (isFree(item) || item.checkoutId), 'Available product is incomplete: ' + item.id);
 }
 const shell = read('estimate.html');
 const header = shell.match(/<header>[\s\S]*?<\/header>/)[0]
@@ -52,23 +52,23 @@ function page(route, title, description, body, prefix) {
   const adjustedHeader = header.replace(/href="((?:index|estimate|supply)\.html[^"]*)"/g, 'href="' + prefix + '$1"');
   outputs.set(route, `<!doctype html>
 ${marker}
-<html lang="ru"><head>
+<html lang="ru" class="light-preview"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} — WHYTHEWEEKEST</title><link rel="icon" type="image/png" sizes="32x32" href="${prefix}assets/favicon-sphere-32.png?v=2"><link rel="apple-touch-icon" href="${prefix}assets/favicon-sphere-192.png?v=2">
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=visual-polish-2"><link rel="stylesheet" href="${prefix}supply.css?v=visual-polish">
-<script src="${prefix}app.js?v=soft-tilt" defer></script><script src="${prefix}supply/client.mjs?v=visual-polish" type="module"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=liquid-2"><link rel="stylesheet" href="${prefix}supply.css?v=liquid-2">
+<script src="${prefix}app.js?v=soft-tilt" defer></script><script src="${prefix}supply/client.mjs?v=liquid-1" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>
-${footer.replace('href="buffer.html"', 'href="' + prefix + 'buffer.html"')}
+${footer.replace('href="chess.html"', 'href="' + prefix + 'chess.html"')}
 </body></html>
 `);
 }
-const icon = (name, prefix = '') => `<svg class="ui-icon" aria-hidden="true"><use href="${prefix}assets/icons.svg?v=2#${name}"></use></svg>`;
+const icon = (name, prefix = '') => `<svg class="ui-icon" aria-hidden="true"><use href="${prefix}assets/icons.svg?v=3#${name}"></use></svg>`;
 const categoryLabel = category => ({ Textures: 'Текстуры', Brushes: 'Кисти', Graphics: 'Графика', Mockups: 'Мокапы', '3D Assets': '3D-ассеты', Bundles: 'Наборы', Free: 'Бесплатные' })[category] ?? category;
 const badge = status => `<span class="supply-status" data-status="${status}">${statuses[status]}</span>`;
 const collectionLink = collection => 'collection-' + collection.id + '.html';
@@ -81,7 +81,7 @@ function comingSoon(route, title, description, collection, productId) {
   const handle = collection?.notify;
   require(!handle || /^[A-Za-z0-9_]{5,32}$/.test(handle), 'Invalid Telegram handle');
   const draft = encodeURIComponent('Привет! Оповести меня, пожалуйста, когда будет доступен ' + (collection?.title ?? title) + '.');
-  const notify = handle ? `<a class="button" href="https://t.me/${handle}?text=${draft}" aria-label="Оповестить, когда станет доступно, через Telegram">Оповестить, когда станет доступно</a>` : '';
+  const notify = handle ? `<a class="button" href="https://t.me/${handle}?text=${draft}" aria-label="Оповестить, когда станет доступно, через Telegram">${icon('alert', '../')}Оповестить, когда станет доступно</a>` : '';
   page(route, title, description, `
 <section class="supply-detail supply-wait"${productId ? ` data-product="${productId}"` : ''}>
 <h1 class="supply-sr-only">${escape(title)}</h1>
@@ -99,7 +99,7 @@ ${item.status === 'coming-soon' ? mystery : `<img width="640" height="640" loadi
 }
 page('supply.html', 'Материалы', 'Цифровые текстуры, кисти, графика и 3D-ассеты от WHYTHEWEEKEST. DROP 001 — ANALOG / ITALIA.', `
 <section class="supply-hero">
-<div class="supply-hero-copy"><p class="hero-tag">WHYTHEWEEKEST</p><h1>Материалы</h1><p>Цифровые материалы для дизайна и моушена.</p><a class="button" href="#catalog">К материалам</a></div>
+<div class="supply-hero-copy"><p class="hero-tag">WHYTHEWEEKEST</p><h1>Материалы</h1><p>Цифровые материалы для дизайна и моушена.</p></div>
 <a class="supply-drop" href="supply/${featuredProduct ? productLink(featuredProduct) : collectionLink(featured)}">
 ${featured.status === 'coming-soon' ? mystery : featuredImage ? `<img width="640" height="640" fetchpriority="high" src="assets/supply/${featuredImage.image}" alt="">` : ''}
 <div>${badge(featured.status)}<h2>${escape(featured.title)}</h2></div></a>
@@ -139,25 +139,21 @@ for (const item of published) {
     comingSoon('supply/' + productLink(item), item.title, item.description, collection, item.id);
     continue;
   }
-  const gallery = item.gallery.map((view, i) => `<figure${i ? ' hidden' : ''}>
-<img width="640" height="640" loading="${i ? 'lazy' : 'eager'}" src="../assets/supply/${view.image}" alt="${escape(view.alt)}">
-<figcaption>${escape(view.label)}</figcaption></figure>`).join('');
-  const galleryControls = item.gallery.length > 1 ? `<div class="supply-gallery-tabs" role="group" aria-label="Образцы фактуры" hidden>
-${item.gallery.map((view, i) => `<button type="button" data-preview="${i}" aria-pressed="${i === 0}">${escape(view.label)}</button>`).join('')}</div>
-<noscript><style>.supply-gallery figure[hidden]{display:block}</style></noscript>` : '';
+  const cover = item.gallery[0];
+  const preview = item.example
+    ? `<figure class="supply-example"><div class="supply-paper-poster" style="--paper:url('../assets/supply/${cover.image}')"><span>WHYTHEWEEKEST</span><strong>IVORY<br>PAPER</strong></div><figcaption>${escape(item.example)} · пример применения</figcaption></figure>`
+    : `<figure><img width="640" height="640" src="../assets/supply/${cover.image}" alt="${escape(cover.alt)}"><figcaption>${escape(cover.label)}</figcaption></figure>`;
   let action = '<p class="supply-note">Скачивание откроется после релиза.</p>';
   if (item.status === 'available') {
     action = isFree(item)
-      ? `<a class="button" data-download href="../assets/supply/${item.download}" download>${icon('download', '../')}Скачать бесплатно</a>`
+      ? (item.download ? `<a class="button" data-download href="../assets/supply/${item.download}" download>${icon('download', '../')}Скачать бесплатно</a>` : '<p class="supply-note">Файл для скачивания скоро появится.</p>')
       : `<button type="button" class="button" data-checkout="${escape(item.checkoutId)}">Перейти к покупке</button><p class="supply-note" data-checkout-status role="status"></p>`;
   }
   page('supply/' + productLink(item), item.title, item.description, `
 <section class="supply-detail" data-product="${item.id}">
 <a class="supply-back" href="../supply.html" aria-label="К материалам">${icon('back', '../')}</a>
 <div class="supply-detail-grid">
-<div class="supply-gallery" data-gallery><div data-preview-panels>${gallery}</div>${galleryControls}
-${item.example ? `<figure class="supply-example"><div class="supply-paper-poster" style="--paper:url('../assets/supply/${item.gallery[0].image}')"><span>WHYTHEWEEKEST</span><strong>IVORY<br>PAPER</strong></div><figcaption>${escape(item.example)} · пример применения</figcaption></figure>` : ''}
-</div>
+<div class="supply-gallery">${preview}</div>
 <div class="supply-spec">
 ${collection ? `<p><a href="${collectionLink(collection)}">${escape(collection.title)}</a></p>` : ''}
 ${badge(item.status)}<h1>${escape(item.title)}</h1>

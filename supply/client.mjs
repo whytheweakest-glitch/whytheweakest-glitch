@@ -43,18 +43,6 @@ if (layout) {
   });
 }
 
-const gallery = document.querySelector('[data-gallery]');
-const tabs = gallery?.querySelector('.supply-gallery-tabs');
-if (tabs) {
-  const figures = [...gallery.querySelectorAll('[data-preview-panels] > figure')];
-  const buttons = [...tabs.querySelectorAll('button')];
-  tabs.hidden = false;
-  buttons.forEach((button, index) => button.addEventListener('click', () => {
-    figures.forEach((figure, i) => { figure.hidden = index !== i; });
-    buttons.forEach((tab, i) => tab.setAttribute('aria-pressed', String(index === i)));
-  }));
-}
-
 const product = document.querySelector('[data-product]');
 if (product) {
   const id = product.dataset.product;

@@ -404,3 +404,156 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
   .hero-copy h1{margin-bottom:.75rem}
   .preview-frame .hero-art{aspect-ratio:16/9}
 }
+
+/* Surfaces share the existing graphite and signal palette. */
+html body{
+  background:
+    radial-gradient(ellipse at 88% 7%,#242c1a 0,transparent 35rem),
+    var(--background,#111210);
+}
+header{
+  background:linear-gradient(115deg,#181d15e8,#10130ee8);
+  border-bottom-color:#baff002a;
+  box-shadow:0 6px 24px #0003;
+}
+@supports (backdrop-filter:blur(12px)){
+  header{background:#12160ecf;backdrop-filter:blur(16px) saturate(1.16)}
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 83% 30%,#698f231d,transparent 57%),
+    linear-gradient(135deg,#171b15,#111410 65%,#1b2117);
+}
+.preview-frame{
+  background:linear-gradient(145deg,#2c3424 0,#141a13 34%,#10140f 86%);
+  border-color:#a9c07155;
+  box-shadow:inset 0 1px #efffd128,0 16px 38px #05070355;
+}
+#work .projects .case,.order-section form{
+  background:linear-gradient(145deg,#242920,#191d16 52%,#141812);
+  border-color:#a9bc7a39;
+  box-shadow:inset 0 1px #e8ffd711;
+}
+#work .behance-archive li a{
+  background:linear-gradient(150deg,#252b20,#181d16);
+}
+.order-section input,.order-section textarea,.order-section select{
+  background:#10150ed1;
+}
+
+.hero{
+ background:radial-gradient(ellipse at 84% 32%,#47602670,transparent 58%),radial-gradient(ellipse at 4% 100%,#26321b,transparent 62%),#111410;
+}
+.preview-frame,#work .projects .case,.order-section form{
+ border-color:transparent;
+ box-shadow:0 12px 36px #05070355;
+}
+.case-cover,.preview-frame{outline:none}
+.preview-frame{background:linear-gradient(145deg,#394a2b,#182014 42%,#0e130d)}
+#work .projects .case{background:linear-gradient(145deg,#303a28,#191e17 56%,#131711)}
+
+.portfolio-home :is(header,section,footer){border-block-color:transparent}
+.portfolio-home :is(#work,.hero){border-bottom:0}
+.light-preview{color-scheme:light}
+.light-preview body.portfolio-home{
+ --text:#192311;--muted:#435037;--signal-lime:#456109;
+ color:var(--text);background:radial-gradient(ellipse at 92% 38%,#e0f6aa,transparent 58rem),#f6faea;
+}
+.light-preview .portfolio-home header{background:#f2f9e3df;color:#1b2615;box-shadow:none}
+.light-preview .portfolio-home header a{color:#223416}
+.light-preview .portfolio-home a:focus-visible,.light-preview .portfolio-home button:focus-visible{outline-color:#466619}
+.light-preview .portfolio-home .hero{
+ background:radial-gradient(ellipse at 80% 47%,#c9ee724f,transparent 58%),linear-gradient(130deg,#f8fbef,#e8f4ce);
+}
+.light-preview .portfolio-home .hero-copy h1{color:#24391b}
+.light-preview .portfolio-home .hero-copy .button,.light-preview .portfolio-home .order-nav{background:#c0ff01;border-color:transparent;color:#202c10}
+.light-preview .portfolio-home .preview-frame{background:linear-gradient(135deg,#fcffef,#d9e8bc);box-shadow:0 12px 32px #40511a24}
+.light-preview .portfolio-home #work .projects .case,.light-preview .portfolio-home #work .behance-archive li a{
+ color:var(--text);background:linear-gradient(140deg,#f9fdeb,#e8f0d7);box-shadow:0 10px 24px #40511a14;
+}
+.light-preview .portfolio-home .case-cover{background:#dce7cb}
+
+@font-face{
+ font-family:Montserrat;src:url('assets/montserrat-latin-wght-normal.woff2') format('woff2');
+ font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20AC;
+}
+@font-face{
+ font-family:Montserrat;src:url('assets/montserrat-cyrillic-wght-normal.woff2') format('woff2');
+ font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+.light-preview body{
+ --background:#f4fae6;--text:#1b2b14;--muted:#41543a;--line:#90ac694f;--signal-lime:#456109;
+ color:var(--text);background:radial-gradient(ellipse at 85% 13%,#d6f2859c,transparent 37%),radial-gradient(ellipse at 0% 57%,#d3ead1,transparent 46%),#f5f9e9;
+ font-family:Montserrat,system-ui,sans-serif;
+}
+.light-preview h1,.light-preview h2,.light-preview h3{font-family:system-ui,sans-serif}
+.light-preview header,.light-preview .portfolio-home header{
+ background:#f6faeb86;color:#203018;border:0;box-shadow:none;
+}
+.light-preview header a{color:#223416}
+.light-preview .order-nav,.light-preview .button{
+ background:#c0ff01;border-color:transparent;color:#202c10;
+}
+.light-preview .hero-copy .button,.light-preview .hero-tag{font-family:Montserrat,system-ui,sans-serif}
+.light-preview :is(a,button):focus-visible{outline-color:#41651b}
+.light-preview section{border-bottom-color:transparent}
+.light-preview .portfolio-home .hero{
+ background:radial-gradient(ellipse at 77% 18%,#caf47dad,transparent 49%),radial-gradient(ellipse at 9% 95%,#cbe8c6,transparent 48%),linear-gradient(130deg,#f8fbef,#e8f4ce);
+}
+
+.light-preview body{--action-lime:#c0ff01;--signal-lime:#38520e;font-weight:400}
+.light-preview :is(nav a,.button,.supply-free-link,.case-spread summary){font-weight:550}
+.light-preview :is(.footer-secret,.label,.case-skills,.chess-brand,.supply-back){color:#34491e}
+.light-preview footer .footer-secret{color:#34491e;opacity:1}
+.light-preview footer .footer-secret:is(:hover,:focus-visible){color:#25370f;background:#c0ff014a}
+.light-preview :is(.button,.order-nav){background:var(--action-lime);color:#202c10}
+.light-preview .portfolio-home{
+ background:radial-gradient(ellipse at 82% 28%,#dcf2a0,transparent 58rem),radial-gradient(ellipse at 0% 50%,#d1ebcb,transparent 44rem),#f6faea;
+}
+.light-preview .portfolio-home .hero,.light-preview .supply-page .supply-catalog{background:transparent}
+.light-preview .portfolio-home .hero{border:0}
+.light-preview .portfolio-home :is(.frame-marks,.work-signal){display:none}
+.light-preview .poster-marks > *{display:none}
+.light-preview .poster-marks::after{
+ content:"";position:absolute;inset:5% 1.2% 2%;
+ background:radial-gradient(circle,#3c582a80 1px,transparent 1.45px) 0 0/9px 9px;
+ mask-image:radial-gradient(ellipse 4% 12% at 98% 20%,#000,transparent),radial-gradient(ellipse 4% 14% at 1% 73%,#000,transparent);
+ transform:translate(calc(var(--mark-x,0px)*.65),calc(var(--mark-y,0px)*.65));
+}
+.light-preview .portfolio-home :is(.preview-frame,#work .projects .case,#work .behance-archive li a),
+.light-preview .order-section form{
+ background:linear-gradient(140deg,#fbffed9c,#d8e9ba62);
+ backdrop-filter:blur(16px) saturate(1.12);
+ border-color:transparent;
+}
+.case-link-arrow::after{
+ content:"";width:1em;height:1em;margin-inline-start:.45em;background:currentColor;
+ clip-path:polygon(5% 44%,68% 44%,48% 24%,56% 16%,90% 50%,56% 84%,48% 76%,68% 56%,5% 56%);
+}
+
+.light-preview .portfolio-home main{isolation:isolate}
+.light-preview .portfolio-home .poster-marks{z-index:-1}
+.light-preview .portfolio-home .hero-copy h1{color:#426009}
+.light-preview .portfolio-home .hero-copy .button{background:#c0ff01}
+.light-preview :is(.button,.order-nav,.catalog-layout,.supply-filters button,.supply-filter-menu summary,.supply-back,.chess-actions button){border-radius:999px}
+
+:root{--lava-duration:13.333333s}
+@media(prefers-reduced-motion:no-preference){
+ .light-preview body,
+ .light-preview .portfolio-home .hero,
+ .light-preview .supply-page .supply-hero,
+ .light-preview .chess-room,
+ .light-preview .order-section,
+ .light-preview .orbit-offline{
+  background-size:155% 150%;
+  animation:site-lava var(--lava-duration) ease-in-out infinite;
+ }
+ .light-preview .order-section,.light-preview .orbit-offline{
+  background-image:radial-gradient(ellipse at 82% 30%,#c9ee7490,transparent 58%),radial-gradient(ellipse at 14% 82%,#c3e3b1a3,transparent 72%);
+ }
+}
+@keyframes site-lava{
+ 0%,100%{background-position:0% 40%}
+ 36%{background-position:54% 5%}
+ 68%{background-position:100% 76%}
+}

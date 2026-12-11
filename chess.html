@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru" class="light-preview">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Шахматы — WHYTHEWEEKEST</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-sphere-32.png?v=2">
+  <link rel="stylesheet" href="style.css?v=liquid-2">
+  <link rel="stylesheet" href="chess.css">
+  <script type="module" src="chess-game.mjs"></script>
+</head>
+<body>
+  <main>
+    <section class="chess-room" id="chess" aria-labelledby="chess-title">
+      <h2 id="chess-title">Шахматы</h2>
+      <p>Против ИИ · ≈1250</p>
+      <p class="chess-offline-note" id="chess-offline-note" hidden>Офлайн-партия доступна для игры. После запуска оплаты для получения промокода потребуется партия с онлайн-проверкой.</p>
+      <div class="chess-layout">
+        <div class="chess-frame"><div class="chess-ranks" aria-hidden="true"></div><div id="board" role="group" aria-label="Шахматная доска"></div><div class="chess-files" aria-hidden="true"></div><span class="chess-brand">WHYTHEWEEKEST</span></div>
+        <div class="chess-panel">
+          <p id="chess-status" role="status"></p>
+          <p id="chess-reward" hidden>Награда — скидка 15%. Выдача промокодов откроется после запуска оплаты.</p>
+          <div class="actions chess-actions">
+            <button type="button" class="button" id="chess-new" hidden>Новая партия</button>
+            <button type="button" id="chess-resign">Сдаться</button>
+            <button type="button" id="chess-claim" hidden>Потребовать ничью</button>
+          </div>
+          <ol id="chess-history" aria-label="История ходов"></ol>
+          <a href="index.html">В портфолио</a>
+        </div>
+      </div>
+      <dialog id="chess-promotion"><form method="dialog"><h3>Превращение пешки</h3><div class="actions">
+        <button value="q">Ферзь</button><button value="r">Ладья</button><button value="b">Слон</button><button value="n">Конь</button><button value="">Отмена</button>
+      </div></form></dialog>
+    </section>
+  </main>
+</body>
+</html>

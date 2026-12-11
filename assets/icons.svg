@@ -5,4 +5,6 @@
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-9 9M9 5H5v14h14v-4"/></symbol>
+  <symbol id="catalog" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 12h16M12 5v14"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M6 17h12l-2-3V9a4 4 0 0 0-8 0v5zM10 20h4"/></symbol>
 </svg>

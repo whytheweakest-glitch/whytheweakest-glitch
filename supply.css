@@ -110,3 +110,55 @@
 }
 .supply-paper-poster span{font:700 .75rem ui-monospace,monospace;letter-spacing:.08em}
 .supply-paper-poster strong{font-size:clamp(2rem,7vw,5.25rem);line-height:.78;letter-spacing:-.08em}
+
+.supply-free-link{display:inline-flex;align-items:center;min-height:44px;margin-top:.4rem;color:var(--signal-lime);font-weight:700}
+
+.supply-page .supply-hero{
+  background:radial-gradient(ellipse at 76% 32%,#8fbf2b24,transparent 55%),linear-gradient(130deg,#171d14,#10150f);
+}
+.supply-drop:has(.supply-mystery),.supply-card .supply-mystery{
+  background:radial-gradient(ellipse at 52% 42%,#455826 0,#242e19 37%,#161d14 76%);
+}
+.supply-drop .supply-mystery{background:transparent}
+.supply-card a,.supply-filter-menu .supply-filters{
+  background:linear-gradient(145deg,#293123,#171c15);
+  border-color:#a9bc7a41;
+  box-shadow:inset 0 1px #edffcf1c;
+}
+
+.supply-page .supply-hero{
+ background:radial-gradient(ellipse at 75% 40%,#4c682f,transparent 57%),linear-gradient(135deg,#242f1d,#11170f 65%);
+}
+.supply-drop,.supply-card a{border-color:transparent}
+.supply-card a{background:linear-gradient(145deg,#303c28,#171c15)}
+
+.light-preview .supply-page .supply-hero{
+ background:radial-gradient(ellipse at 78% 41%,#caff75,transparent 49%),radial-gradient(ellipse at 0% 0%,#d6efc9,transparent 62%),#f3f9e4;
+}
+.light-preview .supply-drop:has(.supply-mystery),.light-preview .supply-card .supply-mystery{
+ background:radial-gradient(ellipse at 36% 20%,#ffffdb,transparent 58%),radial-gradient(ellipse at 65% 78%,#9cdd5b,transparent 71%),#dcf2a0;
+ color:#365227;
+}
+.light-preview .supply-drop::after{display:none}
+.light-preview .supply-drop,.light-preview .supply-card a,.light-preview .supply-filter-menu .supply-filters{
+ color:var(--text);background:linear-gradient(140deg,#fcffed,#e1efc9);border-color:transparent;
+}
+.light-preview :is(.catalog-layout,.supply-filters button,.supply-filter-menu summary,.supply-back){
+ background:#fbfff2;color:#233615;border-color:#acc58e;
+}
+.light-preview :is(.catalog-layout,.supply-filters button)[aria-pressed=true]{background:#c0ff01}
+.light-preview .supply-card-price[data-upcoming]{color:#603783}
+.light-preview .supply-gallery figure{background:#edf5dd;border-color:#b8cba1}
+
+.light-preview .supply-page .supply-hero{
+ background:radial-gradient(ellipse at 75% 38%,#d2f58ccd,transparent 59%),radial-gradient(ellipse at 11% 22%,#e0f0c1,transparent 67%);
+}
+.light-preview .supply-drop,.light-preview .supply-card a,.light-preview .supply-filter-menu .supply-filters{
+ background:linear-gradient(140deg,#fcffedaa,#dceec36e);
+ backdrop-filter:blur(16px) saturate(1.12);
+}
+.light-preview .supply-status[data-status=coming-soon]{
+ background:#c0ff0152;border-color:transparent;color:#304613;font-weight:600;
+}
+.light-preview .supply-card-price[data-upcoming]{color:#38520e}
+.supply-free-link .ui-icon{margin-inline-end:.45em}
