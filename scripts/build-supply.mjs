@@ -95,8 +95,8 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=soft-motion"><link rel="stylesheet" href="${prefix}supply.css?v=liquid-2">
-<script src="${prefix}app.js?v=soft-tilt" defer></script><script src="${prefix}supply/client.mjs?v=liquid-1" type="module"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=glass-disclosure"><link rel="stylesheet" href="${prefix}supply.css?v=soft-surface">
+<script src="${prefix}app.js?v=glass-motion" defer></script><script src="${prefix}supply/client.mjs?v=liquid-1" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>
@@ -104,7 +104,7 @@ ${footer.replace('href="chess.html"', 'href="' + prefix + 'chess.html"')}
 </body></html>
 `);
 }
-const icon = (name, prefix = '') => `<svg class="ui-icon" aria-hidden="true"><use href="${prefix}assets/icons.svg?v=3#${name}"></use></svg>`;
+const icon = (name, prefix = '') => `<svg class="ui-icon" aria-hidden="true"><use href="${prefix}assets/icons.svg?v=4#${name}"></use></svg>`;
 const categoryLabel = category => ({ Textures: 'Текстуры', Brushes: 'Кисти', Graphics: 'Графика', Mockups: 'Мокапы', '3D Assets': '3D-ассеты', Bundles: 'Наборы', Free: 'Бесплатные' })[category] ?? category;
 const badge = status => `<span class="supply-status" data-status="${status}">${statuses[status]}</span>`;
 const collectionLink = collection => 'collection-' + collection.id + '.html';
@@ -116,7 +116,7 @@ const mystery = '<span class="supply-mystery" aria-hidden="true"><span>?</span><
 function comingSoon(route, title, description, collection, productId) {
   const handle = collection?.notify;
   require(!handle || /^[A-Za-z0-9_]{5,32}$/.test(handle), 'Invalid Telegram handle');
-  const draft = encodeURIComponent('Привет! Оповести меня, пожалуйста, когда будет доступен ' + (collection?.title ?? title) + '.');
+  const draft = encodeURIComponent('Привет!\nОповести меня, пожалуйста, когда будет доступен ' + (collection?.title ?? title) + '.');
   const notify = handle ? `<a class="button" href="https://t.me/${handle}?text=${draft}" aria-label="Оповестить, когда станет доступно, через Telegram">${icon('alert', '../')}Оповестить, когда станет доступно</a>` : '';
   page(route, title, description, `
 <section class="supply-detail supply-wait"${productId ? ` data-product="${productId}"` : ''}>

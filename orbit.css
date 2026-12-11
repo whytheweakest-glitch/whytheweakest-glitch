@@ -171,3 +171,11 @@
  .light-preview .orbit-banner-flow{opacity:.74}
  .light-preview .orbit-banner-fields{opacity:.8}
 }
+
+@media (prefers-reduced-motion:no-preference){
+ .light-preview .orbit-banner-flow{animation:banner-drift 12s ease-in-out infinite}
+}
+@keyframes banner-drift{
+ 0%,100%{transform:translateX(-41%)}
+ 50%{transform:translateX(-8%)}
+}

@@ -24,7 +24,8 @@ function initializeEstimate() {
     const values = Object.fromEntries(new FormData(form));
     const service = form.elements.service.selectedOptions[0].textContent;
     return [
-      'Привет! Хочу обсудить проект' + (values.project.trim() ? ' «' + values.project.trim() + '».' : '.'),
+      'Привет!',
+      'Хочу обсудить проект' + (values.project.trim() ? ' «' + values.project.trim() + '».' : '.'),
       values.service !== 'custom' && 'Услуга: ' + service,
       values.quantity && values.seconds && `Объём: ${values.quantity} × ${values.seconds} сек.`,
       values.deadline && 'Срок: ' + values.deadline.split('-').reverse().join('.'),
@@ -33,9 +34,7 @@ function initializeEstimate() {
     ].filter(Boolean).join('\n');
   }
   function refreshTelegram() {
-    const url = new URL('https://t.me/kingofskeletons');
-    url.searchParams.set('text', message());
-    telegram.href = url.href;
+    telegram.href = 'https://t.me/kingofskeletons?text=' + encodeURIComponent(message());
   }
   function clearEstimate() {
     generation++;
@@ -217,9 +216,9 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.animate([
-        { opacity: .35, transform: 'translateY(20px)' },
-        { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 450, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+        { opacity: .2, translate: '0 12px', scale: '.985' },
+        { opacity: 1, translate: '0 0', scale: '1' },
+      ], { duration: 760, easing: 'cubic-bezier(.22, 1, .36, 1)' });
       observer.unobserve(entry.target);
     }
   }, { threshold: .12 });

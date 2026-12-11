@@ -246,13 +246,13 @@ main>section{position:relative}
 }
 
 @keyframes case-arrive {
-  0% { opacity: 0; translate: 0 clamp(2.5rem,5vw,4.5rem); }
+  0% { opacity: 0; translate: 0 16px; scale: .987; }
   50% { opacity: 1; }
-  100% { opacity: 1; translate: 0 0; }
+  100% { opacity: 1; translate: 0 0; scale:1; }
 }
 @keyframes case-copy-arrive {
-  from { opacity: 0; translate: 0 9px; }
-  to { opacity: 1; translate: 0 0; }
+  from { opacity: 0; translate: 0 8px; filter:blur(5px); }
+  to { opacity: 1; translate: 0 0; filter:blur(0); }
 }
 
 .poster-marks .mark-visible,
@@ -391,7 +391,6 @@ footer .footer-secret:is(:hover,:focus-visible){color:var(--signal-lime)}
 .case-spread summary{width:fit-content;padding:.35rem 0;cursor:pointer;font-weight:650}
 .case-spread figure{margin:.65rem 0 0}
 .case-spread img{display:block;width:100%;height:auto}
-.case-spread-pair{display:grid;grid-template-columns:1fr .85fr;align-items:start;gap:.45rem}
 .case-spread figcaption{margin-top:.55rem;color:var(--muted);font-size:.875rem}
 .order-actions{align-items:center}
 .order-actions #copy{width:auto;padding:.25rem .4rem;border:0;background:transparent;text-decoration:underline;text-underline-offset:.2em;gap:.45em}
@@ -567,7 +566,7 @@ header{
 }
 .light-preview :is(.button,header nav .order-nav,.catalog-layout[aria-pressed=true],.supply-filters button[aria-pressed=true]),
 .light-preview .portfolio-home .hero-copy .button{
- background:var(--lime-glass);color:#223414;border:1px solid #e8ffc5;
+ background:var(--lime-glass);color:#223414;border:0;
  box-shadow:var(--lime-glass-edge);
 }
 .light-preview :is(.button,header nav .order-nav,.catalog-layout[aria-pressed=true],.supply-filters button[aria-pressed=true]):hover{
@@ -666,6 +665,111 @@ header{
  #work :is(article.case,.behance-archive li).case-entered:not(:focus-within){animation-timing-function:cubic-bezier(.24,.65,.27,1)}
 }
 @keyframes leaf-reveal{
- from{opacity:0;translate:0 .22em;clip-path:inset(0 12% 0 0 round 2em)}
- to{opacity:1;translate:0 0;clip-path:inset(0 0 0 0)}
+ from{opacity:0;translate:0 .2em;scale:.98;filter:blur(7px)}
+ to{opacity:1;translate:0 0;scale:1;filter:blur(0)}
+}
+
+/* Light comes from layered fills, with no cast shadow around the control. */
+.light-preview{
+ --control-light:radial-gradient(ellipse at 48% 108%,#9dc95d 0%,transparent 73%),
+  radial-gradient(ellipse at 16% 0%,#fffff0 0%,transparent 70%),
+  linear-gradient(145deg,#f4fbdb,#cdeaa3);
+ --control-active:radial-gradient(ellipse at 43% 72%,#bcea7d 0%,#a4d75b 46%,transparent 86%),
+  linear-gradient(140deg,#f6ffd4,#d6f697);
+}
+.light-preview :is(header,.preview-frame,.case,.behance-archive li a,.supply-card a,.supply-drop,.supply-filters,.order-section form),
+.light-preview .portfolio-home #work :is(.projects .case,.behance-archive li a),
+.light-preview #work .projects .case:hover{
+ box-shadow:none;
+}
+.light-preview :is(.button,header nav .order-nav,.catalog-layout,.supply-filter-menu summary,.supply-filters button,.supply-back,.chess-actions button,.chess-panel button:not(.button),#chess-promotion button){
+ background:var(--control-light);
+ color:#293a1b;
+ box-shadow:none;
+ border-color:transparent;
+}
+.light-preview :is(.button,header nav .order-nav,.catalog-layout[aria-pressed=true],.supply-filters button[aria-pressed=true],.supply-filter-menu[open] summary,.supply-filter-menu summary.filter-active),
+.light-preview .portfolio-home .hero-copy .button{
+ background:var(--control-active);
+ color:#233414;
+ box-shadow:none;
+}
+.light-preview header nav .order-nav[aria-current=page]{box-shadow:none}
+.light-preview :is(.button,.catalog-layout,.supply-filter-menu summary,.supply-filters button,.chess-actions button):active{box-shadow:none}
+.light-preview .chess-panel #chess-resign{box-shadow:none}
+.light-preview .preview-frame::before{box-shadow:none}
+.light-preview #board .piece{filter:none}
+.light-preview .footer-secret:hover{background:var(--control-light)}
+
+.light-preview body::before{
+ inset:0;width:100%;height:100%;
+ background-image:
+  radial-gradient(ellipse at center,#a8db37e8 0%,#b5df6b96 30%,transparent 68%),
+  radial-gradient(ellipse at center,#559f8abb 0%,#91c7a687 33%,transparent 70%),
+  radial-gradient(ellipse at center,#fff9d8da 0%,transparent 62%);
+ background-size:88% 110%,82% 120%,90% 105%;
+ background-repeat:no-repeat;
+ opacity:.85;
+ animation:fluid-surface 12s ease-in-out infinite;
+}
+@keyframes fluid-surface{
+ 0%,100%{background-position:-38vw 45%,53vw 57%,5vw 0}
+ 50%{background-position:49vw 45%,-23vw 57%,32vw 0}
+}
+.light-preview .portfolio-home .preview-frame{
+ padding:0;overflow:visible;background:transparent;border:0;backdrop-filter:none;
+}
+.light-preview .portfolio-home .preview-frame::before{display:none}
+.light-preview .portfolio-home .preview-frame .hero-art{
+ border-radius:1.2rem;isolation:isolate;
+}
+.light-preview .portfolio-home .hero-art :is(img,video){border-radius:inherit}
+.light-preview .work-heading{overflow:visible}
+.light-preview :is(.button,header nav .order-nav,.catalog-layout,.supply-filter-menu summary,.supply-filters button,.supply-back,.chess-actions button){
+ --soft-edge:radial-gradient(ellipse at 50% 70%,#bbdf8094,transparent 71%);
+ border-color:transparent;
+ background-image:var(--soft-edge),var(--control-light);
+ background-clip:padding-box;
+ transition:background-color .28s ease,filter .28s ease,color .28s ease,translate .28s cubic-bezier(.22,.7,.25,1);
+}
+.light-preview :is(.button,header nav .order-nav,.catalog-layout[aria-pressed=true],.supply-filter-menu[open] summary,.supply-filters button[aria-pressed=true]),
+.light-preview .portfolio-home .hero-copy .button{
+ background-image:radial-gradient(ellipse at 48% 58%,#aad560a8 0%,transparent 68%),var(--control-active);
+}
+.light-preview .chess-panel #chess-resign{background:radial-gradient(ellipse at 50% 72%,#a589d6 0%,#d1bbee 48%,#f8efff 95%)}
+@media (prefers-reduced-motion:reduce){
+ .light-preview body::before{animation:subtle-flow-light 14s ease-in-out infinite alternate}
+}
+
+/* Portfolio media follows the same soft corners as the glass surfaces. */
+.light-preview .portfolio-home #work .projects .case{border:0}
+.light-preview .portfolio-home #work .case-cover{border-radius:1.2rem 1.2rem 0 0}
+.light-preview .portfolio-home #work .behance-archive li a{border:0}
+.light-preview .portfolio-home #work .behance-cover{border-radius:.9rem}
+@media (prefers-reduced-motion:no-preference){
+ .light-preview .show-intro .type-line{transform-origin:left center}
+ .light-preview :is(.button,.order-nav,.catalog-layout,.supply-filter-menu summary){
+  transition:filter .42s ease,color .3s ease,scale .48s cubic-bezier(.22,1,.36,1),translate .48s cubic-bezier(.22,1,.36,1);
+ }
+ .light-preview :is(.button,.order-nav,.catalog-layout,.supply-filter-menu summary):active{scale:.97}
+}
+
+#work .projects{align-items:start}
+#work .projects .case{min-height:0}
+.case-spread summary{display:block;width:fit-content;padding:.35rem 0;list-style:none}
+.case-spread summary::-webkit-details-marker{display:none}
+.case-spread summary span{display:inline-flex;align-items:center;gap:.45rem}
+.case-spread summary span::after{
+ content:"";width:.43rem;height:.43rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+ rotate:45deg;translate:0 -.1rem;
+}
+.case-spread[open] summary span::after{rotate:225deg;translate:0 .1rem}
+.case-spread figure img{border-radius:.9rem}
+.case-spread figure img + img{margin-top:.65rem}
+.light-preview :is(.button,header nav .order-nav,.catalog-layout,.supply-filter-menu summary,.supply-filters button,.supply-back,.chess-actions button){
+ border:0;background-clip:border-box;box-shadow:none;
+}
+@media (prefers-reduced-motion:no-preference){
+ .case-spread summary span::after{transition:rotate .38s cubic-bezier(.22,1,.36,1),translate .38s ease}
+ .case-spread[open] figure{animation:case-copy-arrive .48s cubic-bezier(.22,1,.36,1) both}
 }
