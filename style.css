@@ -557,3 +557,63 @@ header{
  36%{background-position:54% 5%}
  68%{background-position:100% 76%}
 }
+
+:root{
+ --lime-glass:
+  radial-gradient(ellipse at 48% 108%,#80be39 3%,#a7dc54 34%,transparent 73%),
+  radial-gradient(ellipse at 18% 0%,#ffffe4 0%,#efffc0 36%,transparent 75%),
+  linear-gradient(150deg,#dcf8a6,#b6e955 76%);
+ --lime-glass-edge:inset 0 1px 2px #ffffedeb,inset 0 -3px 8px #f4ffce9c,0 6px 15px #54791e24;
+}
+.light-preview :is(.button,header nav .order-nav,.catalog-layout[aria-pressed=true],.supply-filters button[aria-pressed=true]),
+.light-preview .portfolio-home .hero-copy .button{
+ background:var(--lime-glass);color:#223414;border:1px solid #e8ffc5;
+ box-shadow:var(--lime-glass-edge);
+}
+.light-preview :is(.button,header nav .order-nav,.catalog-layout[aria-pressed=true],.supply-filters button[aria-pressed=true]):hover{
+ color:#182811;filter:brightness(1.055);
+}
+.light-preview header nav .order-nav[aria-current=page]{
+ box-shadow:var(--lime-glass-edge),inset 0 0 0 2px #5e822e85;
+}
+.light-preview .supply-status[data-status=coming-soon]{
+ background:var(--lime-glass);border-color:#e8ffc5;box-shadow:inset 0 1px #ffffedcf;color:#304613;
+}
+.light-preview #board .square.legal{
+ background-image:radial-gradient(ellipse at 50% 67%,#9ddb628c,#dfffa558 49%,transparent 79%);
+ box-shadow:inset 0 0 12px #a4d64bcf;
+}
+.light-preview .chess-footer{justify-content:center;border:0;color:#344a26}
+.light-preview .chess-footer .wordmark{font-family:Montserrat,system-ui,sans-serif;font-weight:650;font-size:.8rem;letter-spacing:.11em}
+
+:root{--accent-green:#bcea7d}
+.light-preview body{
+ --signal-lime:color-mix(in srgb,var(--accent-green) 44%,#182b0d);
+ --muted:color-mix(in srgb,var(--accent-green) 23%,#293923);
+}
+.light-preview :is(.case-skills,.label,.supply-status,.supply-card-price,.supply-back,.footer-secret){
+ color:var(--signal-lime);
+}
+.light-preview .portfolio-home .hero-copy h1{
+ color:color-mix(in srgb,var(--accent-green) 56%,#192e08);
+}
+.light-preview :is(.button,header nav .order-nav,.catalog-layout,.supply-filters button,.supply-filter-menu summary,.supply-back,.chess-actions button),
+.light-preview .portfolio-home .hero-copy .button{
+ border-color:transparent;
+}
+.light-preview header nav .order-nav[aria-current=page]{box-shadow:var(--lime-glass-edge)}
+
+.light-preview body{isolation:isolate}
+.light-preview body::before{
+ content:"";position:fixed;inset:0 auto 0 0;width:200%;z-index:-1;pointer-events:none;
+ background-image:
+  radial-gradient(ellipse at 29% 42%,#b5e659b0,transparent 58%),
+  radial-gradient(ellipse at 66% 70%,#78b49b87,transparent 55%),
+  radial-gradient(ellipse at 79% 15%,#faffd8d1,transparent 54%);
+ background-size:50% 100%;background-repeat:repeat-x;
+ opacity:.7;
+}
+@media(prefers-reduced-motion:no-preference){
+ .light-preview body::before{animation:horizontal-flow var(--lava-duration) linear infinite}
+}
+@keyframes horizontal-flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}

@@ -1,3 +1,4 @@
+import { inflateRawSync } from 'node:zlib';
 import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
@@ -14,6 +15,40 @@ const asset = value => typeof value === 'string' && /^[a-z0-9-]+\.(?:webp|png|jp
 const isFree = product => product.price?.amount === 0;
 const priceText = product => product.price === null ? 'Будет объявлена' : isFree(product) ? 'Бесплатно' :
   new Intl.NumberFormat('ru-RU', { style: 'currency', currency: product.price.currency }).format(product.price.amount);
+
+const check = process.argv.includes('--check');
+function archiveCover(item) {
+  require(asset(item.download) && /^[a-z0-9-]+\.jpg$/.test(item.archiveCover), 'Invalid archive cover: ' + item.id);
+  const bytes = readFileSync(pathFor('assets/supply/' + item.download));
+  let end = bytes.length - 22;
+  const minimum = Math.max(0,bytes.length-65557);
+  while (end >= minimum && (bytes.readUInt32LE(end)!==0x06054b50 || end+22+bytes.readUInt16LE(end+20)!==bytes.length)) end--;
+  require(end >= minimum, 'Invalid ZIP directory: ' + item.download);
+  let offset = bytes.readUInt32LE(end+16);
+  const entries = bytes.readUInt16LE(end+10);
+  for (let index=0; index<entries; index++) {
+    require(bytes.readUInt32LE(offset)===0x02014b50, 'Invalid ZIP entry: ' + item.download);
+    const nameSize=bytes.readUInt16LE(offset+28);
+    const name=bytes.toString('utf8',offset+46,offset+46+nameSize);
+    if(name===item.archiveCover){
+      const local=bytes.readUInt32LE(offset+42);
+      require(bytes.readUInt32LE(local)===0x04034b50, 'Invalid ZIP local header: ' + name);
+      const start=local+30+bytes.readUInt16LE(local+26)+bytes.readUInt16LE(local+28);
+      const packed=bytes.subarray(start,start+bytes.readUInt32LE(offset+20));
+      const method=bytes.readUInt16LE(offset+10);
+      require(method===0 || method===8, 'Unsupported ZIP compression: ' + name);
+      const image=method===8 ? inflateRawSync(packed) : packed;
+      require(image.length===bytes.readUInt32LE(offset+24) && image[0]===255 && image[1]===216, 'Invalid cover JPEG: ' + name);
+      const output=item.id+'-archive-cover.jpg';
+      const target=pathFor('assets/supply/'+output);
+      if(check) require(existsSync(target) && readFileSync(target).equals(image),'Outdated ZIP cover: '+output);
+      else writeFileSync(target,image);
+      return output;
+    }
+    offset+=46+nameSize+bytes.readUInt16LE(offset+30)+bytes.readUInt16LE(offset+32);
+  }
+  throw new Error('Cover missing in ZIP: '+item.archiveCover);
+}
 
 function validate(entries) {
   const ids = new Set();
@@ -40,6 +75,7 @@ for (const item of products) {
   require(!item.download || (isFree(item) && item.status === 'available' && asset(item.download) && item.download.endsWith('.zip')), 'Only available free ZIPs may have a public download: ' + item.id);
   if (item.status === 'available') require(item.price && item.license && item.formats.length && (isFree(item) || item.checkoutId), 'Available product is incomplete: ' + item.id);
 }
+const cardCovers = new Map(published.filter(item=>item.archiveCover).map(item=>[item.id,archiveCover(item)]));
 const shell = read('estimate.html');
 const header = shell.match(/<header>[\s\S]*?<\/header>/)[0]
   .replace(' aria-current="page"', '')
@@ -59,7 +95,7 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<link rel="stylesheet" href="${prefix}style.css?v=liquid-2"><link rel="stylesheet" href="${prefix}supply.css?v=liquid-2">
+<link rel="stylesheet" href="${prefix}style.css?v=horizontal-flow"><link rel="stylesheet" href="${prefix}supply.css?v=liquid-2">
 <script src="${prefix}app.js?v=soft-tilt" defer></script><script src="${prefix}supply/client.mjs?v=liquid-1" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
@@ -93,7 +129,7 @@ ${notify}
 function cards(items, prefix) {
   return items.map(item => `<li class="supply-card reveal" data-categories="${escape(item.categories.join('|'))}">
 <a href="${prefix}supply/${productLink(item)}">
-${item.status === 'coming-soon' ? mystery : `<img width="640" height="640" loading="lazy" decoding="async" src="${prefix}assets/supply/${item.gallery[0].image}" alt="">`}
+${item.status === 'coming-soon' ? mystery : `<img width="640" height="640" loading="lazy" decoding="async" src="${prefix}assets/supply/${cardCovers.get(item.id) ?? item.gallery[0].image}" alt="">`}
 <div class="supply-card-copy"><h3>${escape(item.title)}</h3>
 <p>${escape(item.categories.map(categoryLabel).join(' / '))}</p><strong class="supply-card-price"${item.status === 'coming-soon' ? ' data-upcoming' : ''}>${item.status === 'coming-soon' ? 'Скоро' : escape(priceText(item))}</strong></div></a></li>`).join('\n');
 }
@@ -164,7 +200,6 @@ ${badge(item.status)}<h1>${escape(item.title)}</h1>
 </div></div></section>`, '../');
 }
 
-const check = process.argv.includes('--check');
 for (const [route, html] of outputs) {
   if (check) require(exists(route) && read(route).replace(/\r\n/g, '\n') === html, 'Outdated generated page: ' + route);
   else writeFileSync(pathFor(route), html);
