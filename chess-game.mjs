@@ -83,7 +83,7 @@ function render() {
     : (game.turn()===player?'Твой ход':'ИИ думает')+(game.inCheck()?' · шах':'');
   claim.hidden = Boolean(result || game.turn()!==player || (!canClaim(game,positions) && !intended));
   claim.textContent = intended && !canClaim(game,positions) ? 'Ничья этим ходом' : 'Потребовать ничью';
-  resign.disabled = Boolean(result);
+  resign.hidden = Boolean(result);
   history.replaceChildren(...game.history().map((san,i)=>{
     const row=document.createElement('li');
     row.textContent=(Math.floor(i/2)+1)+(i%2?'… ':'. ')+san;

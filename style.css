@@ -955,14 +955,16 @@ html.light-preview[data-theme=dark] .hero-tag{
   linear-gradient(90deg,transparent 10px,currentColor 10px 12px,transparent 12px) center/22px 75% repeat-x;
  --art-angle:-24deg;transform:rotate(var(--art-angle));
 }
-.ambient-trace{
- top:12%;left:5%;width:clamp(4rem,10vw,9rem);height:3rem;
- border:1px solid currentColor;border-top:0;border-right:0;
- border-radius:0 0 0 20px;--art-angle:-12deg;transform:rotate(var(--art-angle));
+.ambient-dots{
+ top:20%;left:3%;width:clamp(4rem,9vw,8rem);height:4.2rem;
+ background:radial-gradient(circle,currentColor 1.15px,transparent 1.6px) 0 0/9px 9px;
+ mask-image:radial-gradient(ellipse,#000 22%,transparent 73%);
+ --art-angle:-8deg;
 }
-.ambient-trace::after{
- content:"";position:absolute;right:0;bottom:-3px;border-radius:50%;
- width:5px;height:5px;background:currentColor;
+.ambient-barcode{
+ right:4%;bottom:16%;width:clamp(2rem,4vw,4.2rem);height:1.55rem;
+ background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 7px);
+ --art-angle:-4deg;
 }
 @media(prefers-reduced-motion:no-preference){
  .ambient-art span{
@@ -970,7 +972,8 @@ html.light-preview[data-theme=dark] .hero-tag{
   transition:translate .65s cubic-bezier(.22,1,.36,1);
   animation:ambient-drift 6s ease-in-out infinite alternate;
  }
- .ambient-art .ambient-trace{animation-delay:-2s}
+ .ambient-art .ambient-dots{animation-delay:-2s}
+ .ambient-art .ambient-barcode{animation-delay:-4s;animation-duration:8s}
  .light-preview main{transition:opacity .2s ease,translate .24s cubic-bezier(.22,1,.36,1)}
  .light-preview.page-leaving main{opacity:.66;translate:0 -4px}
 }

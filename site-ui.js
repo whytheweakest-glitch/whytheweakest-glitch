@@ -40,7 +40,7 @@
     const artwork = document.createElement('div');
     artwork.className = 'ambient-art';
     artwork.setAttribute('aria-hidden', 'true');
-    for (const shape of ['nodes', 'trace']) {
+    for (const shape of ['nodes', 'dots', 'barcode']) {
       const mark = document.createElement('span');
       mark.className = 'ambient-' + shape;
       artwork.append(mark);
