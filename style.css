@@ -792,13 +792,15 @@ header .wordmark > span{display:none}
 .light-preview .portfolio-home .hero-tag{letter-spacing:.075em}
 
 .glass-pulse{
- position:fixed;z-index:1000;pointer-events:none;aspect-ratio:1.6;border-radius:50%;
- background:radial-gradient(ellipse,#f8ffdaab, #bcea7d65 35%,transparent 72%);
- translate:-50% -50%;animation:glass-pulse .62s cubic-bezier(.22,1,.36,1) both;
+ position:fixed;z-index:1000;pointer-events:none;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,transparent 41%,#93c74c58 53%,#f8ffda 64%,#a7d85e9e 72%,transparent 84%);
+ translate:-50% -50%;animation:glass-pulse .62s cubic-bezier(.23,.58,.31,1) both;
 }
 @keyframes glass-pulse{
- from{opacity:.9;scale:.4}
- to{opacity:0;scale:1.9}
+ 0%{opacity:0;scale:.06}
+ 19%{opacity:.94}
+ 58%{opacity:.64}
+ 100%{opacity:0;scale:1.55}
 }
 @media (prefers-reduced-motion:no-preference){
  .light-preview .show-intro .type-line{animation:glass-text 1.15s cubic-bezier(.22,1,.36,1) both}

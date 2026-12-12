@@ -122,7 +122,7 @@
     document.addEventListener('click', event => {
       if (reducedMotion.matches || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const control = event.target.closest('a,button,summary');
+      const control = event.target.closest('a,button,summary,.theme-switch input');
       if (!control || control.matches('#board *, [download]') || event.defaultPrevented) return;
       const rect = control.getBoundingClientRect();
       const pulse = document.createElement('span');
@@ -130,7 +130,7 @@
       pulse.setAttribute('aria-hidden', 'true');
       pulse.style.left = (event.detail ? event.clientX : rect.left + rect.width / 2) + 'px';
       pulse.style.top = (event.detail ? event.clientY : rect.top + rect.height / 2) + 'px';
-      pulse.style.width = Math.max(72, Math.min(rect.width, 160)) + 'px';
+      pulse.style.width = Math.max(62, Math.min(rect.width, 104)) + 'px';
       document.body.append(pulse);
       pulse.addEventListener('animationend', () => pulse.remove(), {once: true});
       setTimeout(() => pulse.remove(), 750);
@@ -144,7 +144,12 @@
       event.preventDefault();
       if (root.classList.contains('page-leaving')) return;
       root.classList.add('page-leaving');
-      setTimeout(() => location.assign(destination.href), 165);
+      const navigate = () => location.assign(destination.href);
+      const fallback = setTimeout(navigate, 760);
+      pulse.addEventListener('animationstart', () => {
+        clearTimeout(fallback);
+        setTimeout(navigate, 310);
+      }, {once: true});
     });
   });
 })();
