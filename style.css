@@ -1039,8 +1039,8 @@ html.light-preview[data-theme=dark] .hero-tag{
  to{opacity:1;transform:none}
 }
 
-.light-preview header nav > a[aria-current=page]{position:relative}
-.light-preview header nav > a[aria-current=page]::after{
+.light-preview header nav > a:not(.order-nav)[aria-current=page]{position:relative}
+.light-preview header nav > a:not(.order-nav)[aria-current=page]::after{
  content:"";position:absolute;inset:auto .45rem .15rem;height:2px;
  background:var(--signal-lime);border-radius:1px;pointer-events:none;
 }
@@ -1048,3 +1048,45 @@ html.light-preview[data-theme=dark] .brand-banner.orbit-banner{
  mask-image:linear-gradient(to bottom,#000 20%,#000e 45%,#0008 68%,#0003 86%,transparent 100%);
 }
 html.light-preview[data-theme=dark] .orbit-banner-fields{opacity:.55}
+
+/* Keep the home, work and footer on the same flowing canvas. */
+html.light-preview{background-color:#f4fae6}
+.light-preview .portfolio-home :is(.hero,#work),
+.light-preview .order-page #estimate,.light-preview footer{background:transparent}
+html.light-preview .brand-banner.orbit-banner{
+ mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 46%,#000b 68%,#0004 86%,transparent);
+}
+html.light-preview[data-theme=dark] .brand-banner.orbit-banner{
+ mask-image:linear-gradient(to bottom,transparent,#000 18%,#000e 45%,#0008 68%,#0003 86%,transparent);
+}
+.light-preview header > nav{margin-inline-start:auto}
+.light-preview footer:not(.chess-footer){
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+ align-items:center;gap:clamp(.45rem,2vw,1.25rem);
+ padding-block-end:max(1rem,env(safe-area-inset-bottom));
+}
+.light-preview footer .footer-secret{margin-inline-start:0}
+
+@media(max-width:680px){
+ .light-preview body{--mobile-gutter:1rem}
+ .light-preview header:has(nav){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:0 .5rem;
+  padding:.35rem var(--mobile-gutter) .48rem;
+ }
+ .light-preview header:has(nav) > .wordmark{grid-area:1/1}
+ .light-preview header:has(nav) > .theme-switch{grid-area:1/2}
+ .light-preview header > nav{
+  grid-area:2/1/3/-1;margin:0;max-width:none;overflow:visible;
+  column-gap:clamp(.3rem,2vw,.7rem);row-gap:.2rem;flex-wrap:wrap;
+ }
+ .light-preview header nav > a:not(.order-nav){padding-inline:0}
+ .light-preview header nav > a:not(.order-nav)[aria-current=page]::after{inset-inline:0}
+ .light-preview .portfolio-home .hero,
+ .light-preview .portfolio-home #work,
+ .light-preview .order-page #estimate,
+ .light-preview .supply-page main > section,
+ .light-preview footer:not(.chess-footer){padding-inline:var(--mobile-gutter)}
+ .light-preview .portfolio-home .hero-copy :is(.hero-tag,.button){margin-inline-start:0}
+ .light-preview footer:not(.chess-footer){font-size:clamp(.71rem,3.2vw,.95rem)}
+}
