@@ -6,6 +6,8 @@
     if (localStorage.getItem(themeKey) === 'dark') root.dataset.theme = 'dark';
   } catch { /* The theme can still be changed for the current page. */ }
 
+  window.addEventListener('pageshow', () => root.classList.remove('page-leaving'));
+
   document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('header');
     if (header) {
@@ -35,13 +37,32 @@
       }
     }
 
+    const artwork = document.createElement('div');
+    artwork.className = 'ambient-art';
+    artwork.setAttribute('aria-hidden', 'true');
+    for (const shape of ['nodes', 'trace']) {
+      const mark = document.createElement('span');
+      mark.className = 'ambient-' + shape;
+      artwork.append(mark);
+    }
+    document.body.prepend(artwork);
+    followPointer(document.body, '--art-x', '--art-y', 25, artwork);
+    window.addEventListener('scroll', () => {
+      if (!reducedMotion.matches) {
+        artwork.style.setProperty('--art-scroll', Math.sin(window.scrollY / 420) * 28 + 'px');
+      }
+    }, {passive: true});
+
     const banner = document.querySelector('.orbit-banner');
     if (banner) {
       followPointer(banner, '--dots-x', '--dots-y', 28);
       const wave = document.createElement('span');
       wave.className = 'orbit-dot-wave';
       wave.setAttribute('aria-hidden', 'true');
-      banner.append(wave);
+      const front = document.createElement('span');
+      front.className = 'orbit-wave-front';
+      front.setAttribute('aria-hidden', 'true');
+      banner.append(front, wave);
       let press;
       let ripple;
       banner.addEventListener('pointerdown', event => {
@@ -59,29 +80,33 @@
         const dots = wave.getBoundingClientRect();
         const x = event.clientX - dots.left;
         const y = event.clientY - dots.top;
-        const reach = Math.hypot(Math.max(Math.abs(x), Math.abs(dots.width - x)),
-          Math.max(Math.abs(y), Math.abs(dots.height - y)));
+        const field = front.getBoundingClientRect();
+        const originX = event.clientX - field.left;
+        const originY = event.clientY - field.top;
+        const reach = Math.hypot(Math.max(originX, field.width - originX),
+          Math.max(originY, field.height - originY));
         wave.style.setProperty('--wave-origin', x + 'px ' + y + 'px');
+        front.style.setProperty('--wave-origin', originX + 'px ' + originY + 'px');
         const startedAt = performance.now();
 
         function expand(now) {
-          const progress = Math.min(1, (now - startedAt) / 1050);
-          const radius = (reach + 22) * (1 - (1 - progress) ** 1.35);
-          wave.style.setProperty('--wave-radius', radius + 'px');
-          wave.style.opacity = Math.min(1, progress * 10) * (1 - progress) ** 1.4;
+          const progress = Math.min(1, (now - startedAt) / 1350);
+          const radius = (reach + 52) * (1 - (1 - progress) ** 1.35);
+          banner.style.setProperty('--wave-radius', radius + 'px');
+          banner.style.setProperty('--wave-strength', Math.min(1, progress * 18) * (1 - progress ** 1.65));
           ripple = progress < 1 ? requestAnimationFrame(expand) : undefined;
         }
-        wave.style.opacity = 0;
+        banner.style.setProperty('--wave-strength', '0');
         ripple = requestAnimationFrame(expand);
       });
     }
 
-    function followPointer(element, horizontal, vertical, distance) {
+    function followPointer(element, horizontal, vertical, distance, reference = element) {
       let bounds;
-      element.addEventListener('pointerenter', () => { bounds = element.getBoundingClientRect(); });
+      element.addEventListener('pointerenter', () => { bounds = reference.getBoundingClientRect(); });
       element.addEventListener('pointermove', event => {
         if (reducedMotion.matches || event.pointerType === 'touch') return;
-        bounds ??= element.getBoundingClientRect();
+        bounds ??= reference.getBoundingClientRect();
         const x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
         const y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
         element.style.setProperty(horizontal, x * distance + 'px');
@@ -94,46 +119,11 @@
       });
     }
 
-    for (const details of document.querySelectorAll('.case-spread')) {
-      const summary = details.querySelector('summary');
-      const panel = details.querySelector('figure');
-      let animation;
-      let expanded = details.open;
-      summary.addEventListener('click', event => {
-        if (reducedMotion.matches || !panel.animate) {
-          animation?.cancel();
-          animation = undefined;
-          summary.removeAttribute('aria-expanded');
-          details.open = expanded;
-          expanded = !expanded;
-          return;
-        }
-        event.preventDefault();
-        const height = details.open ? panel.getBoundingClientRect().height : 0;
-        animation?.cancel();
-        expanded = !expanded;
-        summary.setAttribute('aria-expanded', String(expanded));
-        details.open = true;
-        const targetHeight = expanded ? panel.getBoundingClientRect().height : 0;
-        animation = panel.animate(
-          [{height: height + 'px'}, {height: targetHeight + 'px'}],
-          {duration: 560, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both'}
-        );
-        animation.onfinish = () => {
-          details.open = expanded;
-          animation.cancel();
-          animation = undefined;
-          summary.removeAttribute('aria-expanded');
-        };
-      });
-    }
-
     document.addEventListener('click', event => {
       if (reducedMotion.matches || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const control = event.target.closest('a,button,summary');
-      if (!control || control.matches('#board *, [download]') ||
-          (event.defaultPrevented && !control.matches('.case-spread summary'))) return;
+      if (!control || control.matches('#board *, [download]') || event.defaultPrevented) return;
       const rect = control.getBoundingClientRect();
       const pulse = document.createElement('span');
       pulse.className = 'glass-pulse';
@@ -149,11 +139,12 @@
 
       if (!(control instanceof HTMLAnchorElement) || !control.hasAttribute('href') || control.target) return;
       const destination = new URL(control.href);
-      if (destination.origin !== location.origin ||
-          destination.pathname === location.pathname ||
-          !destination.pathname.endsWith('.html')) return;
+      if (destination.origin !== location.origin || destination.pathname === location.pathname ||
+          !/(?:\.html|\/)$/.test(destination.pathname)) return;
       event.preventDefault();
-      setTimeout(() => location.assign(destination.href), 150);
+      if (root.classList.contains('page-leaving')) return;
+      root.classList.add('page-leaving');
+      setTimeout(() => location.assign(destination.href), 165);
     });
   });
 })();
