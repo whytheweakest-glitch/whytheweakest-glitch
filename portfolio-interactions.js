@@ -14,7 +14,6 @@ for (const card of document.querySelectorAll('.archive-card')) {
   setSide(false);
   card.addEventListener('click', event => {
     if (event.target.closest('a')) return;
-    toggle.focus({preventScroll: true});
     flip();
   });
 

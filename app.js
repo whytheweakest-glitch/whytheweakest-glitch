@@ -22,7 +22,7 @@ function initializeEstimate() {
   let generation = 0;
   function message() {
     const values = Object.fromEntries(new FormData(form));
-    const service = form.elements.service.selectedOptions[0].textContent;
+    const service = form.querySelector('[name=service]:checked').labels[0].querySelector('strong').textContent;
     return [
       'Привет!',
       'Хочу обсудить проект' + (values.project.trim() ? ' «' + values.project.trim() + '».' : '.'),
@@ -34,7 +34,9 @@ function initializeEstimate() {
     ].filter(Boolean).join('\n');
   }
   function refreshTelegram() {
-    telegram.href = 'https://t.me/kingofskeletons?text=' + encodeURIComponent(message());
+    const draft = message();
+    telegram.href = 'https://t.me/kingofskeletons?text=' + encodeURIComponent(draft);
+    document.querySelector('#order-draft-text').textContent = draft;
   }
   function clearEstimate() {
     generation++;
