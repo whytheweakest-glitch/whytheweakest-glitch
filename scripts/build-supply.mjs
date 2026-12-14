@@ -95,8 +95,8 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<script src="${prefix}site-ui.js?v=11"></script><link rel="stylesheet" href="${prefix}style.css?v=brief-builder"><link rel="stylesheet" href="${prefix}supply.css?v=soft-surface">
-<script src="${prefix}app.js?v=glass-motion" defer></script><script src="${prefix}supply/client.mjs?v=liquid-1" type="module"></script>
+<script src="${prefix}site-ui.js?v=11"></script><link rel="stylesheet" href="${prefix}style.css?v=cleaned-motion"><link rel="stylesheet" href="${prefix}supply.css?v=soft-surface">
+<script src="${prefix}app.js?v=shared-motion" defer></script><script src="${prefix}supply/client.mjs?v=liquid-1" type="module"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>

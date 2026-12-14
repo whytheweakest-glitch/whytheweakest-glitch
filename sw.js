@@ -1,8 +1,8 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `whytheweekest-orbit:${scope.pathname}:`;
-const cacheName = cachePrefix + 'v39';
+const cacheName = cachePrefix + 'v40';
 const shell = [
-  'offline.html', 'chess.html', 'site-ui.js?v=11', 'style.css?v=brief-builder', 'orbit.css?v=18',
+  'offline.html', 'chess.html', 'site-ui.js?v=11', 'style.css?v=cleaned-motion', 'orbit.css?v=19',
   'assets/montserrat-latin-wght-normal.woff2', 'assets/montserrat-cyrillic-wght-normal.woff2',
   'chess.css', 'chess-pieces.mjs', 'chess-game.mjs?v=2', 'chess-rules.mjs', 'chess-worker.mjs', 'vendor/chess.mjs', 'assets/favicon-sphere-32.png?v=2',
 ];

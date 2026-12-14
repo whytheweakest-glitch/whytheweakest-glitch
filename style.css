@@ -607,27 +607,6 @@ header{
 .light-preview header nav .order-nav[aria-current=page]{box-shadow:var(--lime-glass-edge)}
 
 .light-preview body{isolation:isolate}
-.light-preview body::before{
- content:"";position:fixed;inset:0 auto 0 0;width:200%;z-index:-1;pointer-events:none;
- background-image:
-  radial-gradient(ellipse at 29% 42%,#b5e659b0,transparent 58%),
-  radial-gradient(ellipse at 66% 70%,#78b49b87,transparent 55%),
-  radial-gradient(ellipse at 79% 15%,#faffd8d1,transparent 54%);
- background-size:50% 100%;background-repeat:repeat-x;
- opacity:.7;
-}
-@media(prefers-reduced-motion:no-preference){
- .light-preview body::before{animation:horizontal-flow var(--lava-duration) linear infinite}
-}
-@keyframes horizontal-flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-
-.light-preview body::before{
- background-image:
-  radial-gradient(ellipse 32% 62% at 26% 48%,#a7dc37df,transparent 100%),
-  radial-gradient(ellipse 29% 56% at 66% 62%,#60ae8fb6,transparent 100%),
-  radial-gradient(ellipse 24% 43% at 80% 17%,#fffde8,transparent 100%);
- opacity:.86;
-}
 .light-preview .portfolio-home .hero{background:linear-gradient(105deg,#f8fbef55,#eff7d128)}
 .light-preview .order-page .poster-marks,.light-preview .order-page .poster-marks::after{display:none}
 .light-preview #estimate{background:transparent}
@@ -648,9 +627,8 @@ header{
 .light-preview :is(.supply-drop,.supply-gallery figure){border-radius:1.2rem}
 .light-preview #board{border-radius:1rem;overflow:hidden}
 .light-preview :is(.supply-status,.hero-tag){border-radius:999px}
-@media(prefers-reduced-motion:reduce){
- .light-preview body::before{animation:subtle-flow-light 18s ease-in-out infinite alternate}
-}
+@keyframes subtle-flow-light{from{opacity:.52}to{opacity:.86}}
+
 @keyframes subtle-flow-light{from{opacity:.52}to{opacity:.86}}
 
 .light-preview #work .work-index-button{
@@ -705,21 +683,6 @@ header{
 .light-preview #board .piece{filter:none}
 .light-preview .footer-secret:hover{background:var(--control-light)}
 
-.light-preview body::before{
- inset:0;width:100%;height:100%;
- background-image:
-  radial-gradient(ellipse at center,#a8db37e8 0%,#b5df6b96 30%,transparent 68%),
-  radial-gradient(ellipse at center,#559f8abb 0%,#91c7a687 33%,transparent 70%),
-  radial-gradient(ellipse at center,#fff9d8da 0%,transparent 62%);
- background-size:88% 110%,82% 120%,90% 105%;
- background-repeat:no-repeat;
- opacity:.85;
- animation:fluid-surface 12s ease-in-out infinite;
-}
-@keyframes fluid-surface{
- 0%,100%{background-position:-38vw 45%,53vw 57%,5vw 0}
- 50%{background-position:49vw 45%,-23vw 57%,32vw 0}
-}
 .light-preview .portfolio-home .preview-frame{
  padding:0;overflow:visible;background:transparent;border:0;backdrop-filter:none;
 }
@@ -741,9 +704,6 @@ header{
  background-image:radial-gradient(ellipse at 48% 58%,#aad560a8 0%,transparent 68%),var(--control-active);
 }
 .light-preview .chess-panel #chess-resign{background:radial-gradient(ellipse at 50% 72%,#a589d6 0%,#d1bbee 48%,#f8efff 95%)}
-@media (prefers-reduced-motion:reduce){
- .light-preview body::before{animation:subtle-flow-light 14s ease-in-out infinite alternate}
-}
 
 /* Portfolio media follows the same soft corners as the glass surfaces. */
 .light-preview .portfolio-home #work .projects .case{border:0}
@@ -870,7 +830,6 @@ html[data-theme=dark] .preview-controls .channels button[aria-current=true]::aft
   radial-gradient(ellipse at center,#7fb847a6 0%,#42692e94 31%,transparent 68%),
   radial-gradient(ellipse at center,#45ac879c 0%,#2b645385 30%,transparent 70%),
   radial-gradient(ellipse at center,#335939 0%,transparent 62%);
- background-size:88% 110%,82% 120%,90% 105%;
  background-repeat:no-repeat;opacity:0;
 }
 html.light-preview[data-theme=dark] body::before{opacity:0}
@@ -893,7 +852,6 @@ html.light-preview[data-theme=dark] .orbit-banner::after{
 @media(prefers-reduced-motion:no-preference){
  .light-preview body{transition:background-color .58s ease,color .4s ease}
  .light-preview body::before,.light-preview body::after{transition:opacity .58s ease}
- .light-preview body::after{animation:fluid-surface 12s ease-in-out infinite}
  .light-preview .orbit-banner::after{
   translate:var(--dots-x,0px) var(--dots-y,0px);
   transition:translate .48s cubic-bezier(.22,1,.36,1),opacity .3s ease,scale .38s ease;
@@ -1008,6 +966,8 @@ html.light-preview[data-theme=dark] .hero-tag{
  background-position:-38vw 45%,53vw 57%,5vw 0;
 }
 .light-preview body::before{
+ content:"";position:fixed;z-index:-1;pointer-events:none;
+ background-repeat:no-repeat;opacity:.85;
  background-image:
   radial-gradient(ellipse,#a2d63df2 0%,#b5df6b99 32%,transparent 67%),
   radial-gradient(ellipse,#53a78ac9 0%,#78bfa897 35%,transparent 68%),
