@@ -18,19 +18,54 @@ function initializeEstimate() {
   const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2 });
   const options = document.querySelector('#estimate-options');
   const copy = document.querySelector('#copy');
+  const deliverables = {
+    custom: ['Айдентика', 'Упаковка', 'Сайт / интерфейс', 'Нужен совет'],
+    type: ['Анимация логотипа', 'Текст для ролика', 'Графика для соцсетей'],
+    titles: ['Заставка', 'Имена и подписи', 'Финальные титры'],
+    cgi: ['Рендеры для карточки товара', 'Предметная анимация', 'Рекламный визуал'],
+  };
+  const deliverableGroups = new Map();
+  for (const [service, choices] of Object.entries(deliverables)) {
+    const group = document.createElement('fieldset');
+    group.className = 'order-deliverables';
+    const legend = document.createElement('legend');
+    legend.textContent = 'Что должно получиться?';
+    group.append(legend);
+    for (const choice of choices) {
+      const label = document.createElement('label');
+      label.className = 'order-chip';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.name = 'deliverable';
+      input.value = choice;
+      label.append(input, choice);
+      group.append(label);
+    }
+    document.querySelector('#order-deliverable-options').append(group);
+    deliverableGroups.set(service, group);
+  }
+  function showDeliverables() {
+    for (const [service, group] of deliverableGroups) {
+      group.disabled = group.hidden = service !== form.elements.service.value;
+    }
+  }
   let estimate;
   let generation = 0;
   function message() {
-    const values = Object.fromEntries(new FormData(form));
+    const data = new FormData(form);
+    const values = Object.fromEntries(data);
+    const outputs = data.getAll('deliverable');
     const service = form.querySelector('[name=service]:checked').labels[0].querySelector('strong').textContent;
     return [
       'Привет!',
       'Хочу обсудить проект' + (values.project.trim() ? ' «' + values.project.trim() + '».' : '.'),
       values.service !== 'custom' && 'Услуга: ' + service,
+      outputs.length && 'Нужно: ' + outputs.join(', '),
       values.quantity && values.seconds && `Объём: ${values.quantity} × ${values.seconds} сек.`,
       values.deadline && 'Срок: ' + values.deadline.split('-').reverse().join('.'),
       estimate && 'Предварительная оценка: ' + money.format(estimate.total),
       values.brief.trim() && 'Бриф: ' + values.brief.trim(),
+      values.references.trim() && 'Референсы: ' + values.references.trim(),
     ].filter(Boolean).join('\n');
   }
   function refreshTelegram() {
@@ -47,7 +82,10 @@ function initializeEstimate() {
     copyStatus.textContent = '';
     refreshTelegram();
   }
-  form.addEventListener('input', clearEstimate);
+  form.addEventListener('input', event => {
+    if (event.target.name === 'service') showDeliverables();
+    clearEstimate();
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     clearEstimate();
@@ -93,6 +131,7 @@ function initializeEstimate() {
       copyStatus.textContent = 'Открой черновик через Telegram.';
     }
   });
+  showDeliverables();
   refreshTelegram();
 }
 

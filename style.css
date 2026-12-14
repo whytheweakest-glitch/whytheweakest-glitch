@@ -1236,3 +1236,21 @@ html.light-preview[data-theme=dark] .order-section .order-service:has(:checked){
  border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:var(--muted);
 }
 @media(max-width:360px){.order-service-grid{grid-template-columns:1fr}}
+
+.order-deliverables{
+ display:flex;flex-wrap:wrap;gap:.45rem;
+ min-width:0;margin:0;padding:0;border:0;
+}
+.order-deliverables legend{margin-bottom:.55rem;color:var(--text);font-weight:650}
+.order-section .order-chip{
+ display:flex;align-items:center;gap:.4rem;border:1px solid var(--line);
+ border-radius:1rem;padding:.38rem .63rem;min-height:44px;
+ background:#f8ffedb0;color:var(--text);cursor:pointer;
+}
+.light-preview .order-section .order-chip input{
+ appearance:auto;flex:none;width:.9rem;height:.9rem;min-height:0;
+ margin:0;padding:0;accent-color:#537a3b;
+}
+.light-preview .order-section .order-chip:has(:checked){background:var(--control-active);border-color:#6e934d}
+html.light-preview[data-theme=dark] .order-section .order-chip{background:#263727}
+html.light-preview[data-theme=dark] .order-section .order-chip:has(:checked){background:#3e5936;border-color:#a1c17d}
