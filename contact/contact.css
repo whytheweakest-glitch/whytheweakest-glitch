@@ -41,7 +41,7 @@
 .contact-page .contact-primary{background:var(--control-active)}
 .contact-page .contact-save{background:var(--control-light)}
 .contact-page small{display:block;margin-top:.18rem;font-size:.73rem;line-height:1.35;font-weight:450;color:var(--muted);overflow-wrap:anywhere}
-.contact-page .contact-arrow{flex:none;font-size:1.3rem;line-height:1}
+.contact-page .contact-arrow{flex:none;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .light-preview .contact-page .contact-section{
   margin:0 0 1.6rem;padding:0;border:0;background:transparent;
 }
@@ -64,7 +64,7 @@ html.light-preview[data-theme=dark] .contact-page .contact-action{border-color:#
 @media(max-width:400px){
   .contact-page .contact-action{padding:.75rem;gap:.35rem;font-size:.85rem}
   .contact-page .contact-action small{font-size:.65rem}
-  .contact-page .contact-action .contact-arrow{font-size:1.05rem}
+  .contact-page .contact-action .contact-arrow{width:1rem;height:1rem}
 }
 @media(max-width:340px){.contact-page .contact-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){
