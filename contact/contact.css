@@ -108,3 +108,54 @@ html.light-preview[data-theme=dark] .contact-page .contact-action{border-color:#
 }
 html[lang=ru] .contact-page .contact-role{max-width:23ch;line-height:1.2}
 html[lang=ru] .contact-page .contact-description{max-width:25ch}
+
+/* Desktop: independent columns for profile, work and social platforms. */
+@media(min-width:820px){
+  .light-preview .contact-page .contact-main{
+    width:min(100%, 1380px);
+    padding:clamp(1.5rem,3.2vw,3rem) clamp(1.5rem,4vw,3.5rem);
+    display:grid;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    grid-template-areas:"profile portfolio" "socials socials";
+    align-items:start;
+    gap:clamp(1rem,2.1vw,1.8rem);
+  }
+  .contact-page .contact-profile{grid-area:profile;min-width:0}
+  .contact-page .contact-portfolio{grid-area:portfolio;min-width:0}
+  .contact-page .contact-socials{grid-area:socials;min-width:0}
+  .light-preview .contact-page .contact-section{margin:0}
+  .contact-page .contact-intro{
+    min-height:0;
+    grid-template-areas:"sphere" "identity";
+    gap:.4rem;
+    padding:1.35rem;
+  }
+  .contact-page .contact-identity{grid-area:identity}
+  .contact-page .contact-intro h1{
+    font-size:clamp(2.35rem,4vw,3.75rem);
+    line-height:.86;
+  }
+  .contact-page .contact-role{font-size:.72rem;max-width:28ch}
+  .contact-page .contact-description{font-size:.9rem;max-width:32ch}
+  .contact-page .contact-sphere{
+    grid-area:sphere;position:relative;inset:auto;transform:none;
+    justify-self:end;width:clamp(132px,13vw,180px);
+  }
+  .contact-page .contact-actions{margin:.65rem 0 0;grid-template-columns:1fr}
+  .contact-page .contact-action,.contact-page .contact-link,.contact-page .contact-feature-info{min-height:68px}
+  .contact-page .contact-covers{aspect-ratio:3/1}
+  .contact-page .contact-socials .contact-links{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+@media(min-width:1180px){
+  .light-preview .contact-page .contact-main{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,.94fr);
+    grid-template-areas:"profile portfolio socials";
+    gap:clamp(1.15rem,2vw,1.8rem);
+  }
+  .contact-page .contact-socials .contact-links{grid-template-columns:1fr}
+  .contact-page .contact-intro h1{font-size:clamp(2.15rem,3.25vw,3.5rem)}
+  .contact-page .contact-intro{padding:1.25rem}
+  .contact-page .contact-intro .contact-sphere{width:clamp(134px,12vw,180px)}
+}
