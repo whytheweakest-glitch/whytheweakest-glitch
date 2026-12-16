@@ -100,7 +100,7 @@ ${marker}
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>
-${footer.replace('href="chess.html"', 'href="' + prefix + 'chess.html"')}
+${footer.replace('href="chess.html"', 'href="' + prefix + 'chess.html"').replace('href="contact/"', 'href="' + prefix + 'contact/"')}
 </body></html>
 `);
 }
