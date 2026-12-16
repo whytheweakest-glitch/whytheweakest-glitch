@@ -93,9 +93,13 @@ html.light-preview[data-theme=dark] .contact-page .contact-action{border-color:#
   outline:2px solid currentColor;outline-offset:2px
 }
 @media(max-width:680px){
-  .light-preview .contact-page header:has(nav) > .contact-header-controls{
-    grid-area:1/2;justify-self:end
+  .light-preview .contact-page header:has(nav){
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
   }
+  .light-preview .contact-page header > .contact-header-controls{
+    grid-area:1/2;justify-self:end;margin-inline-start:0;
+  }
+  .light-preview .contact-page header > nav{grid-area:2/1/3/-1}
   .light-preview .contact-page header:has(nav) > .wordmark{
     font-size:clamp(.65rem,3.35vw,.92rem);white-space:nowrap;min-width:0
   }

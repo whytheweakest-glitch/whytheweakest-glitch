@@ -53,9 +53,18 @@
 .supply-drop:has(.supply-mystery)::after{display:none}
 .supply-drop .supply-mystery{aspect-ratio:16/9}
 .supply-card .supply-mystery span{font-size:clamp(4rem,11vw,9rem)}
-.supply-wait{display:grid;justify-items:center;text-align:center;gap:1rem}
+.supply-page .supply-detail.supply-wait{display:grid;justify-items:center;text-align:center;gap:1.5rem;background:transparent}
+.supply-wait .button{position:relative;max-width:100%;white-space:normal}
 .supply-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.supply-wait .supply-mystery{width:min(100%,28rem);aspect-ratio:16/10;background:transparent}
+.light-preview .supply-wait .supply-mystery,.supply-wait .supply-mystery{
+ width:min(100%,28rem);aspect-ratio:16/10;overflow:visible;background:transparent;color:var(--text);
+}
+@media(prefers-reduced-motion:no-preference){
+ .supply-wait .supply-mystery span{animation:supply-float 5s ease-in-out infinite}
+}
+@keyframes supply-float{
+ 50%{transform:translateY(-.55rem)}
+}
 
 .catalog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;margin-bottom:1.35rem}
 .catalog-toolbar h2{margin:0}

@@ -49,6 +49,6 @@
     try { initial = localStorage.getItem(storageKey) || 'en'; } catch { /* Use English for international visitors. */ }
     apply(initial, false);
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
