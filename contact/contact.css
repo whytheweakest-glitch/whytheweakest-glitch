@@ -70,3 +70,41 @@ html.light-preview[data-theme=dark] .contact-page .contact-action{border-color:#
 @media(prefers-reduced-motion:no-preference){
  .contact-page :is(.contact-action,.contact-link,.contact-feature){transition:filter .25s ease,border-color .25s ease}
 }
+
+/* The language and theme controls share a single header slot on mobile. */
+.light-preview .contact-page header .contact-header-controls{
+  display:flex;align-items:center;gap:.45rem;flex:none;margin-inline-start:.1rem
+}
+.contact-page .contact-language{
+  display:inline-flex;align-items:center;gap:2px;padding:2px;
+  min-height:32px;border:1px solid var(--line);border-radius:1.2rem;
+  background:var(--control-light);white-space:nowrap;flex:none
+}
+.light-preview .contact-page .contact-language-option{
+  border:0;background:transparent;color:var(--text);padding:0 .45rem;
+  min-height:30px;font:750 .68rem/1 Montserrat,system-ui,sans-serif;
+  border-radius:1rem;cursor:pointer;box-shadow:none
+}
+.light-preview .contact-page .contact-language-option[aria-pressed=true]{
+  background:var(--control-active);color:var(--text);
+  box-shadow:inset 0 0 0 1px var(--line)
+}
+.contact-page .contact-language-option:focus-visible{
+  outline:2px solid currentColor;outline-offset:2px
+}
+@media(max-width:680px){
+  .light-preview .contact-page header:has(nav) > .contact-header-controls{
+    grid-area:1/2;justify-self:end
+  }
+  .light-preview .contact-page header:has(nav) > .wordmark{
+    font-size:clamp(.65rem,3.35vw,.92rem);white-space:nowrap;min-width:0
+  }
+  .light-preview .contact-page header .contact-header-controls{gap:.3rem}
+  .light-preview .contact-page .contact-language-option{min-height:36px;padding:0 .35rem}
+}
+@media(max-width:355px){
+  .light-preview .contact-page header:has(nav){padding-inline:.65rem}
+  .light-preview .contact-page header .contact-header-controls{gap:.15rem}
+}
+html[lang=ru] .contact-page .contact-role{max-width:23ch;line-height:1.2}
+html[lang=ru] .contact-page .contact-description{max-width:25ch}
