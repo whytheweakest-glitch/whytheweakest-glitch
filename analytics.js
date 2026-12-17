@@ -23,7 +23,7 @@
 
   function publish(event, fields = {}) {
     if (preference !== 'granted' || !started) return;
-    window.dataLayer.push({event, ww_page_section: section, ...fields});
+    window.dataLayer.push({event, ww_page_section: section, ww_channel: null, ww_campaign: null, ...fields});
   }
   function start() {
     if (started || preference !== 'granted') return;
