@@ -1,6 +1,8 @@
 (() => {
   'use strict';
-  const container = 'GTM-TXPFL4PG';
+  const measurement = 'G-DFVEKXVGBS';
+  const denied = {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  function gtag(){ (window.dataLayer = window.dataLayer || []).push(arguments); }
   const key = 'whytheweekest-analytics-consent-v1';
   const root = document.documentElement;
   const source = new URL(document.currentScript.src);
@@ -23,22 +25,29 @@
 
   function publish(event, fields = {}) {
     if (preference !== 'granted' || !started) return;
-    window.dataLayer.push({event, ww_page_section: section, ww_channel: null, ww_campaign: null, ...fields});
+    gtag('event',event,{send_to:measurement,ww_page_section:section,...fields});
   }
   function start() {
     if (started || preference !== 'granted') return;
     started = true;
-    const queue = window.dataLayer = window.dataLayer || [];
-    const consent = {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
-    // Pre-container commands are queued while the loader is still blocked.
-    queue.push((function(){return arguments;})('consent','default',consent));
-    queue.push({ww_analytics_consent:'granted',ww_page_location:cleanLocation.href,ww_page_referrer:referrer,ww_page_section:section});
-    queue.push({'gtm.start': Date.now(),event:'gtm.js'});
+    window['ga-disable-'+measurement] = false;
+    gtag('consent','default',denied);
+    gtag('consent','update',{...denied,analytics_storage:'granted'});
+    gtag('js',new Date());
+    gtag('config',measurement,{
+      send_page_view:true,
+      page_location:cleanLocation.href,
+      page_referrer:referrer,
+      allow_google_signals:false,
+      allow_ad_personalization_signals:false,
+      cookie_prefix:'ww',
+      cookie_path:base.pathname,
+      cookie_domain:'none'
+    });
     const script = document.createElement('script');
     script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + container;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
     document.head.append(script);
-    publish('ww_analytics_ready');
     if (qr) publish('ww_qr_visit',{ww_campaign:'networking'});
     if (section === 'supply') publish('ww_supply_view');
   }
@@ -77,6 +86,8 @@
     try { localStorage.setItem(key,value); } catch {}
     if (value === 'granted') start();
     else if (wasStarted) {
+      gtag('consent','update',denied);
+      window['ga-disable-'+measurement] = true;
       // Only remove this site's configured GA cookie prefix; do not touch unrelated cookies.
       for (const cookie of document.cookie.split(';')) {
         const name = cookie.split('=')[0].trim();
