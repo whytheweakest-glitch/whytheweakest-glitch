@@ -25,7 +25,7 @@ if (filterMenu) {
     const category = button.dataset.category;
     filter(category);
     toggle.classList.toggle('filter-active', Boolean(category));
-    toggle.setAttribute('aria-label', category ? 'Фильтры каталога: ' + button.textContent : 'Фильтры каталога');
+    toggle.setAttribute('aria-label', category ? 'Фильтры каталога: ' + ({Textures:'Текстуры',Bundles:'Наборы',Free:'Бесплатные'}[category] || category) : 'Фильтры каталога');
     closeMenu();
   }));
   filterMenu.addEventListener('keydown', event => {

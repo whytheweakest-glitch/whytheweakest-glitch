@@ -48,16 +48,19 @@ function initializeEstimate() {
     const values = Object.fromEntries(data);
     const outputs = data.getAll('deliverable');
     const service = form.querySelector('[name=service]:checked').labels[0].querySelector('strong').textContent;
+    const en = document.documentElement.lang === 'en';
+    const phrase = (ru, english) => en ? english : ru;
+    const translated = outputs.map(value => window.wwTranslate?.(value) ?? value);
     return [
-      'Привет!',
-      'Хочу обсудить проект' + (values.project.trim() ? ' «' + values.project.trim() + '».' : '.'),
-      values.service !== 'custom' && 'Услуга: ' + service,
-      outputs.length && 'Нужно: ' + outputs.join(', '),
-      values.quantity && values.seconds && `Объём: ${values.quantity} × ${values.seconds} сек.`,
-      values.deadline && 'Срок: ' + values.deadline.split('-').reverse().join('.'),
-      estimate && 'Предварительная оценка: ' + money.format(estimate.total),
-      values.brief.trim() && 'Бриф: ' + values.brief.trim(),
-      values.references.trim() && 'Референсы: ' + values.references.trim(),
+      phrase('Привет!', 'Hello!'),
+      phrase('Хочу обсудить проект', 'I would like to discuss a project') + (values.project.trim() ? ' «' + values.project.trim() + '».' : '.'),
+      values.service !== 'custom' && phrase('Услуга: ', 'Service: ') + service,
+      outputs.length && phrase('Нужно: ', 'Deliverables: ') + translated.join(', '),
+      values.quantity && values.seconds && phrase('Объём: ', 'Scope: ') + `${values.quantity} × ${values.seconds}` + phrase(' сек.', ' sec.'),
+      values.deadline && phrase('Срок: ', 'Deadline: ') + values.deadline.split('-').reverse().join('.'),
+      estimate && phrase('Предварительная оценка: ', 'Preliminary estimate: ') + money.format(estimate.total),
+      values.brief.trim() && phrase('Бриф: ', 'Brief: ') + values.brief.trim(),
+      values.references.trim() && phrase('Референсы: ', 'References: ') + values.references.trim(),
     ].filter(Boolean).join('\n');
   }
   function refreshTelegram() {
@@ -123,6 +126,7 @@ function initializeEstimate() {
       copyStatus.textContent = 'Открой черновик через Telegram.';
     }
   });
+  document.addEventListener('ww-language-change', refreshTelegram);
   showDeliverables();
   refreshTelegram();
 }

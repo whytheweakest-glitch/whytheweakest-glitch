@@ -96,7 +96,8 @@ ${marker}
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
 <script src="${prefix}site-ui.js?v=11"></script><script defer src="${prefix}analytics.js?v=1"></script><link rel="stylesheet" href="${prefix}style.css?v=steady-media"><link rel="stylesheet" href="${prefix}supply.css?v=floating-mark">
-<script src="${prefix}app.js?v=shared-motion" defer></script><script src="${prefix}supply/client.mjs?v=liquid-1" type="module"></script>
+<script src="${prefix}app.js?v=mobile-2027" defer></script><script src="${prefix}supply/client.mjs?v=locale-2" type="module"></script>
+<link rel="stylesheet" href="${prefix}site-language.css?v=1"><script defer src="${prefix}site-language.js?v=1"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>

@@ -46,7 +46,7 @@ function initializeCarousel() {
   }
 
   function playClip(id) {
-    if (!clips.has(id)) return;
+    if (!clips.has(id) || matchMedia('(max-width:680px)').matches || navigator.connection?.saveData) return;
     const generation = ++clipGeneration;
     video.muted = true;
     video.src = 'assets/' + id + '.mp4';
@@ -159,7 +159,7 @@ if ('IntersectionObserver' in window) {
 }
 
 const casePreviews = document.querySelectorAll('.case-cover video');
-if (casePreviews.length && 'IntersectionObserver' in window) {
+if (casePreviews.length && 'IntersectionObserver' in window && !matchMedia('(max-width:680px)').matches && !navigator.connection?.saveData) {
   const visiblePreviews = new Set();
 
   function updatePreview(video) {
