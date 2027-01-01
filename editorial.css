@@ -322,3 +322,37 @@ html.light-preview[data-theme=dark] .supply-page .supply-hero .supply-drop .supp
  .light-preview .contact-page .contact-cta{font-size:.75rem}
  .light-preview .portfolio-home .hero-copy .hero-actions .button{font-size:.72rem}
 }
+
+/* The legacy shared glass selectors contain IDs inside :is(), so these narrowly
+   scoped surface overrides intentionally outrank them without changing behaviour. */
+.light-preview body:is(.portfolio-home,.contact-page,.cv-page,.supply-page,.order-page) header nav>a.order-nav{
+  background:var(--ww-surface)!important;border:1px solid var(--ww-edge)!important;color:var(--text)!important;
+}
+.light-preview body:is(.portfolio-home,.contact-page,.cv-page,.supply-page,.order-page) header nav>a.order-nav[aria-current=page]{
+  background:var(--ww-action)!important;color:var(--ww-action-ink)!important;
+}
+.light-preview .portfolio-home .hero-copy .hero-actions .hero-contact-link{
+  background:var(--ww-paper)!important;border:1px solid var(--ww-edge)!important;color:var(--text)!important;
+}
+.light-preview .portfolio-home .hero-copy .hero-actions .hero-portfolio-link{
+  background:var(--ww-action)!important;border:1px solid var(--ww-edge)!important;color:var(--ww-action-ink)!important;
+}
+.light-preview .portfolio-home .preview-frame{
+  background:var(--ww-paper)!important;border:1px solid var(--ww-edge)!important;border-radius:var(--ww-radius)!important;
+}
+.light-preview .portfolio-home .preview-frame .hero-art{border-radius:0!important}
+.light-preview .supply-page .supply-hero{
+  background:radial-gradient(ellipse 65% 110% at 92% 0%,#c9e69b55,transparent 90%)!important;
+  animation:none!important;
+}
+html.light-preview[data-theme=dark] .supply-page .supply-hero{
+  background:radial-gradient(ellipse 65% 110% at 92% 0%,#567c3840,transparent 90%)!important;
+}
+.light-preview .supply-page :is(.catalog-layout,.supply-filter-menu summary,.supply-back){
+  background:var(--ww-paper)!important;border:1px solid var(--ww-edge)!important;color:var(--text)!important;
+}
+.light-preview .supply-page :is(.catalog-layout[aria-pressed=true],.supply-filter-menu[open] summary,.supply-filter-menu summary.filter-active){
+  background:var(--ww-action)!important;color:var(--ww-action-ink)!important;
+}
+.light-preview .supply-page :is(.supply-card,.supply-drop){border-radius:var(--ww-radius)!important}
+.light-preview .supply-page .supply-card a>:is(img,.supply-mystery){border-radius:0!important}

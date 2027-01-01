@@ -98,7 +98,7 @@ ${marker}
 <script src="${prefix}site-ui.js?v=12"></script><script defer src="${prefix}analytics.js?v=3"></script><link rel="stylesheet" href="${prefix}style.css?v=steady-media"><link rel="stylesheet" href="${prefix}supply.css?v=floating-mark">
 <script src="${prefix}app.js?v=mobile-2027" defer></script><script src="${prefix}supply/client.mjs?v=locale-2" type="module"></script>
 <link rel="stylesheet" href="${prefix}site-language.css?v=3"><script defer src="${prefix}site-language.js?v=3"></script>
-<link rel="stylesheet" href="${prefix}editorial.css?v=1">
+<link rel="stylesheet" href="${prefix}editorial.css?v=2">
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>
