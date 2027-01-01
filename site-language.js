@@ -8,6 +8,39 @@ WHYTHEWEEKEST — Сделать заказ|WHYTHEWEEKEST — Project inquiry
 Материалы — WHYTHEWEEKEST|Creative Supply — WHYTHEWEEKEST
 Разделы|Main navigation
 Главная|Home
+CV / Контакты|CV & Contact
+Избранные работы|Selected work
+Смотреть работы|View portfolio
+Читать CV|Read CV
+Портфолио сейчас офлайн. Шахматы доступны.|The portfolio is offline. Chess is available.
+Играть в шахматы|Play chess
+WHYTHEWEEKEST — офлайн|WHYTHEWEEKEST — Offline
+Офлайн-партия доступна для игры. После запуска оплаты для получения промокода потребуется партия с онлайн-проверкой.|An offline game is available. Online verification will be required to unlock discount codes after payments launch.
+Шахматная доска|Chessboard
+Награда — скидка 15%. Выдача промокодов откроется после запуска оплаты.|Reward: 15% discount. Promo codes will become available after payments launch.
+Новая партия|New game
+Сыграть ещё|Play again
+Сдаться|Resign
+Сдача|Resignation
+Потребовать ничью|Claim draw
+Ничья этим ходом|Claim draw with this move
+Ничья по требованию|Draw by claim
+История ходов|Move history
+В портфолио|Back to portfolio
+Превращение пешки|Pawn promotion
+Ферзь|Queen
+Ладья|Rook
+Слон|Bishop
+Конь|Knight
+Отмена|Cancel
+Твой ход|Your turn
+ИИ думает|AI thinking
+шах|check
+Победа|Victory
+Поражение|Defeat
+Ничья|Draw
+Движок недоступен. Открой партию снова, чтобы повторить.|Engine unavailable. Reopen the game to retry.
+Можно потребовать ничью этим ходом. Повторный выбор клетки сделает ход.|You can claim a draw with this move. Select the square again to make the move.
 Материалы|Supply
 Сделать заказ|Start a project
 Заказ|Inquiry
@@ -143,6 +176,7 @@ CGI-фильм, календарный тизер и серия круглых �
       ['Итого ', 'Total '], ['Предоплата ', 'Deposit '], ['Остаток ', 'Balance '],
     ];
     if (text.includes('\n')) return text.split('\n').map(english).join('\n');
+    if (text.includes(' · ')) return text.split(' · ').map(english).join(' · ');
     for (const [ru, en] of prefixes) if (text.startsWith(ru)) return en + english(text.slice(ru.length));
     return text;
   }
@@ -191,29 +225,29 @@ CGI-фильм, календарный тизер и серия круглых �
     if (!header) return;
     const phrases = [...document.querySelectorAll('[data-ru]')].map(node => ({node,en:node.textContent,ru:node.dataset.ru}));
     const originalTitle = document.title;
-    const isContact = document.body.classList.contains('contact-page');
-    const controls = document.createElement('div');
-    controls.className = 'site-header-controls';
-    const group = document.createElement('div');
-    group.className = 'site-language';
+    const russianTitle = root.dataset.titleRu || (document.body.classList.contains('contact-page') ? 'Контакты — WHYTHEWEEKEST' : originalTitle);
+    const controls = header.querySelector('.site-header-controls') || document.createElement('div');
+    controls.classList.add('site-header-controls');
+    if (!controls.isConnected) header.append(controls);
+    const group = controls.querySelector('.site-language') || document.createElement('div');
+    group.classList.add('site-language');
     group.setAttribute('role','group');
+    if (!group.isConnected) controls.prepend(group);
     const buttons = ['ru','en'].map(code => {
-      const button = document.createElement('button');
+      const button = group.querySelector('button[lang="'+code+'"]') || document.createElement('button');
       button.type = 'button';
       button.textContent = code === 'ru' ? 'RU' : 'ENG';
       button.lang = code;
       button.setAttribute('aria-label',code === 'ru' ? 'Русский' : 'English');
       button.addEventListener('click', () => {
-        apply(code);
         try { localStorage.setItem(key, code); localStorage.setItem(legacyKey, code); } catch {}
+        apply(code);
       });
-      group.append(button);
+      if (!button.isConnected) group.append(button);
       return button;
     });
-    controls.append(group);
     const theme = header.querySelector('.theme-switch');
-    if (theme) controls.append(theme);
-    header.append(controls);
+    if (theme && theme.parentElement !== controls) controls.append(theme);
     const observer = new MutationObserver(records => {
       observer.disconnect();
       for (const record of records) {
@@ -234,14 +268,17 @@ CGI-фильм, календарный тизер и серия круглых �
       for (const phrase of phrases) if (phrase.node.textContent !== phrase[code]) phrase.node.textContent = phrase[code];
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.lang === code)));
       group.setAttribute('aria-label', code === 'ru' ? 'Язык сайта' : 'Site language');
-      if (isContact) {
-        header.querySelector('nav')?.setAttribute('aria-label',code === 'ru' ? 'Основная навигация' : 'Main navigation');
-        document.title = code === 'ru' ? 'Контакты — WHYTHEWEEKEST' : 'Contact — WHYTHEWEEKEST';
-      } else document.title = code === 'ru' ? originalTitle : english(originalTitle);
+      document.title = code === 'ru' ? russianTitle : english(originalTitle);
       document.dispatchEvent(new CustomEvent('ww-language-change',{detail:code}));
       observe();
     }
     apply(language);
+    function sync() {
+      let saved; try { saved = localStorage.getItem(key) || localStorage.getItem(legacyKey); } catch {}
+      if ((saved === 'ru' || saved === 'en') && saved !== language) apply(saved);
+    }
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('storage', e => { if (e.key === key || e.key === legacyKey) sync(); });
   }
   if (document.readyState === 'loading' || document.readyState === 'interactive') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();

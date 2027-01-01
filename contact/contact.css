@@ -163,3 +163,48 @@ html[lang=ru] .contact-page .contact-description{max-width:25ch}
   .contact-page .contact-intro{padding:1.25rem}
   .contact-page .contact-intro .contact-sphere{width:clamp(134px,12vw,180px)}
 }
+
+/* Primary actions: work first, CV immediately below, contacts and socials after. */
+.light-preview .contact-page .contact-main{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"profile" "portfolio" "communication" "socials";
+  gap:1rem;padding-block:1rem 2rem;
+}
+.contact-page .contact-profile{grid-area:profile;min-width:0}
+.contact-page .contact-portfolio{grid-area:portfolio;min-width:0}
+.contact-page .contact-communication{grid-area:communication;min-width:0}
+.contact-page .contact-socials{grid-area:socials;min-width:0}
+.light-preview .contact-page .contact-section{margin:0}
+.contact-page .contact-section h2{font-size:1.16rem;margin:0 0 .55rem;font-weight:800}
+.contact-page .contact-work-primary{border:1px solid var(--line);background:var(--control-active);margin:0 0 .5rem}
+.contact-page .contact-work-primary .contact-covers{aspect-ratio:3.45/1}
+.contact-page .contact-work-primary .contact-feature-info{min-height:62px;padding:.7rem .9rem}
+.contact-page .contact-work-primary strong,.contact-page .contact-cv-web strong{font-size:1.03rem;font-weight:800}
+.contact-page .contact-cta{font-size:.85rem;font-weight:800;white-space:nowrap;flex:none}
+.contact-page .contact-cv-row{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:.45rem;margin:0 0 .45rem}
+.contact-page .contact-cv-row a{min-width:0;min-height:62px;display:flex;align-items:center;gap:.4rem;justify-content:space-between;padding:.65rem .8rem;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:.9rem;background:var(--control-light)}
+.contact-page .contact-cv-row .contact-cv-web{background:var(--control-active)}
+.contact-page .contact-pdf{flex-direction:column;justify-content:center!important;gap:0!important;text-align:center}
+.contact-page .contact-pdf strong{font-size:.85rem}
+.contact-page .contact-pdf small{font-size:.68rem;margin:0}
+.contact-page .contact-pdf .contact-arrow{width:1rem;height:1rem;margin:.1rem}
+.contact-page .contact-secondary .contact-link{min-height:58px;padding:.6rem .85rem}
+.contact-page .contact-actions{margin:0;grid-template-columns:minmax(0,1fr)}
+.contact-page .contact-actions a{min-height:56px;padding:.7rem .85rem}
+html.light-preview[data-theme=dark] .contact-page .contact-work-primary{background:var(--control-active);border-color:var(--line)}
+@media(max-width:819px){
+  .light-preview .contact-page .contact-intro{min-height:136px;grid-template-columns:minmax(0,1fr) minmax(80px,27%);padding:.85rem;align-items:center;gap:.35rem}
+  .contact-page .contact-intro h1{font-size:clamp(1.85rem,9.1vw,3.2rem);margin:.35rem 0 .5rem;line-height:.84}
+  .contact-page .contact-role{font-size:.59rem;line-height:1.18;margin:0}
+  .contact-page .contact-description{font-size:.77rem;max-width:31ch;line-height:1.3}
+  .contact-page .contact-sphere{position:relative;inset:auto;transform:none;width:100%;height:auto}
+}
+@media(min-width:820px){
+  .light-preview .contact-page .contact-main{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);grid-template-areas:"profile portfolio" "communication portfolio" "socials socials";align-items:start;gap:1rem 1.6rem;padding:2rem 3rem}
+  .contact-page .contact-intro{grid-template-areas:"identity sphere";grid-template-columns:minmax(0,1fr) 28%;align-items:center;min-height:205px}
+  .contact-page .contact-intro .contact-sphere{width:100%;height:auto}
+  .contact-page .contact-intro h1{font-size:clamp(2.05rem,3.2vw,3.5rem)}
+}
+@media(min-width:1180px){
+  .light-preview .contact-page .contact-main{grid-template-columns:minmax(0,.95fr) minmax(0,1.22fr) minmax(0,.85fr);grid-template-areas:"profile portfolio socials" "communication portfolio socials"}
+  .contact-page .contact-intro{grid-template-areas:"identity sphere";grid-template-columns:minmax(0,1fr) 25%}
+}

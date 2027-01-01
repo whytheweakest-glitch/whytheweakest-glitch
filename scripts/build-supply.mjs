@@ -85,7 +85,7 @@ const marks = shell.match(/<div class="poster-marks"[\s\S]*?<\/div>/)[0];
 const outputs = new Map();
 
 function page(route, title, description, body, prefix) {
-  const adjustedHeader = header.replace(/href="((?:index|estimate|supply)\.html[^"]*)"/g, 'href="' + prefix + '$1"');
+  const adjustedHeader = header.replace(/href="((?:index|estimate|supply)\.html[^"]*|contact\/)"/g, 'href="' + prefix + '$1"');
   outputs.set(route, `<!doctype html>
 ${marker}
 <html lang="ru" class="light-preview"><head>
@@ -95,9 +95,9 @@ ${marker}
 <link rel="canonical" href="${base + route}">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — WHYTHEWEEKEST">
 <meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${base + route}">
-<script src="${prefix}site-ui.js?v=11"></script><script defer src="${prefix}analytics.js?v=1"></script><link rel="stylesheet" href="${prefix}style.css?v=steady-media"><link rel="stylesheet" href="${prefix}supply.css?v=floating-mark">
+<script src="${prefix}site-ui.js?v=12"></script><script defer src="${prefix}analytics.js?v=2"></script><link rel="stylesheet" href="${prefix}style.css?v=steady-media"><link rel="stylesheet" href="${prefix}supply.css?v=floating-mark">
 <script src="${prefix}app.js?v=mobile-2027" defer></script><script src="${prefix}supply/client.mjs?v=locale-2" type="module"></script>
-<link rel="stylesheet" href="${prefix}site-language.css?v=1"><script defer src="${prefix}site-language.js?v=1"></script>
+<link rel="stylesheet" href="${prefix}site-language.css?v=3"><script defer src="${prefix}site-language.js?v=3"></script>
 </head><body class="supply-page">
 ${adjustedHeader}
 <main id="top">${marks}${body}</main>

@@ -34,7 +34,7 @@ if (navigation) {
   dock.inert = true;
   const items = [...navigation.querySelectorAll('a')].map(link => link.cloneNode(true));
   const order = items.find(link => link.classList.contains('order-nav'));
-  const compact = order.cloneNode(true);
+  const compact = (items.find(link => link.classList.contains('nav-contact')) || order).cloneNode(true);
   compact.className = 'dock-compact';
   const expanded = document.createElement('div');
   expanded.className = 'dock-expanded';

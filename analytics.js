@@ -64,6 +64,7 @@
     if (['instagram.com','linkedin.com','github.com'].includes(host)) return ['ww_social_click',{ww_channel:host.split('.')[0]}];
     if (u.origin !== location.origin || !u.pathname.startsWith(base.pathname)) return null;
     const p = u.pathname.slice(base.pathname.length);
+    if (/contact\/cv\.html$/i.test(p)) return ['ww_cv_web_click',{}];
     if (/WHYTHEWEEKEST-CV\.pdf$/i.test(p)) return ['ww_cv_click',{}];
     if (/\.vcf$/i.test(p)) return ['ww_vcard_click',{}];
     if (section === 'contact' && u.hash === '#work' && /^(index\.html)?$/.test(p)) return ['ww_commercial_portfolio_click',{}];

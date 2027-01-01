@@ -27,7 +27,7 @@
         }
         try { localStorage.setItem(themeKey, theme); } catch { /* Storage is optional. */ }
       });
-      header.append(switcher);
+      (header.querySelector(".site-header-controls") || header).append(switcher);
     }
 
     const hoverControls = '.button,.order-nav,.catalog-layout,.supply-back,.case-materials a,.chess-actions button,.supply-filter-menu summary';
