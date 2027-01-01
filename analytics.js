@@ -99,13 +99,13 @@
     }
     panel.hidden = true;
     preferences.hidden = false;
-    preferences.focus();
+    preferences.focus({preventScroll:true});
   }
   function localize() {
     if (!panel) return;
     const ru = root.lang.toLowerCase().startsWith('ru');
     title.textContent = ru ? 'Аналитика сайта' : 'Website analytics';
-    copy.textContent = ru ? 'Разрешить Google Analytics измерять посещения и переходы? Сайт работает и без аналитики. Рекламные cookies не нужны.' : 'Allow Google Analytics to measure visits and link interactions? The site works without analytics. Advertising cookies are not needed.';
+    copy.textContent = ru ? 'Разрешить Google Analytics измерять посещения и переходы? Необязательно. Без рекламных cookies.' : 'Allow Google Analytics to measure visits and link clicks? Optional. No advertising cookies.';
     accept.textContent = ru ? 'Разрешить' : 'Allow analytics';
     decline.textContent = ru ? 'Отклонить' : 'Decline';
     preferences.textContent = ru ? 'Настройки аналитики' : 'Analytics preferences';
@@ -124,6 +124,7 @@
       .ww-consent button{flex:1;min-width:100px;border:1px solid #718363;border-radius:8px;padding:10px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;background:transparent;color:inherit}
       .ww-consent button:first-child{background:#bdd68f;color:#172514}
       .ww-consent-settings{display:block;margin:10px auto 16px;padding:5px 10px;border:0;background:transparent;text-decoration:underline;color:inherit;font:inherit;font-size:11px;cursor:pointer;opacity:.8}
+      @media(max-width:680px){.ww-consent{inset:auto 8px 8px;width:calc(100% - 16px);padding:12px}.ww-consent strong{margin-bottom:4px}.ww-consent p{font-size:12px;margin-bottom:4px}.ww-consent-actions{margin-top:8px}.ww-consent button{min-height:44px}}
       html[data-theme=dark] .ww-consent{background:#20281f;color:#e5efdc;border-color:#53654d}
       .ww-consent button:focus-visible,.ww-consent-settings:focus-visible,.ww-consent a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     `;
@@ -136,7 +137,7 @@
     accept=make('button');accept.type='button';accept.addEventListener('click',()=>setPreference('granted'));
     decline=make('button');decline.type='button';decline.addEventListener('click',()=>setPreference('denied'));
     actions.append(accept,decline);panel.append(title,copy,info,actions);
-    preferences=make('button','ww-consent-settings');preferences.type='button';preferences.addEventListener('click',()=>{panel.hidden=false;preferences.hidden=true;accept.focus();});
+    preferences=make('button','ww-consent-settings');preferences.type='button';preferences.addEventListener('click',()=>{panel.hidden=false;preferences.hidden=true;accept.focus({preventScroll:true});});
     panel.hidden=preference!==null;preferences.hidden=preference===null;
     document.body.append(preferences,panel);localize();
     new MutationObserver(localize).observe(root,{attributes:true,attributeFilter:['lang']});
